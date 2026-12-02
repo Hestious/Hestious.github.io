@@ -53,6 +53,19 @@ class ImportTests(unittest.TestCase):
         self.assertEqual(report["warnings"], [])
 
     @unittest.skipUnless(shutil.which("pandoc"), "Pandoc is required")
+    def test_manuscript_title_and_linked_section_contents(self):
+        source = r"""\documentclass{article}\title{A manuscript}\author{Example author}
+\begin{document}\maketitle\section{First}\subsection{Part one}Text.\end{document}"""
+        page, report = self.convert(self.zip({"main.tex": source}))
+        self.assertIn("<h1>A manuscript</h1>", page)
+        self.assertIn("Example author", page)
+        self.assertIn('aria-label="Table of contents"', page)
+        for section in ("first", "part-one"):
+            self.assertIn(f'href="#{section}"', page)
+            self.assertIn(f'<section id="{section}"', page)
+        self.assertEqual(report["warnings"], [])
+
+    @unittest.skipUnless(shutil.which("pandoc"), "Pandoc is required")
     def test_section_appendix_and_shared_theorem_counters(self):
         source = r"""\documentclass{article}
 \usepackage{amsmath,amsthm}

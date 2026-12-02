@@ -15,6 +15,8 @@ window.MathJax = {
   options: {
     safeOptions: {
       allow: { URLs: 'safe', classes: 'safe', cssIDs: 'safe', styles: 'safe' },
+      // Equation links target IDs such as "mjx-eqn:eq:motion".
+      idPattern: /^mjx-(?:[-\w.]+|eqn:[-\w.:]+)$/,
       safeProtocols: { http: true, https: true, file: false, javascript: false, data: false }
     }
   },

@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>von Neumann algebra · Lecture notes</title><meta name="description" content="The classification of von Neumann algebras, the role of factors, and the GNS construction.">
+<style>
+:root{color-scheme:light;font-family:Georgia,'Times New Roman',serif;color:#21353b;background:#fbfdfc}*{box-sizing:border-box}body{margin:0;font-size:18px;line-height:1.75}header,main,footer{max-width:54rem;margin:auto;padding:1.5rem 1.4rem}header{font-family:system-ui,sans-serif;border-bottom:1px solid #dbe4e1;font-size:.9rem}header a{margin-right:1.5rem}a{color:#246961;text-underline-offset:3px}h1,h2,h3{line-height:1.25;margin-top:2rem}h1{font-size:2.2rem}h2{font-size:1.6rem}p{overflow-wrap:anywhere}img{max-width:100%;height:auto}figure{margin:2rem 0;text-align:center}figcaption{font-size:.9rem;color:#536461}table{border-collapse:collapse;display:block;overflow:auto;max-width:100%}td,th{padding:.45rem .7rem;border-bottom:1px solid #dbe4e1}.math.display{display:block;overflow-x:auto;overflow-y:hidden;margin:1.4rem 0;padding:1rem .4rem}mjx-container{max-width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#edf2f0;border-radius:.4rem;font-size:.85rem}code{font-size:.88em}.theorem,.lemma,.proposition,.definition,.corollary{border-left:3px solid #5b8a80;padding:.2rem 1rem;margin:1.5rem 0}.proof{padding:.2rem 1rem}.conversion-notice{background:#f1f5f3;border:1px solid #d4e1db;padding:1rem;margin:1.5rem 0;font: .88rem/1.6 system-ui,sans-serif}.conversion-notice summary{cursor:pointer;font-weight:600}#math-status{font:.85rem/1.5 system-ui,sans-serif;color:#647770}footer{font: .85rem/1.6 system-ui,sans-serif;border-top:1px solid #dbe4e1;margin-top:3rem}#TOC{font: .95rem/1.6 system-ui,sans-serif;padding:1rem;background:#f1f5f3}.unconverted-latex{color:#6d3f24}@media(max-width:600px){body{font-size:17px}h1{font-size:1.8rem}header,main,footer{padding:1.2rem}}
+#TOC summary{cursor:pointer;font-weight:600}#TOC ul{padding-left:1.3rem;margin:.45rem 0}
+@media(max-width:700px){.math.inline{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}}
+</style>
+<script src="../../../assets/mathjax-config.js"></script>
+<script defer src="../../../assets/owner-ui.js"></script>
+<script defer src="../../../assets/vendor/mathjax/tex-svg.js" onerror="document.getElementById('math-status').textContent='Formula rendering could not load. Reload this page to try again.'"></script>
+</head><body><header><a href="../../../">Research homepage</a><a href="../../../?note=von-neumann-algebra">Topic overview</a><a data-owner-only hidden href="../../../import.html?topic=von-neumann-algebra">Replace LaTeX ZIP</a></header>
+<main><h1>The classification of von Neumann algebra </h1>
+<p class="byline">Hestia</p>
+<nav id="TOC" aria-label="Table of contents">
+<details open><summary>Contents</summary>
+<ul>
+<li><a href="#introduction" id="toc-introduction">1. Introduction</a></li>
+<li><a href="#mathematical-foundation-from-c-algebras-to-von-neumann-algebras" id="toc-mathematical-foundation-from-c-algebras-to-von-neumann-algebras">2. Mathematical Foundation: from C*-algebras to von Neumann algebras</a>
+<ul>
+<li><a href="#definition" id="toc-definition">Definition</a></li>
+<li><a href="#why-factors" id="toc-why-factors">Why factors?</a>
+<ul>
+<li><a href="#factors-in-qft" id="toc-factors-in-qft">Factors in QFT</a></li>
+<li><a href="#every-non-factor-algebra-is-a-combination-of-factors" id="toc-every-non-factor-algebra-is-a-combination-of-factors">Every non-factor algebra is a combination of factors</a></li>
+</ul></li>
+<li><a href="#classification" id="toc-classification">Classification</a>
+<ul>
+<li><a href="#projector" id="toc-projector">Projector</a></li>
+<li><a href="#renormalization-scheme" id="toc-renormalization-scheme">Renormalization scheme</a></li>
+</ul></li>
+</ul></li>
+<li><a href="#gns-construction" id="toc-gns-construction">3. GNS construction</a></li>
+</ul>
+</details>
+</nav>
+<article>
+<section id="introduction" class="level2">
+<h2>1. Introduction</h2>
+<p>There are several motivations to study von Neumann algebra:</p>
+<ol>
+<li><p><strong>Enlarging C*-algebra:</strong> As is well known, every C*-algebra <span class="math inline">\(\mathfrak{A}\)</span> is isomorphic to a norm-closed subalgebra of bounded operators on a Hilbert space <span class="math inline">\(\mathfrak{H}\)</span>, i.e., <span class="math inline">\(\pi(\mathfrak{A})\subseteq\mathcal{L}(\mathfrak{H})\)</span>, where <span class="math inline">\(\pi\)</span> is a representation of <span class="math inline">\(\mathfrak{A}\)</span>. In general, there exist many inequivalent representations, but in each representation, the image algebra <span class="math inline">\(\pi(\mathfrak{A})\)</span> is closed under the uniform operator topology. To analyze a representation of <span class="math inline">\(\mathfrak{A}\)</span>, we study the action of the algebra on vectors and subspaces of the Hilbert space. It is natural to consider all operators that approximate the elements of <span class="math inline">\(\pi(\mathfrak{A})\)</span> on any finite-dimensional subspace. We can complete the operator algebra under a topology that is weaker than the uniform topology on the entire space, but nevertheless maintains a form of uniformity over finite-dimensional subspaces. But the closure of C*-algebra is independent on the specific choice of topology. The enlarged algebra is an example of a von Neumann algebra.</p></li>
+<li><p><strong>AQFT:</strong></p>
+<p>The algebra <span class="math inline">\(\mathfrak{A}(\mathcal{O})\)</span> can be interpreted as the collection of observables localized in the spacetime region <span class="math inline">\(\mathcal{O}\)</span>, which gives rise to the correspondence: <span class="math display">\begin{align}
+        \mathcal{O}\to \mathfrak{A}(\mathcal{O)}
+    \tag{1.1}\end{align}</span> This assignment forms a net of observable algebras <span class="math inline">\(\mathfrak{A}\)</span>, which captures the intrinsic structure of the theory and plays a fundamental role in subregion-subalgebra duality.</p>
+<p>To rigorously analyze the operator topologies within these algebras, we must utilize the topological concept of a net, which is a generalization of a sequence indexed by directed set. We briefly highlight one crucial property of topological nets (more details can be fund in <span class="citation" data-cites="Sorce:2023fdx">(Sorce 2024)</span>).</p>
+<ol type="i">
+<li><p>A topology is completely determined by its convergent nets, i.e., if <span class="math inline">\(X\)</span> is a space and <span class="math inline">\(\mathcal{T}_1,\mathcal{T}_2\)</span> are two topologies on <span class="math inline">\(X\)</span> such that we have <span class="math inline">\(x_\lambda\to x\)</span> in <span class="math inline">\(\mathcal{T}_2\)</span>, here <span class="math inline">\(\lambda\)</span> is an element of directed set, if and only if <span class="math inline">\(x_{\lambda}\to\)</span> in <span class="math inline">\(\mathcal{T}_2\)</span>, then we have <span class="math inline">\(\mathcal{T}_1=\mathcal{T}_2\)</span>. This is a consequence of the more general case <span class="math inline">\(\mathcal{T}_1\subseteq \mathcal{T}_2\)</span> which means that every set which is open with respect to <span class="math inline">\(\mathcal{T}_1\)</span> is open with respect to <span class="math inline">\(\mathcal{T}_2\)</span>. In this case, we say that <span class="math inline">\(\mathcal{T}_1\)</span> is weaker than <span class="math inline">\(\mathcal{T}_2\)</span>, <span class="math inline">\(\mathcal{T}_2\)</span> is stronger than <span class="math inline">\(\mathcal{T}_1\)</span>.Crucially, in a weaker topology, more nets converge because there are fewer open sets to satisfy. To understand this better, we consider a simple example.</p>
+<div class="example">
+<p><strong>Example 1.1</strong>. <em>Let <span class="math inline">\(X=(0,2)\)</span> be the space, the two topologies are <span class="math inline">\(\mathcal{T}_1=\{\emptyset,X,(1/2,1)\} \subset \mathcal{T}_2=\{\emptyset,X,(1/2,1),(1,2),(1/3,2/3)\}\)</span>, since topology can be regarded as a list of open sets. It’s obvious any set is open with respect to <span class="math inline">\(\mathcal{T}_1\)</span> is also open with respect to <span class="math inline">\(\mathcal{T}_2\)</span>. Now consider a sequence <span class="math display">\begin{align}
+                x_n=0.2,1.5,0.2,1.5,\cdots
+            \tag{1.2}\end{align}</span> This sequence convergent to any point in the open set <span class="math inline">\((0,2)\)</span> and <span class="math inline">\(0.2\notin (1/2,1),1.5\notin (0,2)\)</span>, therefore this set is convergent with respect to <span class="math inline">\(\mathcal{T}_1\)</span>. Now remember that we say a sequence <span class="math inline">\(x_n\)</span> convergence to <span class="math inline">\(x\)</span> if and only if for any open set <span class="math inline">\(U\)</span> contain <span class="math inline">\(x\)</span>, <span class="math inline">\(\exists N\)</span> such that <span class="math inline">\(\forall n\geq N\)</span>, we have <span class="math inline">\(x_n\in U\)</span>. For <span class="math inline">\(1.5\in (1/3,2/3), 0.2\notin (1/3,2/3)\)</span>, the sequence <span class="math inline">\(x_n\)</span> do not converge with respect to <span class="math inline">\(\mathcal{T}_2\)</span>.</em></p>
+</div></li>
+</ol>
+<p>This mathematical property directly reflects why AQFT relies on weak topologies (like the Weak Operator Topology): physically, highly oscillating operator sequences that would normally diverge in norm can perfectly converge under local, lower-resolution observations, allowing us to mathematically close the algebra of observables.</p></li>
+<li><p><strong>Generalized entropy formula:</strong> The generalized entropy formula: <span class="math display">\begin{equation}
+    S_{gen} = \frac{A}{4G_N\hbar} + S_{ee}.
+\tag{1.3}\end{equation}</span> This represents a UV-finite quantity. The UV divergence inherent in the bulk entanglement entropy <span class="math inline">\(S_{ee}\)</span> is exactly absorbed by the renormalization of the gravitational constant <span class="math inline">\(G_N\)</span> in the area term. With the help of von Neumann algebra we can understand this equation better.</p></li>
+<li><p><strong>Entanglement entropy:</strong> In general relativity, spacetime is modeled as a smooth manifold, allowing us to define geometric features, causal structures, and the notion of time. However, this smooth geometric description is only strictly valid in the semiclassical limit, where <span class="math inline">\(G_N \to 0\)</span>. As one moves away from the semiclassical regime and incorporates quantum fluctuations, the classical geometric structure begins to dissolve into a fuzzy geometry. Alternatively, if we start from quantum gravity at finite <span class="math inline">\(G_N\)</span>, how does smooth geometry emerge from quantum gravity in the <span class="math inline">\(G_N \to 0\)</span> limit, and what is the underlying physical and mathematical mechanism?</p>
+<p>To address this, we turn to the AdS/CFT correspondence, where a boundary conformal field theory (CFT) is dual to a bulk quantum gravity theory. In this duality, the boundary degrees of freedom, <span class="math inline">\(N\)</span>, correspond to <span class="math inline">\(1/G_N\)</span> in the bulk. Thus, the limit <span class="math inline">\(N \to \infty\)</span> corresponds to <span class="math inline">\(G_N \to 0\)</span>, and the problem translates to understanding how bulk geometry emerges from a CFT in the large-<span class="math inline">\(N\)</span> limit. Recent developments indicate that quantum entanglement is the crucial mechanism. Through the Ryu-Takayanagi (RT) formula and subsequent developments in entanglement wedge reconstruction (subregion-subregion duality proposed by Maldacena), it shows that entanglement plays an essential role in understanding spacetime structure. However, the explicit relation between them remains elusive. If we can understand that how the entanglement involves in <span class="math inline">\(N\to \infty\)</span>, we may approach to the truth.</p>
+<p>Nevertheless, the strict <span class="math inline">\(N \to \infty\)</span> limit introduces infinite entanglement structures. Consequently, the Hilbert space cannot be factorized into a simple tensor product of two subsystems (<span class="math inline">\(\mathfrak{H}= \mathfrak{H}_R \otimes \mathfrak{H}_L\)</span>). Because the subsystems cannot be strictly distinguished, information cannot be completely localized to one subregion, necessitating a shift away from standard Hilbert space factorizations. We can consider this through the following examples.</p>
+<figure>
+<img src="media/latt.png" />
+</figure>
+<blockquote>
+<p><strong>Examples of Systems with Non-factorizable Hilbert Spaces</strong></p>
+<p>Suppose we attempt to divide a system into two spatial subsystems, <span class="math display">\begin{equation}
+        \mathfrak{H}= \mathfrak{H}_R \otimes \mathfrak{H}_L.
+    \tag{1.4}\end{equation}</span></p>
+<ol type="1">
+<li><p><strong>Lattice Gauge Theory:</strong> In a lattice gauge system of 1-dimensional infinite length , a Wilson line <span class="math inline">\(U_{ij} = \mathcal{P}e^{i\int_{x_i}^{x_j} A}\)</span> is a gauge-invariant observable which transform as <span class="math inline">\(U_{ij}\to V_iU_{ij}V_j^{\dagger}\)</span>, here <span class="math inline">\(V_i\)</span> is gauge transformation. If cut in some place, the split variables are no longer gauge-invariant. Thus, the Hilbert space cannot be naively factorized into <span class="math inline">\(R\)</span> and <span class="math inline">\(L\)</span> regions without breaking gauge symmetry.</p></li>
+<li><p><strong>Infinite Spin Chains:</strong> Consider an entangled state of <span class="math inline">\(R\)</span> and <span class="math inline">\(L\)</span> systems defined as <span class="math display">\begin{equation}
+            |\phi_\theta\rangle = \cos\theta|00\rangle + \sin\theta|11\rangle,
+        \tag{1.5}\end{equation}</span> where <span class="math inline">\(\theta \in (0, \pi/4]\)</span>. The state for the full lattice is <span class="math display">\begin{equation}
+            |\Phi_\theta\rangle = \bigotimes_{i=1}^N |\phi_\theta\rangle_i.
+        \tag{1.6}\end{equation}</span> As <span class="math inline">\(N \to \infty\)</span>, the global state contains infinite entanglement. Flipping spins to reach a product state requires infinite energy. States with different <span class="math inline">\(\theta\)</span> differ by an infinite amount of entanglement and therefore belong to distinct superselection sectors.</p></li>
+<li><p><strong>QFT on a Cauchy Surface:</strong> If we divide a constant-time Cauchy surface at <span class="math inline">\(x=0\)</span>, the continuum limit results in strictly infinite (UV-divergent) entanglement entropy between the <span class="math inline">\(R\)</span> and <span class="math inline">\(L\)</span> regions due to arbitrarily short-distance correlations across the boundary.</p></li>
+</ol>
+</blockquote>
+<p>The first example fundamentally differs from the others, as gauge invariance inherently prevents factorization. To resolve this on a lattice, one must introduce an "extended Hilbert space" featuring classical edge modes at the entangling boundary to absorb gauge transformations. The latter two examples involve infinite entanglement. To regulate this infinity, we can introduce a short-distance cutoff <span class="math inline">\(\epsilon\)</span> to ensure entanglement entropy is finite. In spin case, we can calculate quantum informational quantities at finite <span class="math inline">\(N\)</span>, then take <span class="math inline">\(N\to \infty\)</span>; in QFT, we can put our theory on a lattice, with the short-distance cutoff <span class="math inline">\(\epsilon\)</span>. If we put it on the lattice how to ensure the factorization preserve gauge invariance? Using this regularization procedure and replica tricks, we can extract regularization-independent data. However, because the divergence ultimately returns in the strict continuum limit, we are forced to generalize our definition of a subsystem beyond Hilbert space factorization entirely.</p>
+<p>To rigorously capture this emergent entanglement structure, we require a generalized notion of a subsystem. This is achieved by employing operator subalgebras. Von Neumann algebras are specifically designed to describe such physical subsystems in QFT and quantum many-body physics where standard tensor factorization fails.</p>
+<p>And also the classification of von Neumann algebras provides a mathematical taxonomy for the types of entanglement present in a theory. A key concept here is subregion-subalgebra duality, which is the rigorous algebraic formalization of subregion-subregion duality (entanglement wedge reconstruction). The subregion of bulk <span class="math inline">\(O_1,O_2\)</span> is dual to the subalgebra of boundary <span class="math inline">\(\mathcal{A}_1,\mathcal{A}_2\)</span>, the relation of the subregion translated into the algebra structure of the boundary, i.e., if <span class="math inline">\(O_1\subset O_2\)</span>, then <span class="math inline">\(\mathcal{A}_1\subset \mathcal{A}_2\)</span>; if <span class="math inline">\(O_1\cap D (O_2)=\emptyset\)</span>, here <span class="math inline">\(D(O_2)\)</span> is the domain of dependence of <span class="math inline">\(O_2\)</span>, then <span class="math inline">\([\mathcal{A}_1,\mathcal{A}_2]=0\)</span>. The duality based on</p>
+<ol type="I">
+<li><p>only defined in <span class="math inline">\(N\to \infty\)</span>;</p></li>
+<li><p>exists the transition of type I to type III<span class="math inline">\(_1\)</span>.</p></li>
+</ol>
+<p>This perspective is conceptually aligned with <strong>Gelfand duality</strong>, which states that the algebra of continuous functions on a topological space uniquely characterizes the space itself. This principle is heavily utilized in defining noncommutative geometries. Similarly, in holography, the bulk spacetime region can be viewed as the emergent geometrization of an abstract operator algebra residing on the boundary.</p></li>
+</ol>
+</section>
+<section id="mathematical-foundation-from-c-algebras-to-von-neumann-algebras" class="level2">
+<h2>2. Mathematical Foundation: from C*-algebras to von Neumann algebras</h2>
+<section id="definition" class="level3">
+<h3>Definition</h3>
+<div class="definition">
+<p><strong>Definition 2.1</strong> (algebra). <em>Consider a vector space <span class="math inline">\(\mathfrak{A}\)</span> over a complex field <span class="math inline">\(\mathbb{C}\)</span>. <span class="math inline">\(\mathfrak{A}\)</span> is called algebra if it’s equipped multiply <span class="math inline">\(AB,\forall A,B\in \mathfrak{A}\)</span> and <span class="math inline">\(\forall A,B,C\in\mathfrak{A}\)</span> satisfy</em></p>
+<ul>
+<li><p><em>associative: <span class="math inline">\((AB)C=A(BC)\)</span>;</em></p></li>
+<li><p><em>distributive: <span class="math inline">\(A(B+C)=AB+AC\)</span>;</em></p></li>
+<li><p><em><span class="math inline">\(\alpha\beta(AB)=\alpha A\beta B,\forall \alpha,\beta \in \mathbb{C}\)</span>.</em></p></li>
+</ul>
+</div>
+<p>If <span class="math inline">\(AB=BA\)</span>, then <span class="math inline">\(\mathfrak{A}\)</span> is commutative or abelian.</p>
+<div class="definition">
+<p><strong>Definition 2.2</strong> (involution/adjoint operation). <em>consider a map <span class="math inline">\(*:A\in \mathfrak{A}\mapsto A^*\in \mathfrak{A}\)</span> is called involution with</em></p>
+<ul>
+<li><p><em><span class="math inline">\(A^{**}=A\)</span>;</em></p></li>
+<li><p><em><span class="math inline">\((AB)^*=B^*A^*\)</span>;</em></p></li>
+<li><p><em><span class="math inline">\((\alpha A+\beta B)^*=\bar{\alpha} A^*+\bar{\beta}B^*\)</span></em></p></li>
+</ul>
+</div>
+<p>If an algebra equipped with adjoint operation is called <em>*-algebra</em>. A subset <span class="math inline">\(\mathfrak{B}\subset \mathfrak{A}\)</span> is called self-adjoint if <span class="math inline">\(A\in B,A^*\in B\)</span>.</p>
+<div id="norm-condition" class="definition">
+<p><strong>Definition 2.3</strong> (normed algebra). <em><span class="math inline">\(\mathfrak{A}\)</span> is normed algebra if <span class="math inline">\(\forall A\in \mathfrak{A}\)</span>, we can define the norm of <span class="math inline">\(\mathfrak{A}\)</span> which is real number and satisfying(definition of norm)</em></p>
+<ol>
+<li><p><em><span class="math inline">\(\norm{A}\geq 0\&amp; \norm{A}=0 \text{ iff } A=0\)</span>;<span id="positivity of norm" label="positivity of norm"></span></em></p></li>
+<li><p><em><span class="math inline">\(\norm{\alpha A}=|\alpha|\norm{A}\)</span>;</em></p></li>
+<li><p><em><span class="math inline">\(\norm{A+B}\leq \norm{A}+\norm{B}\)</span>;</em></p></li>
+<li><p><em><span class="math inline">\(\norm{AB}\leq \norm{A}\norm{B}\)</span>.</em></p></li>
+</ol>
+</div>
+<p>Then the norm defines a metric topology on <span class="math inline">\(\mathfrak{A}\)</span> which is called uniform topology. The neighborhoods of an element <span class="math inline">\(A\in\mathfrak{A}\)</span> in this topology is given by <span class="math display">\begin{align}
+    \mathcal{U}(A,\epsilon)=\{B\in\mathfrak{A}|\norm{B-A}&lt;\epsilon\},  \epsilon&gt;0
+\tag{2.1}\end{align}</span></p>
+<div class="definition">
+<p><strong>Definition 2.4</strong> (complete). <em>Consider a Cauchy sequence, <span class="math inline">\(\{A_n\}\)</span> satisfy <span class="math inline">\(\norm{A_n-A_m}\to 0, n,m\to \infty\)</span>. <span class="math inline">\(\mathfrak{A}\)</span> is complete means that <span class="math inline">\(\exists A\in \mathfrak{A}\)</span> s.t. <span class="math inline">\(\forall A_n, \norm{A_n-A}\to 0\)</span>.</em></p>
+</div>
+<div class="example">
+<p><strong>Example 2.1</strong>. <em>Consider rational set <span class="math inline">\(\mathbb{Q}\)</span> which is incomplete, we can consider a simple case <span class="math inline">\(\{1,1.4,1.41,1.414,\cdots\}\)</span>, the limit is <span class="math inline">\(\sqrt{2}\notin \mathbb{Q}\)</span>. The real set is complete, all the limit is in the set.</em></p>
+<p><em><strong>Rmk:</strong> Complete is different from dense.</em></p>
+<div class="definition">
+<p><em><strong>Definition 2.5</strong> (dense). <em><span class="math inline">\(A\subset X,\forall x\in X,\exists a_n\in A\)</span>, s.t., <span class="math inline">\(\lim_{n\to \infty}\norm{a_n-x}\to 0\)</span> which means <span class="math inline">\(\bar{A}=X\)</span>. Then A is dense in X.</em></em></p>
+</div>
+<p><em>In our case, <span class="math inline">\(\mathbb{Q}\)</span> is dense subset of <span class="math inline">\(\mathbb{R}\)</span>.</em></p>
+</div>
+<p>If <span class="math inline">\(\mathfrak{A}\)</span> is complete with respect to norm topology, we called it <em>Banach algebra</em>. If we can add involution structure which is consistent with norm, the consistent means <span class="math inline">\(\norm{A}=\norm{A^*}\)</span>, then we call it as <em>Banach *-algebra</em>. With aforementioned information we can define C*-algebra.</p>
+<div class="definition">
+<p><strong>Definition 2.6</strong> (C*-algebra). <em>A C*-algebra is a Banach *-algebra <span class="math inline">\(\mathfrak{A}\)</span> with <span class="math display">\begin{align}
+        \norm{A}^2=\norm{A^*A},\forall A\in\mathfrak{A}
+    \tag{2.2}\end{align}</span></em></p>
+</div>
+<p>Rigorously,</p>
+<blockquote>
+<p><strong>Definition 2.6<span class="math inline">\(^{\prime}\)</span>.</strong> <span class="math inline">\(\mathfrak{A}\)</span> is an associative <span class="math inline">\(\mathbb{C}\)</span>-algebra, <span class="math inline">\(\norm{.}\)</span> is an norm on the <span class="math inline">\(\mathbb{C}\)</span>-vector space <span class="math inline">\(\mathfrak{A}\)</span>, a <span class="math inline">\(\mathbb{C}\)</span>-anti-linear map, <span class="math inline">\(*:\mathfrak{A}\to\mathfrak{A},A\mapsto A^*\)</span>. Then <span class="math inline">\((\mathfrak{A},\norm{.},*)\)</span> is called C*-algebra, if <span class="math inline">\((\mathfrak{A},\norm{.})\)</span> is complete and <span class="math inline">\(\forall A,B \in \mathfrak{A}\)</span>,</p>
+<ol>
+<li><p><span class="math inline">\(A^{**}=A\)</span>;</p></li>
+<li><p><span class="math inline">\((AB)^*=B^*A^*\)</span>;</p></li>
+<li><p><span class="math inline">\(\norm{A^*}=\norm{A}\)</span> (* isometry);<span id="isometry"></span></p></li>
+<li><p><span class="math inline">\(\norm{A^*A}=\norm{A}^2\)</span> (C* condition).<span id="cstar-condition"></span></p></li>
+</ol>
+</blockquote>
+<p>A norm (not necessarily complete ) on <span class="math inline">\(\mathfrak{A}\)</span> satisfying condition <a href="#isometry">3</a> and <a href="#cstar-condition">4</a> is called a C*-norm. Using <a href="#cstar-condition">4</a>, we can deduce <a href="#isometry">3</a>. <span class="math display">\begin{align}
+    &amp;\norm{A}^2=\norm{A^*A}\leq \norm{A}\norm{A^*}\notag\\
+    &amp;\to \norm{A}\leq \norm{A^*}\notag\\
+    &amp;\norm{A^*}^2=\norm{AA^*}\leq \norm{A^*}\norm{A}\notag\\
+    &amp;\to \norm{A^*}\leq \norm{A}
+\tag{2.3}\end{align}</span> Then we can conclude <span class="math inline">\(\norm{A}=\norm{A^*}\)</span>. Let’s consider several examples.</p>
+<div class="example">
+<p><strong>Example 2.2</strong>. <em>Consider complex Hilbert space <span class="math inline">\(\mathfrak{H}\)</span>, <span class="math inline">\(\mathfrak{A}=\mathcal{B}(\mathfrak{H})\)</span> is a bounded operator on <span class="math inline">\(\mathfrak{H}\)</span>, the sums and product of <span class="math inline">\(\mathcal{B}(\mathfrak{H})\)</span> are defined in a standardized manner. The norm is operator norm <span class="math display">\begin{align}
+        \norm{A}=\text{sup}\{tr(AM)|M\in End(\mathfrak{H}),tr(M)=1\}
+    \tag{2.4}\end{align}</span> <span class="math inline">\(\mathcal{L}(\mathfrak{H})\)</span> is C*-algebra, we can see it by only verifying <a href="#cstar-condition">4</a>. The condition <a href="#isometry">3</a> is obvious by the definition <span class="math inline">\(tr(AM)=(u,Au)=(uA^*,u)=tr(A^*M),M=u\otimes u\)</span>. <span class="math display">\begin{align}
+        \norm{A}^2&amp;=\text{sup}\{(Au,Au)|u\in \mathfrak{H}, \norm{u}=1\}\notag\\
+        &amp;=\text{sup}\{(u,A^*Au)|u\in \mathfrak{H}, \norm{u}=1\}\notag\\
+        &amp;\leq\text{sup}\{\norm{u}\norm{A^*Au}|u\in \mathfrak{H}, \norm{u}=1\}\notag\\
+        &amp;=\norm{A^*A}\notag\\
+        &amp;\leq\norm{A^*}\norm{A}\notag\\
+        &amp;=\norm{A}^2\notag\\
+        \norm{A}^2&amp;=\norm{AA^*}
+    \tag{2.5}\end{align}</span> Any uniformed closed (complete) subalgebra of <span class="math inline">\(\mathcal{B}(\mathfrak{H})\)</span> which is self-adjoint is also C*-algebra.</em></p>
+</div>
+<div class="example">
+<p><strong>Example 2.3</strong>. <em>Consider the self-adjoint compact operators on the Hilbert space <span class="math inline">\(\mathcal{B}\mathcal{C}(\mathfrak{H})\)</span>, it’s automatically complete since the uniform limit of a set of compact operators on <span class="math inline">\(\mathfrak{H}\)</span> is automatically compact. <span class="math inline">\(\mathcal{L}\mathcal{C}(\mathfrak{H})\)</span> is also C*-algebra since it’s the sub-algebra of bounded operators.</em></p>
+</div>
+<div class="example">
+<p><strong>Example 2.4</strong>. <em>Let <span class="math inline">\(X\)</span> be compact Hausdorff space, <span class="math inline">\(C_0(x)\)</span> is the continuous functions over <span class="math inline">\(X\)</span> and vanish at <span class="math inline">\(\infty\)</span>, that is , <span class="math inline">\(\forall f\in C_0(x),\epsilon&gt;0,K\subseteq X, K\)</span> is compact, s.t., <span class="math inline">\(|f(x)|&lt;\epsilon, \forall x\in X\setminus K\)</span>. <span class="math inline">\(C_0(x)\)</span> is complete which is ensured by the compact property. The sum and multiply is the usual definition of functions. The involution is defined by <span class="math inline">\(f^*(x)=\bar{f}(x)\)</span>. The norm is defined by <span class="math inline">\(\norm{f}=\text{sup}\{|f(x)|;x\in X\}\)</span>. We can verify that <span class="math display">\begin{align}
+        \norm{f^*f}&amp;=\text{sup}\{|f^*(x)f(x_|;x\in X\}\notag\\
+        &amp;=\norm{f}^2
+    \tag{2.6}\end{align}</span> Then <span class="math inline">\(C_0(x)\)</span> is commutative C*-algebra. If we consider a measure <span class="math inline">\(\mu\)</span> on <span class="math inline">\(X\)</span> and <span class="math inline">\(\mathfrak{H}=L^2(X,\mu)\)</span> which means we define <span class="math inline">\(\mu^2\)</span> integral function over <span class="math inline">\(X\)</span>. <span class="math inline">\(C_0(x)\subset \mathcal{B}(\mathfrak{H})\)</span> is the algebra of multiplication operators on <span class="math inline">\(\mathfrak{H}\)</span>.</em></p>
+</div>
+<p>C*-algebra do not need identity. An identity <span class="math inline">\(\mathbb{I}\)</span> of C*-algebra <span class="math inline">\(\mathfrak{A}\)</span> is an element such that <span class="math display">\begin{align}
+    A=A\mathbb{I}=\mathbb{I}A,\forall A\in \mathfrak{A}
+\tag{2.7}\end{align}</span> It’s easy to verify that identity is unique, thus <span class="math inline">\(\mathbb{I}^*=\mathbb{I}\)</span>. In our previous example, <span class="math inline">\(\mathcal{L}\mathcal{C}(\mathfrak{H})\)</span> possesses an identity iff <span class="math inline">\(\mathfrak{H}\)</span> is finite-dimensional. According to the definition of compact operator it maps a unit ball into relatively compact subset. But the unit ball is compact only in finite dimension(according to Riesz’s Lemma). And <span class="math inline">\(C_0(x)\)</span> has an identity iff <span class="math inline">\(X\)</span> is compact. If <span class="math inline">\(X\)</span> is not compact which means that <span class="math inline">\(\lim_{x\to\infty}\mathbb{I}(x)\neq0\)</span> which violates the definition.</p>
+<div class="definition">
+<p><strong>Definition 2.7</strong> (commutant). <em>Let <span class="math inline">\(\mathfrak{H}\)</span> be the Hilbert space and <span class="math inline">\(\mathfrak{B}\subseteq \mathcal{B}(\mathfrak{H})\)</span> be any subset. We define the commutant of this set as: <span class="math display">\begin{align}
+        \mathfrak{B}&#x27;=\{B\in \mathcal{B}(\mathfrak{H})|[A,B]=0,\forall A\in \mathfrak{B}\}
+    \tag{2.8}\end{align}</span> <span class="math inline">\(\mathfrak{B}&#39;\)</span> is Banach algebra since it’s closed under multiplication, addition and taking limits in the norm topology. If <span class="math inline">\(\mathfrak{B}\)</span> is self-adjoint, <span class="math inline">\(\mathfrak{B}&#39;\)</span> is C*-algebra. In general, <span class="math inline">\(\mathfrak{B}\)</span> may not contain the identity; nevertheless, <span class="math inline">\(\mathfrak{B}&#39;\)</span> must contain identity <span class="math inline">\(\mathbb{I}\)</span>, since it commute with all operators. We can also define bicommutant <span class="math inline">\(\mathfrak{B}&#39;&#39;=(\mathfrak{B}&#39;)&#39;\)</span>, it’s easy to verify that <span class="math inline">\(\mathfrak{B}\subset \mathfrak{B}&#39;&#39;\)</span>. A simple reason <span class="math inline">\(\mathfrak{B}\)</span> might be strictly smaller than <span class="math inline">\(\mathfrak{B}&#39;&#39;\)</span> is that <span class="math inline">\(\mathfrak{B}&#39;&#39;\)</span> always contains <span class="math inline">\(\mathfrak{I}\)</span>, whereas <span class="math inline">\(\mathfrak{B}\)</span> might not.</em></p>
+</div>
+<div id="sequence" class="remark">
+<p><strong>Remark 2.1</strong>. <em>Let <span class="math inline">\(\mathfrak{B}\)</span> be any subset of <span class="math inline">\(\mathcal{B}(\mathfrak{H})\)</span>. It is a fundamental property of commutants that a set is always contained in its double commutant, so we have <span class="math inline">\(\mathfrak{B}\subset \mathfrak{B}&#39;&#39;\)</span>. Taking the commutant of both sides reverses the inclusion, yielding <span class="math inline">\(\mathfrak{B}&#39; \supset (\mathfrak{B}&#39;&#39;)&#39; = \mathfrak{B}&#39;&#39;&#39;\)</span>. On the other hand, applying the initial property to the subset <span class="math inline">\(\mathfrak{B}&#39;\)</span> directly gives <span class="math inline">\(\mathfrak{B}&#39; \subset (\mathfrak{B}&#39;)&#39;&#39; = \mathfrak{B}&#39;&#39;&#39;\)</span>. Combining these two inclusions, we obtain the equality <span class="math inline">\(\mathfrak{B}&#39; = \mathfrak{B}&#39;&#39;&#39;\)</span>. Consequently, by taking successive commutants, we establish the sequences of equalities <span class="math inline">\(\mathfrak{B}&#39; = \mathfrak{B}&#39;&#39;&#39; = \mathfrak{B}^{(v)} = \cdots\)</span> and <span class="math inline">\(\mathfrak{B}&#39;&#39; = \mathfrak{B}^{(iv)} = \mathfrak{B}^{(vi)} = \cdots\)</span>.</em></p>
+</div>
+<div class="example">
+<p><strong>Example 2.5</strong>. <em>Let’s consider 2-qubit system. The Hilbert space can be decomposed into the tensor product of two subsystem <span class="math inline">\(\mathfrak{H}=\mathfrak{H}_1\otimes\mathfrak{H}_2\)</span>. Let <span class="math inline">\(\mathfrak{A}_0=\{\sigma_{x_1},\sigma_{z_1}\}\)</span> be a simple subset of operator acting only on <span class="math inline">\(\mathfrak{H}_1\)</span>. Then its commutant is <span class="math inline">\(\mathfrak{A}_0&#39;=\{\mathbb{I}_1\otimes\mathcal{O_2}\}\)</span>, where <span class="math inline">\(\mathcal{O_2}\)</span> represents any operator acting on <span class="math inline">\(\mathfrak{H}_2\)</span>. The bicommutant is <span class="math inline">\(\mathfrak{A}=\mathfrak{A}_0&#39;&#39;=\{\mathcal{O_1}\otimes\mathbb{I}\}\)</span>, where <span class="math inline">\(\mathcal{O_1}=M_2(\mathbb{C})\)</span> which means full algebra of operators on <span class="math inline">\(\mathfrak{H}_1\)</span>. It’s easy to see that <span class="math inline">\(\mathfrak{A}_0\subset \mathfrak{A}\)</span>.</em></p>
+</div>
+<div class="definition">
+<p><strong>Definition 2.8</strong> (von Neumann algebra). <em>A von Neumann algebra on <span class="math inline">\(\mathfrak{H}\)</span> is a *-subalgebra <span class="math inline">\(\mathfrak{B}\)</span> of <span class="math inline">\(\mathcal{B}(\mathfrak{H})\)</span> such that <span class="math display">\begin{align}
+        \mathfrak{B}=\mathfrak{B}&#x27;&#x27;,
+    \tag{2.9}\end{align}</span> which inherently indicates that von Neumann algebra always contains identity. The center of von Neumann algebra, <span class="math inline">\(\mathfrak{Z}(\mathfrak{B})\)</span>, is defined by <span class="math display">\begin{align}
+        \mathfrak{Z}(\mathfrak{B})=\mathfrak{B}\wedge \mathfrak{B}&#x27;=\mathfrak{B}\cap \mathfrak{B}&#x27;
+    \tag{2.10}\end{align}</span> A von Neumann algebra is called factor if it has trivial center, i.e., <span class="math inline">\(\mathfrak{Z}(\mathfrak{B})=\mathbb{C}\mathbb{I}\)</span>.</em></p>
+</div>
+<p>It’s easy to see that both <span class="math inline">\(\mathfrak{A}_0&#39;\)</span> and the bicommutant <span class="math inline">\(\mathfrak{A}\)</span> defined in the previous example are von Neumann algebras.</p>
+<div class="remark">
+<p><strong>Remark 2.2</strong> (Example of a non-factor). <em>Let’s modify the previous example and consider the von Neumann algebra <span class="math inline">\(\mathfrak{A}_0\)</span> generated solely by <span class="math inline">\(\sigma_{x_1}\)</span> acting on <span class="math inline">\(\mathfrak{H}_1\)</span>, meaning <span class="math inline">\(\mathfrak{A}_0 = \text{span}\{\mathbb{I}_1, \sigma_{x_1}\} \otimes \mathbb{I}_2\)</span>. Its commutant is <span class="math inline">\(\mathfrak{A}_0&#39; = \text{span}\{\mathbb{I}_1, \sigma_{x_1}\} \otimes \mathcal{B}(\mathfrak{H}_2)\)</span>, which contains all operators that commute with <span class="math inline">\(\sigma_{x_1} \otimes \mathbb{I}_2\)</span>. By taking the commutant again, we find the bicommutant <span class="math inline">\(\mathfrak{A}_0&#39;&#39; = \text{span}\{\mathbb{I}_1, \sigma_{x_1}\} \otimes \mathbb{I}_2 = \mathfrak{A}_0\)</span>, verifying it is indeed a von Neumann algebra. However, <span class="math inline">\(\mathfrak{A}_0\)</span> is <strong>not a factor</strong>. The center of this algebra is: <span class="math display">\begin{align}
+        \mathfrak{Z}(\mathfrak{A}_0) = \mathfrak{A}_0 \cap \mathfrak{A}_0&#x27; = \text{span}\{\mathbb{I}_1, \sigma_{x_1}\} \otimes \mathbb{I}_2
+    \tag{2.11}\end{align}</span> It has a non-trivial center. Thus, <span class="math inline">\(\mathfrak{A}_0\)</span> is not a factor. But if we consider <span class="math inline">\(\mathfrak{A}_0=\text{span}\{\mathbb{I},\sigma_{x_1},\sigma_{y_1},\sigma_{z_1}\}\otimes \mathbb{I}_2\)</span>, then <span class="math inline">\(\mathfrak{A}_0\)</span> is a factor.</em></p>
+</div>
+<div class="corollary">
+<p><strong>Corollary 2.1</strong>. <em><span class="math inline">\(\mathfrak{B}\)</span> is a factor if and only if <span class="math inline">\(\mathfrak{B}\)</span> and <span class="math inline">\(\mathfrak{B}&#39;\)</span> together generate all of <span class="math inline">\(\mathcal{B}(\mathfrak{H})\)</span>, i.e., <span class="math inline">\((\mathfrak{B}\cup\mathfrak{B}&#39;)&#39;&#39;=\mathcal{B}(\mathfrak{H})\)</span>.</em></p>
+</div>
+<div class="theorem">
+<p><strong>Theorem 2.1</strong>. <em>Let <span class="math inline">\(\mathfrak{B}\subset \mathcal{B}(\mathfrak{H})\)</span> be a von Neumann algebra. Then <span class="math inline">\(\mathfrak{B}&#39;\)</span> is a von Neumann algebra.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> We need to show that <span class="math inline">\(\mathfrak{B}&#39;\)</span> is closed in the strong operator topology (SOT). <span class="math inline">\(\mathfrak{B}&#39;\)</span> is a *-algebra with a unit. Now we need to show that if <span class="math inline">\([B_n,X]=0\)</span> for <span class="math inline">\(B_n\in\mathfrak{B}&#39;\)</span> and <span class="math inline">\(X\in\mathfrak{B}\)</span>, and <span class="math inline">\(B_n \xrightarrow{\text{SOT}} B\)</span>, we must have <span class="math inline">\([B,X]=0\)</span>. Using the triangle inequality, we have: <span class="math display">\begin{align}
+            ||([B_n,X]-[B,X])\psi|| &amp;= ||[B_n-B,X]\psi|| \notag\\
+            &amp;= ||(B_n-B)X\psi - X(B_n-B)\psi|| \notag\\
+            &amp;\leq ||(B_n-B)(X\psi)|| + ||X(B_n-B)\psi|| \notag\\
+            &amp;\leq ||(B_n-B)(X\psi)|| + ||X||\,||(B_n-B)\psi||
+        \tag{2.12}\end{align}</span> As <span class="math inline">\(B_n \to B\)</span> in SOT, <span class="math inline">\(||(B_n-B)\phi|| \to 0\)</span> for any vector <span class="math inline">\(\phi \in \mathfrak{H}\)</span>. Thus, both terms in the last line go to zero (since <span class="math inline">\(X\psi\)</span> is just another vector in <span class="math inline">\(\mathfrak{H}\)</span>). Therefore, <span class="math inline">\(||[B,X]\psi|| = 0\)</span> for all <span class="math inline">\(\psi\)</span>, which implies <span class="math inline">\([B,X]=0\)</span>. Since <span class="math inline">\(B\)</span> commutes with all <span class="math inline">\(X \in \mathfrak{B}\)</span>, we have <span class="math inline">\(B \in \mathfrak{B}&#39;\)</span>, meaning <span class="math inline">\(\mathfrak{B}&#39;\)</span> is strongly closed. ◻</p>
+</div>
+<p>To understand the corollary, we can revisit the case we discussed previously. Since <span class="math inline">\(\mathfrak{A}_0\cup\mathfrak{A}_0&#39;=\mathfrak{A}_0&#39;\)</span>, we have <span class="math inline">\((\mathfrak{A}_0\cup\mathfrak{A}_0&#39;)&#39;&#39;=(\mathfrak{A}_0&#39;)&#39;&#39;=\mathfrak{A}_0&#39;\)</span>. As shown before, <span class="math inline">\(\mathfrak{A}_0&#39;\neq \mathcal{B}(\mathfrak{H})\)</span>; thus, <span class="math inline">\(\mathfrak{A}_0\)</span> is not a factor, which is consistent with our previous conclusion.</p>
+<div class="corollary">
+<p><strong>Corollary 2.2</strong>. <em>Let <span class="math inline">\(\mathfrak{B}_1, \mathfrak{B}_2\)</span> be von Neumann algebra. The smallest von Neumann algebra containing <span class="math inline">\(\mathfrak{B}_1\)</span> and <span class="math inline">\(\mathfrak{B}_2\)</span> is <span class="math inline">\(\mathfrak{B}_1\vee \mathfrak{B}_2=(\mathfrak{B}_1\cup \mathfrak{B}_2)&#39;&#39;\)</span>; the largest one is <span class="math inline">\(\mathfrak{B}_1\wedge\mathfrak{B}_2=\mathfrak{B}_1\cap\mathfrak{B}_2\)</span>.</em></p>
+</div>
+<p>Before stating the Bicommutant Theorem, we introduce several important topologies. For a general vector space <span class="math inline">\(V\)</span>, let <span class="math inline">\(\{p_{\alpha}\}\)</span> be a family of seminorms on <span class="math inline">\(V\)</span>. The definition is similar to the norm condition shown in <a href="#norm-condition" data-reference-type="ref" data-reference="norm-condition">2.3</a>, but without the positive-definiteness requirement; i.e., <span class="math inline">\(p_{\alpha}: V \to [0,\infty), p_{\alpha}(v) = 0\)</span> even for <span class="math inline">\(v \neq 0\)</span>. These seminorms define topologies weaker than the norm topology.</p>
+<ol>
+<li><p><strong>Strong Operator Topology (SOT):</strong> Let <span class="math inline">\(\mathfrak{H}\)</span> be the Hilbert space and <span class="math inline">\(\mathcal{B}(\mathfrak{H})\)</span> be the algebra of bounded operators. For any vector <span class="math inline">\(\Omega\in\mathfrak{H}\)</span> and element <span class="math inline">\(A\in\mathcal{B}(\mathfrak{H})\)</span>, we define SOT as: <span class="math display">\begin{align}
+        p_{\Omega}(A)=||A\Omega||.
+    \tag{2.13}\end{align}</span> We have <span class="math inline">\(A_\alpha\to A\)</span> in SOT if and only if <span class="math inline">\(||(A_{\alpha}-A)\Omega||\to 0\)</span>. The strong topology is sometimes called " the topology of pointwise convergence."</p></li>
+<li><p><strong>Weak Operator Topology (WOT):</strong> For vectors <span class="math inline">\(\Omega_1,\Omega_2\in\mathfrak{H}\)</span>, we define WOT as: <span class="math display">\begin{align}
+        p_{\Omega_1,\Omega_2}=|\langle\Omega_1,A\Omega_2\rangle|
+    \tag{2.14}\end{align}</span> where <span class="math inline">\(\langle,\rangle\)</span> is the inner product. We have <span class="math inline">\(A_{\alpha}\to A\)</span> in WOT if and only if <span class="math inline">\(\langle\Omega_1,A_{\alpha}\Omega_2\rangle\to\langle\Omega_1,A\Omega_2\rangle\)</span>. The weak topology is sometimes called " the topology of matrix element convergence."</p></li>
+</ol>
+<p>Using Cauchy-Schwartz inequality, <span class="math display">\begin{align}
+    |\langle\Omega_1,(A-A_1)\Omega_2\rangle|\leq||\Omega_1||\;||(A-A_1)\Omega_2||\leq||\Omega_1||\;||A-A_1||\;||\Omega_2||
+\tag{2.15}\end{align}</span> This gives the ordering of topological coarseness: <span class="math display">\begin{align}
+    \text{weak }\subseteq\text{strong }\subseteq\text{norm}
+\tag{2.16}\end{align}</span> A useful consequence of this ordering is that if a set is closed in the weak operator topology, then it is automatically closed in the strong/norm topologies, since the WOT has weaker constraints for convergence, meaning it contains more limit points.</p>
+<div class="theorem">
+<p><strong>Theorem 2.2</strong> (Bicommutant theorem). <em>Let <span class="math inline">\(\mathfrak{H}\)</span> be the Hilbert space and <span class="math inline">\(\mathfrak{A}\)</span> be the nondegenerate *-algebra over <span class="math inline">\(\mathfrak{H}\)</span> (nondegenerate means that the closure of linear span of elements <span class="math inline">\(A\Omega, A\in \mathfrak{A}, \Omega\in\mathfrak{H}\)</span> satisfies <span class="math inline">\(\overline{\mathfrak{A}\mathfrak{H}}=\mathfrak{H}\)</span>; if <span class="math inline">\(\mathfrak{A}\)</span> contain identity, it is automatically nondegenerate). Then the following conditions are equivalent,</em></p>
+<ol type="1">
+<li><p><em><span class="math inline">\(\mathfrak{A}&#39;&#39;=\mathfrak{A}\)</span>;</em></p></li>
+<li><p><em><span class="math inline">\(\mathfrak{A}\)</span> is weakly closed;</em></p></li>
+<li><p><em><span class="math inline">\(\mathfrak{A}\)</span> is strongly closed</em></p></li>
+</ol>
+</div>
+<p>Actually, there exists other topologies on <span class="math inline">\(\mathcal{B}(\mathfrak{H})\)</span> like weak *-topology, but we will not discuss them here; more details can be found in <span class="citation" data-cites="Bratteli:1979tw">(Bratteli and Robinson 1979)</span>. Interestingly, for a nondegenerate *-algebra, the weak and strong closures coincide.</p>
+<p>There is a useful theorem, which we state here without proof:</p>
+<div id="isomorphic to H" class="theorem">
+<p><strong>Theorem 2.3</strong>. <em><span class="math inline">\(\mathfrak{A}\)</span> is C*-algebra, then it is isomorphic to a closed *-subalgebra of <span class="math inline">\(\mathcal{B}(\mathfrak{H})\)</span>.</em></p>
+</div>
+<p>Therefore, bounded operators can be structurally classified: C*-algebras which closed in the norm topology, and von Neumann algebras which closed in the weak/strong operator topologies.</p>
+</section>
+<section id="why-factors" class="level3">
+<h3>Why factors?</h3>
+<p>There are two reasons why we need factors:</p>
+<ol type="1">
+<li><p>Factors show up generically in QFT;</p></li>
+<li><p>Any von Neumann algebra can be decomposed into a direct integral of factors.</p></li>
+</ol>
+<p>In the following discussion, we will primarily focus on the local observable algebra, since it can completely determine the intrinsic structure of the theory. Unobservable fields play an instrumental role in superselection rules. The total Hilbert space can be decomposed into a direct sum of different superselection sectors <span class="math inline">\(\mathfrak{H}= \bigoplus_k \mathfrak{H}_k\)</span>, where the index <span class="math inline">\(k\)</span> labels the superselection quantum number (e.g., global charge). The observable algebra <span class="math inline">\(\mathfrak{A}_{\text{obs}}\)</span> leaves each sector invariant, meaning <span class="math inline">\(\mathfrak{A}_{\text{obs}} \mathfrak{H}_k \subseteq \mathfrak{H}_k\)</span>. In contrast, the unobservable algebra transfers states between different sectors, changing the superselection quantum number, which can be denoted as <span class="math inline">\(\mathfrak{A}_{\text{unobs}} \mathfrak{H}_k \subseteq \mathfrak{H}_j\)</span> for <span class="math inline">\(k \neq j\)</span>. Although global properties differ across these sectors, each sector is fully characterized by the algebraic relations within the net of observable algebras. Therefore, we can still regard the observable algebra as determining the entire physical theory. (Note that this conclusion is strictly valid only for 0-form symmetries; recent research has generalized this algebraic reconstruction to higher-form symmetries <span class="citation" data-cites="Casini:2025lfn">(Casini and Magan 2025)</span>.)</p>
+<section id="factors-in-qft" class="level4">
+<h4>Factors in QFT</h4>
+<p>Suppose we are studying quantum field theory in Minkowski spacetime, and consider the von Neumann algebra <span class="math inline">\(\mathfrak{B}_\mathcal{R}\)</span> associated with the Rindler wedge <span class="math inline">\(\mathcal{R}\)</span>. Formally, the operator in <span class="math inline">\(\mathfrak{B}_{\mathcal{R}}\)</span> are generated by bounded functions (such as <span class="math inline">\(e^{i\phi[f]}\)</span> of smeared field operators of the form: <span class="math display">\begin{align}
+    \phi[f]:=\int_{\mathcal{R}}d^dx \sqrt{g}f(x)\phi(x)
+\tag{2.17}\end{align}</span> here <span class="math inline">\(\phi(x)\)</span> is not a true operator but an operator-valued distribution. To see this, consider arbitrary vector in Hilbert space <span class="math inline">\(\psi\in\mathfrak{H}\)</span> and the vacuum vector <span class="math inline">\(\Omega \in\mathfrak{H}\)</span>: <span class="math display">\begin{align}
+    \langle\psi, \phi(x)\phi(x&#x27;)\psi\rangle|_{x\to x&#x27;}=\langle\Omega,\phi(x)\phi(x&#x27;)\Omega\rangle+\text{subleading terms}.
+\tag{2.18}\end{align}</span> The leading term is divergent as <span class="math inline">\(1/|x-x&#39;|^2\)</span>, which shows that <span class="math inline">\(\phi(x)\psi\)</span> is not a valid vector in Hilbert space since <span class="math inline">\(||\phi(x)\psi||\to \infty\)</span>. After introducing smearing function <span class="math inline">\(f(x)\)</span> with compact support, we cure the singularity and obtain a well-defined smeared operator <span class="math inline">\(\phi[f]\)</span>.</p>
+<p>We can construct <span class="math inline">\(\mathfrak{Z}(\mathfrak{B}_{\mathcal{R}})\)</span> the center of <span class="math inline">\(\mathfrak{B}_{\mathcal{R}}\)</span> through the smearing function such that smeared operator commute with other field operator. The question becomes: can we found a nontrivial smeared operator that belongs to this center? We can separate our geometry into three distinct regions: the interior of the Rindler wedge <span class="math inline">\(i(\mathcal{R})\)</span>,  the bifurcation surfaces <span class="math inline">\(\mathcal{B}=\mathcal{R}\cap \mathcal{L}\)</span>( where <span class="math inline">\(\mathcal{L}\)</span> is the complementary Rindler wedge) which is strictly spacelike separated with the interior of Rindler wedge, and the remaining boundary <span class="math inline">\(\partial\mathcal{R}\setminus \mathcal{B}\)</span>.</p>
+<ol type="1">
+<li><p><strong>Interior region:</strong> Suppose <span class="math inline">\(\phi[f]\neq \lambda \mathbb{I}\in \mathfrak{B}_{\mathcal{R}}\)</span>, we can always find another smearing function <span class="math inline">\(g\)</span> whose support is timelike separated from the support of <span class="math inline">\(f\)</span>, then we’ll obtain <span class="math display">\begin{align}
+        [\phi[f],\phi[g]]\neq0
+    \tag{2.19}\end{align}</span> which indicates we can’t find a central operator in the interior region. A similar situation appears for operators localized on the null boundaries <span class="math inline">\(\partial\mathcal{R}\setminus \mathcal{B}\)</span>.</p></li>
+<li><p><strong>The bifurcation surface:</strong> Let <span class="math inline">\(b(x)\)</span> be the smearing function localized to <span class="math inline">\(\mathcal{B}\)</span>, generating an operator <span class="math inline">\(\chi[b]\)</span>. However, the requirement that there exists a nontrivial central operator localized to this codimension-2 surface is still suspect.</p></li>
+</ol>
+<div class="example">
+<p><strong>Example 2.6</strong>. </p>
+<ol type="I">
+<li><p><em><strong>pure QED:</strong> We can define a topological charge operator <span class="math inline">\(Q_\mathcal{B}\)</span> localized to <span class="math inline">\(\mathcal{B}\)</span> as <span class="math inline">\(Q_\mathcal{B}=\int_{\mathcal{B}}*F\)</span>, here <span class="math inline">\(F\)</span> is the field strength tensor. Because the current operator is identically zero in pure QED, any deformation of the surface <span class="math inline">\(\mathcal{B}&#39;\)</span> yields the exact same operator: <span class="math inline">\(Q_{\mathcal{B}} = Q_{\mathcal{B}&#39;}\)</span>. Consequently, any smearing of <span class="math inline">\(Q_{\mathcal{B}}\)</span> in orthogonal directions simply results in a multiple of <span class="math inline">\(Q_{\mathcal{B}}\)</span> itself. In this pure gauge theory, any allowed Wilson line restricted to <span class="math inline">\(\mathcal{R}\)</span> must be a closed loop to ensure gauge invariance. Since it is entirely contained within <span class="math inline">\(\mathcal{R}\)</span>, its linking number with the bifurcation surface <span class="math inline">\(\mathcal{B}\)</span> is strictly 0, guaranteeing <span class="math inline">\([\mathcal{W}[L], Q_{\mathcal{B}}] = 0\)</span>. Thus, <span class="math inline">\(Q_{\mathcal{B}}\)</span> commutes with all operators in <span class="math inline">\(\mathfrak{B}_{\mathcal{R}}\)</span>, forming a nontrivial center.</em></p></li>
+<li><p><em><strong>QED with matter:</strong> Now charge operator do not belong to the center of von Neumann algebra, since it do not commute with the charge field in the Rindler wedge.</em></p></li>
+</ol>
+</div>
+</section>
+<section id="every-non-factor-algebra-is-a-combination-of-factors" class="level4">
+<h4>Every non-factor algebra is a combination of factors</h4>
+<p>Let <span class="math inline">\(\mathfrak{B}\)</span> be a von Neumann algebra and <span class="math inline">\(\mathfrak{Z}= \mathfrak{B}\cap \mathfrak{B}&#39;\)</span> be its nontrivial center. Since <span class="math inline">\(\mathfrak{Z}\)</span> is an abelian algebra, it can be generated by a single Hermitian operator <span class="math inline">\(T\)</span>. For simplicity, we only consider the case where the spectrum of <span class="math inline">\(T\)</span> is discrete; for a continuous spectrum, the conclusion is analogous (involving direct integrals), but we will not discuss it here (more details can be found in <span class="citation" data-cites="Sorce:2023fdx">(Sorce 2024)</span>).</p>
+<p>Since <span class="math inline">\(T\)</span> commutes with all operators in <span class="math inline">\(\mathfrak{B}\)</span>, its eigenspaces <span class="math inline">\(X_j\)</span> are invariant under the action of <span class="math inline">\(\mathfrak{B}\)</span>. This invariance implies that for any operator <span class="math inline">\(B \in \mathfrak{B}\)</span>, we have <span class="math inline">\(B P_j = P_j B P_j\)</span>. <span class="math display">\begin{align}
+    BP_j&amp;=(P_jB^*P_j)^*\notag\\
+    &amp;=(B_j^*P_j)^*\notag\\
+    &amp;=P_j B
+\tag{2.20}\end{align}</span> Therefore, <span class="math inline">\([B, P_j] = 0\)</span>, which means <span class="math inline">\(P_j \in \mathfrak{B}&#39;\)</span>.</p>
+<p>We can then define the restriction of the von Neumann algebra to the eigenspace <span class="math inline">\(X_j\)</span> as: <span class="math display">\begin{align}
+    \mathfrak{B}_j = P_j \mathfrak{B}P_j
+\tag{2.21}\end{align}</span> <span class="math inline">\(\mathfrak{B}_j\)</span> is a von Neumann algebra acting on <span class="math inline">\(X_j\)</span> with its center being <span class="math inline">\(\mathfrak{Z}_j = P_j \mathfrak{Z}P_j\)</span>. Because <span class="math inline">\(T\)</span> acts simply as a scalar multiple of the identity on <span class="math inline">\(X_j\)</span>, the restricted center <span class="math inline">\(\mathfrak{Z}_j\)</span> is completely trivial (i.e., <span class="math inline">\(\mathfrak{Z}_j = \mathbb{C} P_j\)</span>). Thus, <span class="math inline">\(\mathfrak{B}_j\)</span> is a factor, and we have successfully decomposed the original algebra into a direct sum of factors: <span class="math inline">\(\mathfrak{B}= \bigoplus_j \mathfrak{B}_j\)</span>.</p>
+</section>
+</section>
+<section id="classification" class="level3">
+<h3>Classification</h3>
+<p>Let <span class="math inline">\(\mathfrak{H}\)</span> be the finite-dimensional Hilbert space, and suppose we only have access to the bounded operator on this space. We can define a density matrix as <span class="math inline">\(\rho=\sum_np_n|\psi_n\rangle\langle \psi_n|\)</span>, where <span class="math inline">\(|\psi_n\rangle \in\mathfrak{H}\)</span> and the coefficients satisfy <span class="math inline">\(p_n\in[0,1]\)</span> with <span class="math inline">\(\sum_np_n=1\)</span>.</p>
+<p>Now consider another Hilbert space <span class="math inline">\(\mathfrak{H}&#39;\)</span> that is isolated from <span class="math inline">\(\mathfrak{H}\)</span>, meaning there is no interaction between these two systems. Consequently, the algebra of accessible observables becomes <span class="math inline">\(\mathcal{B}(\mathfrak{H})\otimes\mathbb{I}_{\mathfrak{H}&#39;}\)</span>. Can we still define density matrix for this combined system? There are two situations to consider. If <span class="math inline">\(\mathfrak{H}&#39;\)</span> is finite-dimensional with dimension <span class="math inline">\(d\)</span>, we can define the density matrix as <span class="math inline">\(\rho&#39;=\rho/d\otimes \mathbb{I}_{\mathfrak{H}&#39;}\)</span>, which satisfies <span class="math inline">\(tr(\rho&#39;)=1\)</span>. However, if <span class="math inline">\(\mathfrak{H}&#39;\)</span> is infinite-dimensional, then we can no longer define a standard density matrix because the trace diverges to infinity; there is no normalization scheme that allows the trace of density matrix to equal 1.</p>
+<p>This is seems slightly counterintuitive: before acknowledging the existence of <span class="math inline">\(\mathfrak{H}&#39;\)</span>, everything was well-defined, but upon including it, we lose the standard definition of a density matrix. The resolution to treat <span class="math inline">\(\rho\otimes \mathbb{I}_{\mathfrak{H}&#39;}\)</span> as an effective density matrix rather than the true density matrix for the combined system <span class="math inline">\(\mathfrak{H}\otimes\mathfrak{H}&#39;\)</span>, since we only have access to observables in <span class="math inline">\(\mathcal{B}(\mathfrak{H})\otimes \mathbb{I}_{\mathfrak{H}&#39;}\)</span>. The effective expectation value is defined algebraically as <span class="math display">\begin{align}
+    \langle A\otimes\mathbb{I}_{\mathfrak{H}&#x27;}\rangle_{\rho\otimes \mathbb{I}_{\mathfrak{H}&#x27;}}\equiv tr_{\mathfrak{H}}(\rho A)
+\tag{2.22}\end{align}</span> In this sense, the density matrix can be viewed as a "renormalized" state.</p>
+<p>Now, suppose we are given a general von Neumann algebra <span class="math inline">\(\mathfrak{B}\subset \mathcal{B}(\mathfrak{H})\)</span>.</p>
+<div class="definition">
+<p><strong>Definition 2.9</strong> (Positive). <em>Let <span class="math inline">\(B\in \mathfrak{B}\)</span> be a self-adjoint element in a von Neumann algebra <span class="math inline">\(\mathfrak{B}\)</span>. Then <span class="math inline">\(B\)</span> is called positive if it satisfies the following equivalent properties:</em></p>
+<ol type="1">
+<li><p><em><span class="math inline">\(B=A^2\)</span> for a self-adjoint element <span class="math inline">\(A\in\mathfrak{B}\)</span>;</em></p></li>
+<li><p><em><span class="math inline">\(B=C^*C\)</span> for some element <span class="math inline">\(C\in\mathfrak{B}\)</span>;</em></p></li>
+<li><p><em><span class="math inline">\(\sigma_{\mathfrak{B}}(B)\subset[0,\infty)\)</span>, here <span class="math inline">\(\sigma_{\mathfrak{B}}(B)\)</span> means the spectrum of <span class="math inline">\(B\)</span>.</em></p></li>
+</ol>
+</div>
+<p>We denote the set of positive operators in <span class="math inline">\(\mathfrak{B}\)</span> as <span class="math inline">\(\mathfrak{B}_+\)</span>. The core question can then be reformulated as: can we find a mathematical structure (a renormalization scheme or a formal trace) on <span class="math inline">\(\mathfrak{B}\)</span> such that a positive operator can play the role of a density matrix? In the following, we will see that in a von Neumann factor, there is essentially only one consistent renormalization scheme (up to a constant scaling) that acts on every operator universally. The classification of von Neumann factors can therefore be understood in the following terms:</p>
+<ul>
+<li><p>A factor <span class="math inline">\(\mathfrak{B}\)</span> is <strong>type I</strong> if its renormalization scheme turns some positive operators in <span class="math inline">\(\mathfrak{B}_+\)</span> into pure states, and others into mixed states.</p></li>
+<li><p>A factor <span class="math inline">\(\mathfrak{B}\)</span> is <strong>type II</strong> if its renormalization scheme turns some positive operators in <span class="math inline">\(\mathfrak{B}_+\)</span> into mixed states, but <em>none</em> into pure states (i.e., it contains no minimal projectors).</p></li>
+<li><p>A factor <span class="math inline">\(\mathfrak{B}\)</span> is <strong>type III</strong> if, even after applying the renormalization scheme, it contains no renormalizable states at all; that is, there are no well-defined density operators.</p></li>
+</ul>
+<p>A complementary distinction can also be made:</p>
+<ul>
+<li><p>A factor <span class="math inline">\(\mathfrak{B}\)</span> is <strong>finite</strong> if, after the renormalization scheme, every positive operator in <span class="math inline">\(\mathfrak{B}\)</span> becomes a renormalizable state (which implies the identity operator itself has a finite trace). A finite factor of type II is called <strong>type II<span class="math inline">\(_1\)</span></strong>; a finite factor of type I is called <strong>type I<span class="math inline">\(_n\)</span></strong>.</p></li>
+<li><p>A factor <span class="math inline">\(\mathfrak{B}\)</span> is <strong>infinite</strong> if, after renormalization, it contains at least one positive operator (e.g., the identity) that is not a renormalizable state. An infinite factor of type II is called <strong>type II<span class="math inline">\(_\infty\)</span></strong>; an infinite factor of type I is called <strong>type I<span class="math inline">\(_\infty\)</span></strong>.</p></li>
+</ul>
+<p>Since every positive operator can be approximated arbitrarily well by positive linear combinations of its spectral projections, this classification can be reformulated in terms of projectors. In what follows, we will formally introduce the classification of von Neumann algebras through their projections, and subsequently revisit this renormalization scheme.</p>
+<section id="projector" class="level4">
+<h4>Projector</h4>
+<p>Given a bounded operator <span class="math inline">\(\mathcal{B}(\mathfrak{H})\)</span> acting on a Hilbert space <span class="math inline">\(\mathfrak{H}\)</span>, we can relate the existence of density matrices to the ”finiteness” of projections within the algebra. In standard quantum mechanics, a density matrix is well-defined if it has a finite trace, which usually corresponds to a projection subspace with a finite dimension.</p>
+<div class="definition">
+<p><strong>Definition 2.10</strong> (Finite-rank). <em>Let <span class="math inline">\(P\in\mathcal{B}(\mathfrak{H})\)</span> be the projector, <span class="math inline">\(\mathcal{B}(\mathfrak{H})\)</span> is bounded operator on Hilbert space. <span class="math inline">\(P\)</span> is a finite-rank if and only if every proper sub-projection <span class="math inline">\(P&#39;\lneq P\)</span> has cardinality strictly different from the cardinality of <span class="math inline">\(P\)</span>, i.e., <span class="math inline">\(dim(P&#39;\mathfrak{H})\neq dim(P\mathfrak{H})\)</span>.</em></p>
+</div>
+<p>However, consider general von Neumann algebras, we need to define it in more abstract way. Two projectors <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> are defined to be equivalent relative to <span class="math inline">\(\mathfrak{B}\)</span>, denoted as <span class="math inline">\(P \sim Q\)</span>, if and only if there exists an operator <span class="math inline">\(V \in \mathfrak{B}\)</span> such that: <span class="math display">\begin{align}
+    P = V^*V, \quad Q = VV^* \label{equivalence}
+\tag{2.23}\end{align}</span> These relations imply that <span class="math inline">\(V\)</span> maps the subspace <span class="math inline">\(\mathfrak{H}_1 = P\mathfrak{H}\)</span> isometrically onto the subspace <span class="math inline">\(\mathfrak{H}_2 = Q\mathfrak{H}\)</span>, since <span class="math inline">\(V(V^*V\mathfrak{H})=(VV^*)V\mathfrak{H}\cong VV^*\mathfrak{H}\)</span>, and annihilates all vectors of the orthogonal complement of <span class="math inline">\(\mathfrak{H}_1\)</span>. Suppose <span class="math inline">\(|\psi\rangle\in\mathfrak{H}_1^{\perp}\)</span>, then <span class="math inline">\(P|\psi\rangle=0\)</span>. Suppose the norm of <span class="math inline">\(V\)</span> is defined in norm topology, <span class="math inline">\(||V|\psi\rangle||^2=\langle V\psi,V\psi\rangle=\langle\psi,V^*V\psi\rangle=\langle\psi,P\psi\rangle=0\)</span>, according to the positive property of norm, we can conclude <span class="math inline">\(V|\psi\rangle=0\)</span>. <span class="math inline">\(V\)</span> is called partial isometry.</p>
+<div class="definition">
+<p><strong>Definition 2.11</strong>. <em>A projection <span class="math inline">\(P\)</span> in a von Neumann algebra <span class="math inline">\(\mathfrak{B}\)</span> is finite-dimensional relative to <span class="math inline">\(\mathfrak{B}\)</span>, or simply finite, if every proper subprojection <span class="math inline">\(Q\in\mathfrak{B},Q\lneq P\)</span> is inequivalent to <span class="math inline">\(P\)</span>. Conversely, <span class="math inline">\(P\)</span> is infinite-dimensional relative to <span class="math inline">\(\mathfrak{B}\)</span>, or infinite, if there exists a projector <span class="math inline">\(Q\in \mathfrak{B}, Q\lneq P\)</span> with <span class="math inline">\(Q\sim P\)</span></em></p>
+</div>
+<p><span class="math inline">\(P\)</span> is infinite with respect to <span class="math inline">\(\mathfrak{B}\)</span>, it’ll have infinite-rank in the Hilbert space sense. Since <span class="math inline">\(P\)</span> is infinite in <span class="math inline">\(\mathfrak{B}\)</span> it is clearly infinite in <span class="math inline">\(\mathcal{B}(\mathfrak{H})\)</span>. The definitions of infinite in <span class="math inline">\(\mathcal{B}(\mathfrak{H})\)</span> correspond to the standard notions of finite and infinite rank. However, there can exists projectors of infinite rank that are finite relative to a von Neumann algebra <span class="math inline">\(\mathfrak{B}\)</span>. There are two cases:</p>
+<ol>
+<li><p>None of its infinite-rank proper subprojectors are contained in <span class="math inline">\(\mathfrak{B}\)</span>. Such as <span class="math inline">\(\mathfrak{B}(\mathfrak{H})=\mathbb{C}\mathbb{I}, dim(\mathfrak{H})=\infty\)</span>. <span class="math inline">\(P\)</span> is finite in <span class="math inline">\(\mathfrak{B}\)</span> but have infinite rank.</p></li>
+<li><p>Even if <span class="math inline">\(\mathfrak{B}\)</span> contains an infinite-rank proper subprojector <span class="math inline">\(Q\lneq P\)</span>, it may not contain <span class="math inline">\(V\)</span> with <span class="math inline">\(V^*V=P,VV^*=Q\)</span>. Then <span class="math inline">\(P\)</span> is still finite in <span class="math inline">\(\mathfrak{B}\)</span>.</p></li>
+</ol>
+<p>There are some properties of relative dimension, we’ll list here without prove for more details can be found in <span class="citation" data-cites="Sorce:2023fdx">(Sorce 2024)</span>.</p>
+<ol type="1">
+<li><p><strong>Additivity of equivalence:</strong> If <span class="math inline">\(\{P_j\}\)</span> and <span class="math inline">\(\{Q_j\}\)</span> are pairwise-orthogonal sequences of properties in <span class="math inline">\(\mathfrak{B}\)</span> with <span class="math inline">\(P_j\sim Q_j\)</span>, then the projectors <span class="math inline">\(\sum_jP_j\)</span> and <span class="math inline">\(\sum_jQ_j\)</span> are in <span class="math inline">\(\mathfrak{B}\)</span> and are equivalent.</p></li>
+<li><p><strong>Finiteness is preserved under equivalence:</strong> If <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> are projectors in <span class="math inline">\(\mathfrak{B}\)</span> with <span class="math inline">\(P\sim Q\)</span> and <span class="math inline">\(P\)</span> is finite, then <span class="math inline">\(Q\)</span> is finite.</p></li>
+</ol>
+<div class="definition">
+<p><strong>Definition 2.12</strong>. <em>A factor is said to be finite if all of its projections are finite. It is infinite if it contains at least one infinite projection.</em></p>
+</div>
+<p>In light of the preceding proposition, it suffices to check the identity operator, since for every <span class="math inline">\(P\in\mathfrak{B}\)</span>, we have <span class="math inline">\(P\leq 1\)</span>. Therefore <span class="math inline">\(P\)</span> being infinite implies that <span class="math inline">\(1\)</span> is infinite and <span class="math inline">\(1\)</span> being finite implies that <span class="math inline">\(P\)</span> is finite.</p>
+<div class="proposition">
+<p><strong>Proposition 2.1</strong>. <em>If <span class="math inline">\(\mathfrak{B}\)</span> is a factor, then any two infinite projectors are equivalent.</em></p>
+</div>
+<div class="definition">
+<p><strong>Definition 2.13</strong> (Minimal projector). <em>Let <span class="math inline">\(P\in\mathfrak{B}\)</span> be the projector. It is called minimal if <span class="math inline">\(\nexists Q\in\mathfrak{B}\)</span> such that <span class="math inline">\(Q\lneq P\)</span>. A minimal projector is necessarily finite; this follows immediately from the definition of a finite projector.</em></p>
+</div>
+<p>There is a general principle: nonzero finite projectors correspond to renormalizable density matrices, infinite projectors to unrenormalizable density matrices, and all renormalizable density matrices are constructed from finite projectors. Furthermore, a nonzero finite projector corresponds to a pure state if and only if it is minimal. This principle is straightforward if we consider standard quantum mechanics. A general projector can be written as <span class="math inline">\(P=\sum_{i}|e_i\rangle\langle e_i|\)</span> where <span class="math inline">\(\{|e_i\rangle\}\)</span> is an orthonormal basis, whereas a minimal projector (which corresponds to a pure state) takes the rank-one form <span class="math inline">\(P_0=|e\rangle\langle e|\)</span>.</p>
+<div class="definition">
+<p><strong>Definition 2.14</strong> (State). <em>A state on a von Neumann algebra <span class="math inline">\(\mathfrak{B}\)</span> is a linear functional <span class="math inline">\(\omega:\mathfrak{B}\to \mathbb{C}\)</span> satisfying:</em></p>
+<ol type="1">
+<li><p><em><span class="math inline">\(||\omega||\equiv \sup\{|\omega(B)|; B\in \mathfrak{B}, ||B||=1\}=1\)</span>;</em></p></li>
+<li><p><em><span class="math inline">\(\omega(B^*B)\geq 0, \forall B\in\mathfrak{B}\)</span>.</em></p></li>
+</ol>
+</div>
+<div class="proposition">
+<p><strong>Proposition 2.2</strong>. <em>Let <span class="math inline">\(\omega :\mathfrak{B}\to \mathbb{C}\)</span> be a state on a von Neumann algebra <span class="math inline">\(\mathfrak{B}\)</span>. Then we have the following properties:</em></p>
+<ol type="1">
+<li><p><em>Cauchy-Schwarz inequality: <span class="math inline">\(|\omega(B^*A)|^2\leq \omega(A^*A) \omega(B^*B), \forall A,B\in \mathfrak{B}\)</span>;</em></p></li>
+<li><p><em><span class="math inline">\(\omega(A^*)=\overline{\omega(A)}, \forall A\in\mathfrak{B}\)</span>;</em></p></li>
+<li><p><em><span class="math inline">\(|\omega(A)|^2\leq \omega(A^*A), \forall A \in \mathfrak{B}\)</span>;</em></p></li>
+<li><p><em><span class="math inline">\(\omega(1)=||\omega||=1\)</span>;</em></p></li>
+<li><p><em><span class="math inline">\(\omega(B^*A^*AB)\leq ||A||^2\omega(B^*B), \forall A,B\in \mathfrak{B}\)</span>.</em></p></li>
+<li><p><em>A state is normal if and only if there exists a density operator <span class="math inline">\(\rho\)</span> on <span class="math inline">\(\mathfrak{H}\)</span> with <span class="math inline">\(\omega(A)=tr(\rho A),A\in \mathfrak{B}\)</span>. A normal state is defined as a state <span class="math inline">\(\omega\)</span> satisfying the condition <span class="math inline">\(\text{sup }\omega(A_i)=\omega(\text{sup }A_i)\)</span>, here <span class="math inline">\(\{A_i\}\)</span> is bounded sequence of positive operators in <span class="math inline">\(\mathfrak{B}\)</span>.</em></p></li>
+</ol>
+</div>
+<div class="definition">
+<p><strong>Definition 2.15</strong> (Pure State). <em>A state <span class="math inline">\(\omega\)</span> on a von Neumann algebra <span class="math inline">\(\mathfrak{B}\)</span> is called pure if for every positive linear functional <span class="math inline">\(\omega&#39;:\mathfrak{B}\to \mathbb{C}\)</span> satisfying <span class="math inline">\(\omega&#39;(B^*B)\leq \omega(B^*B)\)</span> for all <span class="math inline">\(B\in \mathfrak{B}\)</span>, there exists a constant <span class="math inline">\(\lambda\in [0,1]\)</span> such that <span class="math inline">\(\omega&#39; =\lambda \omega\)</span>.</em></p>
+</div>
+<p>Equivalently <span class="math inline">\(\omega\)</span> is not a non-trivial convex combination of two other states. That is if there exist states <span class="math inline">\(\omega_0\)</span> and <span class="math inline">\(\omega_1\)</span> and a scalar <span class="math inline">\(0&lt;\lambda&lt;1\)</span> such that <span class="math inline">\(\omega=\lambda\omega_0+(1-\lambda)\omega_1\)</span>, then we must have <span class="math inline">\(\omega_0=\omega_1=\omega\)</span>. In standard quantum mechanics, a pure state strictly corresponds to a minimal projector, i.e., the state is evaluated as <span class="math inline">\(\omega(A) = \operatorname{Tr}(P_0 A)\)</span>.</p>
+<p>Therefore, the classification of von Neumann algebras can be elegantly reformulated based on the existence of these finite and minimal projectors:</p>
+<ul>
+<li><p>A factor <span class="math inline">\(\mathfrak{B}\)</span> is <strong>type I</strong> if it contains a nonzero minimal projector. And finite type I factors are said to be of <strong>type I<span class="math inline">\(_n\)</span></strong>, infinite type I factors are said ti be of <strong>type I<span class="math inline">\(_{\infty
+    }\)</span></strong>.</p></li>
+<li><p>A factor <span class="math inline">\(\mathfrak{B}\)</span> is <strong>type II</strong> if it contains nonzero finite projectors, but no nonzero minimal projectors. Finite type II factors are said to be of <strong>type II<span class="math inline">\(_1\)</span></strong>, infinite type II factors are said to be of <strong>type II<span class="math inline">\(_{\infty}\)</span></strong>.</p></li>
+<li><p>A factor <span class="math inline">\(\mathfrak{B}\)</span> is <strong>type III</strong> if it contains no nonzero finite projectors.</p></li>
+</ul>
+</section>
+<section id="renormalization-scheme" class="level4">
+<h4>Renormalization scheme</h4>
+<p>We will show that after renormalization, every nonzero finite projector will becomes a density matrix, and every infinite projector remains unnormalizable. Before doing so, we will introduce some fundamental properties of traces.</p>
+<div class="definition">
+<p><strong>Definition 2.16</strong> (trace). <em>A trace on the von Neumann algebra <span class="math inline">\(\mathfrak{B}\)</span> is a map <span class="math inline">\(\tau:\mathfrak{B}_+\to[0,\infty]\)</span> satisfying:</em></p>
+<ol type="i">
+<li><p><em><span class="math inline">\(\tau(\lambda T)=\lambda \tau(T),\forall T\in \mathfrak{B}_+, \lambda\geq 0\)</span>.<span id="scalar"></span></em></p></li>
+<li><p><em><span class="math inline">\(\tau(T+S)=\tau(T)+\tau(S),\forall T, S\in\mathfrak{B}_+\)</span>.<span id="linear"></span></em></p></li>
+<li><p><em><span class="math inline">\(\tau(UTU^*)=\tau(T),\forall T \in \mathfrak{B}_+\)</span> and all unitary <span class="math inline">\(U\in\mathfrak{B}\)</span>. <span id="unitary"></span></em></p></li>
+</ol>
+</div>
+<div class="lemma">
+<p><strong>Lemma 2.1</strong>. <em>For <span class="math inline">\(T,S\in\mathfrak{B}_+\)</span> with <span class="math inline">\(T\geq S\)</span>, we have <span class="math inline">\(\tau(T)\geq \tau(S)\)</span>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> <span class="math inline">\(\tau(T)=\tau(T)+\tau(T-S)\geq \tau(S)\)</span>, since <span class="math inline">\(T-S\in\mathfrak{B}_+\)</span>. ◻</p>
+</div>
+<div class="lemma">
+<p><strong>Lemma 2.2</strong>. <em>If <span class="math inline">\(\mathfrak{B}\)</span> is a von Neumann algebra, then any operator <span class="math inline">\(T\in\mathfrak{B}\)</span> can be written as a linear combination of two Hermitian operators in <span class="math inline">\(\mathfrak{B}\)</span>, or four unitary operators in <span class="math inline">\(\mathfrak{B}\)</span>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Given an element <span class="math inline">\(T\in \mathfrak{B}\)</span>, we can decompose it into <span class="math display">\begin{align}
+        T=\frac{T+T^*}{2}+i\frac{T-T^*}{2i}
+    \tag{2.24}\end{align}</span> It is straightforward to verify that <span class="math inline">\(\frac{T+T^*}{2}\)</span> and <span class="math inline">\(\frac{T-T^*}{2i}\)</span> are Hermitian operators. Furthermore, every nonzero Hermitian <span class="math inline">\(S\in\mathfrak{B}\)</span> can be written as a linear combination of two unitary operators in <span class="math inline">\(\mathfrak{B}\)</span> through <span class="math display">\begin{align}
+    S=||S||\frac{U+U^*}{2}
+\tag{2.25}\end{align}</span> with <span class="math display">\begin{align}
+    U=\frac{S+i\sqrt{||S||^2\mathbb{I}-S^2}}{||S||}
+\tag{2.26}\end{align}</span> We can explicitly verify that <span class="math inline">\(U\)</span> is a unitary operator by calculating <span class="math inline">\(U^*U\)</span> and <span class="math inline">\(UU^*\)</span>. Since <span class="math inline">\(S\)</span> is self-adjoint and commutes with functions of itself, <span class="math inline">\(U^*U = UU^* = \mathbb{I}\)</span>, which confirms that <span class="math inline">\(U\)</span> is indeed unitary. ◻</p>
+</div>
+<div class="lemma">
+<p><strong>Lemma 2.3</strong>. <em>If <span class="math inline">\(\mathfrak{B}\)</span> is von Neumann algebra, then any self-adjoint operator <span class="math inline">\(T\in\mathfrak{B}\)</span> can be written as the linear combination of positive operators in <span class="math inline">\(\mathfrak{B}\)</span>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Let <span class="math inline">\(|T|=(T^*T)^{1/2}\)</span>, then <span class="math inline">\(T_{\pm}=\frac{|T|\pm T}{2}\in \mathfrak{B}_+\)</span>. ◻</p>
+</div>
+<p>Together, these lemmas demonstrate that any operator in <span class="math inline">\(\mathfrak{B}\)</span> can be written as a linear combination of positive operators. Consequently, the definition of the trace can be consistently extended linearly to all elements in <span class="math inline">\(\mathfrak{B}\)</span>.</p>
+<p>Now consider an element <span class="math inline">\(A\in\mathcal{B}(\mathfrak{H})\)</span>. <span class="math inline">\(A\in \mathfrak{B}\)</span> if and only if <span class="math inline">\(VAV^*=A\)</span> for all unitary elements <span class="math inline">\(V\in \mathfrak{B}&#39;\)</span>. Then let <span class="math inline">\(|A|=(A^*A)^{1/2}\)</span> and define an operator <span class="math inline">\(U\)</span> on all vectors of the form <span class="math inline">\(|A|\psi\)</span> for <span class="math inline">\(\psi\in\mathfrak{H}\)</span> by the action <span class="math display">\begin{align}
+    U|A|\psi=A\psi
+\tag{2.27}\end{align}</span> This is a consistent definition of a linear operator because <span class="math inline">\(|A|\psi=0 \implies \| \, |A|\psi \, \|^2 = \langle \psi, A^*A\psi \rangle = \|A\psi\|^2=0 \implies A\psi=0\)</span>. Moreover, <span class="math inline">\(U\)</span> is isometric on the range of <span class="math inline">\(|A|\)</span> because <span class="math inline">\(\|U|A|\psi\|=\| \, |A|\psi \, \|\)</span>. We can extend <span class="math inline">\(U\)</span> to a partial isometry on <span class="math inline">\(\mathfrak{H}\)</span> by setting <span class="math inline">\(U\)</span> act on <span class="math inline">\((\operatorname{ran}|A|\psi)^{\perp}\)</span> is 0. This is called the polar decomposition, i.e., <span class="math inline">\(A=U|A|\)</span>. This decomposition is unique. If <span class="math inline">\(A=U&#39;B\)</span>, then <span class="math inline">\(A^*A=BU&#39;^*U&#39;B=B^2 \implies B=|A| \implies U|A|=U&#39;|A|\)</span>. Since both <span class="math inline">\(U\)</span> and <span class="math inline">\(U&#39;\)</span> are defined to vanish on <span class="math inline">\((\operatorname{ran}|A|\psi)^{\perp}\)</span>, it follows that <span class="math inline">\(U=U&#39;\)</span>.</p>
+<p>In the following, we will list several important propositions without proof; more details can be found in <span class="citation" data-cites="Sorce:2023fdx">(Sorce 2024)</span>.</p>
+<div id="trace-properties" class="proposition">
+<p><strong>Proposition 2.3</strong>. <em>Let <span class="math inline">\(\tau\)</span> be a trace on the von Neumann algebra <span class="math inline">\(\mathfrak{B}\)</span>. Then,</em></p>
+<ul>
+<li><p><em>Given properties <a href="#scalar">(i)</a> and <a href="#linear">(ii)</a>, property <a href="#unitary">(iii)</a> is equivalent to the property that for any <span class="math inline">\(B\in\mathfrak{B}\)</span>, we have <span class="math inline">\(\tau(BB^*)=\tau(B^*B)\)</span>.</em></p></li>
+<li><p><em>The set <span class="math inline">\(\mathfrak{B}_1\)</span> of operators <span class="math inline">\(B\in \mathfrak{B}\)</span> for which <span class="math inline">\(\tau(|B|)\)</span> is finite forms a ideal, known as the trace-class operators.</em></p></li>
+<li><p><em><span class="math inline">\(\tau\)</span> extends uniquely to a linear functional <span class="math inline">\(\tau:\mathfrak{B}_1\to \mathbb{C}\)</span>.</em></p></li>
+<li><p><em>The extended trace is cyclic on <span class="math inline">\(\mathfrak{B}_1\)</span>: for <span class="math inline">\(T\in\mathfrak{B}_1\)</span> and <span class="math inline">\(B\in \mathfrak{B}\)</span>, we have <span class="math inline">\(\tau(TB)=\tau(BT)\)</span>.</em></p></li>
+</ul>
+</div>
+<p>Now let us discuss the renormalization scheme. Consider a von Neumann algebra <span class="math inline">\(\mathfrak{B}\)</span>, whose subset of positive operators is denoted by <span class="math inline">\(\mathfrak{B}_+\)</span>. To obtain the renormalization scheme, let us return to the case we discussed before: let <span class="math inline">\(\mathfrak{H}\)</span> be a finite-dimensional Hilbert space and <span class="math inline">\(\mathfrak{H}&#39;\)</span> be an infinite-dimensional Hilbert space which is isolated from <span class="math inline">\(\mathfrak{H}\)</span>. We treat <span class="math inline">\(\rho_{\mathfrak{H}}\otimes\mathbb{I}_{\mathfrak{H}&#39;}\)</span> as an effective density matrix for <span class="math inline">\(\mathcal{B}(\mathfrak{H})\otimes \mathbb{I}_{\mathfrak{H}&#39;}\)</span>, since we can obtain a well-defined expectation value through <span class="math inline">\(\langle A\otimes \mathbb{I}_{\mathfrak{H}&#39;}\rangle_{\rho_{\mathfrak{H}}\otimes\mathbb{I}_{\mathfrak{H}&#39;}}=\operatorname{Tr}(A\rho_{\mathfrak{H}})\)</span>. Therefore, to obtain a universal renormalization scheme such that certain operators in <span class="math inline">\(\mathfrak{B}_+\)</span> become legitimate density matrices, we need to define the expectation values of operators in <span class="math inline">\(\mathfrak{B}\)</span> with respect to an operator in <span class="math inline">\(\mathfrak{B}_+\)</span>.</p>
+<p>Using the properties of the trace we listed in Proposition <a href="#trace-properties" data-reference-type="ref" data-reference="trace-properties">2.3</a>, we can define the expectation value in the following way: Suppose <span class="math inline">\(\rho \in \mathfrak{B}_+\)</span> is trace-class, i.e., <span class="math inline">\(\tau(\rho) &lt; \infty\)</span> (note that since <span class="math inline">\(\rho\)</span> is a self-adjoint operator, hence <span class="math inline">\(\rho=|\rho|\)</span>). Thus, for all <span class="math inline">\(B\in \mathfrak{B}\)</span>, <span class="math inline">\(\tau (\rho B)\)</span> is well-defined and finite, because trace-class operators form an ideal of <span class="math inline">\(\mathfrak{B}\)</span>. The expectation value is defined by <span class="math display">\begin{align}
+    \langle B\rangle_{\rho}=\frac{\tau(\rho B)}{\tau(\rho)}\label{expectation value}
+\tag{2.28}\end{align}</span> It seems like we have already reached our goal. However, a few conditions on the trace <span class="math inline">\(\tau\)</span> are still required to ensure the expectation value defined here is physically meaningful:</p>
+<ol type="1">
+<li><p><span class="math inline">\(\tau(\rho)\neq 0\)</span> if <span class="math inline">\(\rho\neq0\)</span>. This is natural; since we use the trace to transfer an unnormalizable density matrix into a normalizable one, we do not want it to annihilate the density matrix.</p></li>
+<li><p>Our goal is that after renormalization, an algebraically finite projector <span class="math inline">\(P\in\mathfrak{B}\)</span> becomes a normalizable state. Thus we must have <span class="math inline">\(\tau(P)&lt;\infty\)</span>.</p></li>
+<li><p><span class="math inline">\(\tau\)</span> should be normal (continuous in a specific sense), i.e., if <span class="math inline">\(\rho=\sup_{\alpha}\rho_{\alpha}\)</span>, then <span class="math inline">\(\tau(\rho)=\sup_{\alpha}\tau(\rho_{\alpha})\)</span>.</p></li>
+</ol>
+<p>Putting these considerations together, we have the following definition:</p>
+<div class="definition">
+<p><strong>Definition 2.17</strong> (Renormalized trace). <em>A trace <span class="math inline">\(\tau:\mathfrak{B}_+\to [0,+\infty]\)</span> will be called a renormalized trace if it satisfies:</em></p>
+<ol type="i">
+<li><p><em><strong>Faithful:</strong> If <span class="math inline">\(\tau(\rho)\)</span> vanishes, then we have <span class="math inline">\(\rho=0\)</span>.</em></p></li>
+<li><p><em><strong>Cleverness:</strong> If <span class="math inline">\(P\)</span> is an algebraically finite projector, then we have <span class="math inline">\(\tau(P)&lt;\infty\)</span>.<span id="clever"></span></em></p></li>
+<li><p><em><strong>Normal:</strong> If <span class="math inline">\(\{\rho_{\alpha}\}\)</span> is a family of positive operators in <span class="math inline">\(\mathfrak{B}_+\)</span> with a supremum <span class="math inline">\(\rho=\sup_{\alpha}(\rho_{\alpha})\)</span>, then we have <span class="math inline">\(\tau(\rho)=\sup_{\alpha}\tau(\rho_{\alpha})\)</span>.</em></p></li>
+</ol>
+</div>
+<div class="remark">
+<p><strong>Remark 2.3</strong>. <em>The second condition <a href="#clever">(ii)</a> is different from semifiniteness.</em></p>
+<div class="definition">
+<p><em><strong>Definition 2.18</strong>. <em>A trace <span class="math inline">\(\tau\)</span> is called semifinite if for every nonzero <span class="math inline">\(T\in\mathfrak{B}_+\)</span>, there exists some nonzero <span class="math inline">\(S\in\mathfrak{B}_+\)</span> with <span class="math inline">\(S\leq T\)</span> and <span class="math inline">\(\tau(S)&lt;\infty\)</span>.</em></em></p>
+</div>
+<p><em>In factors of type I and type II, cleverness and semifiniteness are the same. This is because there is some spectral projector <span class="math inline">\(P\)</span> of <span class="math inline">\(T\)</span> and some positive number <span class="math inline">\(\lambda\)</span> such that we have <span class="math inline">\(T\geq \lambda P\)</span>, and <span class="math inline">\(P\)</span> must dominate some finite projector <span class="math inline">\(F\)</span>. So if we take <span class="math inline">\(S=\lambda F\)</span>, we have <span class="math inline">\(T\geq S\)</span> with <span class="math inline">\(\tau(S)&lt;\infty\)</span>. However, in type III factors, we do not have the semifinite property, but we do have cleverness. The main difference between them is that semifiniteness requires the existence of finite projectors, whereas cleverness does not. Cleverness merely dictates that <em>if</em> a finite projector exists, it must have a finite trace; if the algebra contains no non-zero finite projectors (as is the case for type III factors), the condition is vacuously satisfied.</em></p>
+</div>
+<div class="remark">
+<p><strong>Remark 2.4</strong>. <em>The Hilbert space trace "tr" is always faithful and normal, but not necessarily clever. If the factor <span class="math inline">\(\mathfrak{B}\)</span> contains a single positive operator whose Hilbert space trace is "finite", then "tr" is itself a renormalized trace, and every renormalized trace is proportional to the ordinary Hilbert space trace "tr".</em></p>
+</div>
+<div class="theorem">
+<p><strong>Theorem 2.4</strong>. <em>Every von Neumann factor <span class="math inline">\(\mathfrak{B}\)</span> has a unique renormalizaed trace up to rescaling.</em></p>
+</div>
+<div class="comments">
+<p><strong>Comments 1</strong>. <em>The rule for assigning expectation values given by equation <span class="math inline">\(\eqref{expectation value}\)</span> is independent of the overall of the overall renormalization of <span class="math inline">\(\tau\)</span>, which means that the expectation value we defined is indeed physical.</em></p>
+</div>
+<p>Consider two finite projectors <span class="math inline">\(P,Q\in\mathfrak{B}\)</span>, if they are equivalent in the sense of we defined in <span class="math inline">\(\eqref{equivalence}\)</span>. Then we have <span class="math inline">\(\tau(P)=\tau(Q)\)</span>, since <span class="math inline">\(\tau(V^*V)=\tau(VV^*)\)</span>. Conversely, if <span class="math inline">\(P,Q\)</span> are finite and <span class="math inline">\(\tau(P)=\tau(Q)\)</span>, we have <span class="math inline">\(P\sim Q\)</span>. To show this, we need to introduce the partial ordering.</p>
+<div class="definition">
+<p><strong>Definition 2.19</strong>. <em>If <span class="math inline">\(P,Q\)</span> are projectors in a von Neumann algebra <span class="math inline">\(\mathfrak{B}\)</span>, then we write <span class="math inline">\(P\precsim Q\)</span> if there is a projector <span class="math inline">\(R\in \mathfrak{B}\)</span> with <span class="math inline">\(P\sim R\leq Q\)</span>. If <span class="math inline">\(\mathfrak{B}\)</span> is a factor, then <span class="math inline">\(\precsim\)</span> is a total order- for any two projectors <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>, we have either <span class="math inline">\(P\precsim Q\)</span> or <span class="math inline">\(Q\precsim P\)</span> (or both).</em></p>
+</div>
+<p>Assuming without loss of generality <span class="math inline">\(P\precsim Q\)</span>, we obtain <span class="math display">\begin{align}
+            \tau(Q)=\tau(Q-R)+\tau(R)=\tau(Q-R)+\tau(P)=\tau(Q-R)+\tau(Q)
+        \tag{2.29}\end{align}</span> hence <span class="math inline">\(Q=R\)</span> and therefore <span class="math inline">\(P\sim Q\)</span>.</p>
+<p>If <span class="math inline">\(P\)</span> is an infinite operator, the renormalized trace assigns the value <span class="math inline">\(+\infty\)</span>, i.e., <span class="math inline">\(\tau(P)=+\infty\)</span>. We can show this by considering another projector <span class="math inline">\(Q\in\mathfrak{B}\)</span> with <span class="math inline">\(Q\lneq P, Q\sim P\)</span>, <span class="math display">\begin{align}
+            \tau(P)=\tau(Q)+\tau(P-Q)=\tau(P)+\tau(P-Q)
+        \tag{2.30}\end{align}</span> If <span class="math inline">\(\tau(P)\)</span> is finite, we have <span class="math inline">\(P=Q\)</span> which is a contradict. And in a factor, any two infinite projectors are equivalent. Then we can conclude that <span class="math inline">\(\tau(P)=\tau(Q)\)</span> if and only if <span class="math inline">\(P\sim Q\)</span>. There observation can be summarized in the following theorem.</p>
+<div class="theorem">
+<p><strong>Theorem 2.5</strong>. <em>Let <span class="math inline">\(\tau\)</span> be a renormalized trace on the factor <span class="math inline">\(\mathfrak{B}\)</span>. For two projectors <span class="math inline">\(P,Q\in\mathfrak{B}\)</span>, we have <span class="math inline">\(\tau(P)=\tau(Q)\)</span> if and only if <span class="math inline">\(P\sim Q\)</span>. And also, <span class="math inline">\(\tau\)</span> is order preserving, i.e., <span class="math inline">\(\tau(P)\leq \tau(Q)\)</span> if and only if <span class="math inline">\(P\precsim Q\)</span>. Consequently, <span class="math inline">\(\tau\)</span> is an order isomorphism from the ordered set of projector equivalence classes in <span class="math inline">\(\mathfrak{B}\)</span> to some subset of <span class="math inline">\([0,\infty]\)</span>.</em></p>
+</div>
+<p>In type III case, the values of <span class="math inline">\(\tau\)</span> is <span class="math inline">\(\{0,+\infty\}\)</span>. In type I case, since every projector <span class="math inline">\(P\)</span> can be written as the linear combination of minimal projectors <span class="math inline">\(\{Q_j\}\)</span>, i.e., <span class="math inline">\(P=\sum_{j=0}^nQ_j\)</span>. Suppose <span class="math inline">\(\tau(Q_j)=\lambda\)</span>, then if the values of <span class="math inline">\(\tau(P)\)</span> is in <span class="math inline">\(\{0,\lambda,2\lambda,\cdots,n\lambda\}\)</span>, we denote it as type I<span class="math inline">\(_n\)</span>. If the values of <span class="math inline">\(\tau(P)\)</span> is in <span class="math inline">\(\{0,\lambda,2\lambda,\cdots,\infty\}\)</span>, we denote it as type I<span class="math inline">\(_{\infty}\)</span>. In type II case, we denote the trace of identity as <span class="math inline">\(\tau(\mathbb{I})=\lambda\)</span>. If <span class="math inline">\(\lambda\)</span> is finite, then it is type II<span class="math inline">\(_1\)</span>; if <span class="math inline">\(\lambda\)</span> is infinite, then it is type II<span class="math inline">\(_{\infty}\)</span>. And every possible real number between 0 and <span class="math inline">\(\lambda\)</span> is an allowed value for the trace. In summery</p>
+<div class="theorem">
+<p><strong>Theorem 2.6</strong>. <em>In a type I<span class="math inline">\(_n\)</span> factor with renormalized trace <span class="math inline">\(\tau\)</span>, the possible values of the trace on projectors are <span class="math inline">\(\{0,\lambda,\cdots,n\lambda\}\)</span>, where <span class="math inline">\(\lambda\)</span> is an arbitrary constant related to the normalization of <span class="math inline">\(\tau\)</span>. If the factor is type I<span class="math inline">\(_{\infty}\)</span>, the possible values of the trace on projectors are <span class="math inline">\(\{0,\lambda,\cdots,\infty\}\)</span>. By convention, we always take <span class="math inline">\(\lambda=1\)</span>.</em></p>
+<p><em>In a type II factor with renormalized trace <span class="math inline">\(\tau\)</span>, the possible values of the trace on projectors are <span class="math inline">\([0, \lambda]\)</span>, where <span class="math inline">\(\lambda\)</span> is infinity in the type II<span class="math inline">\(_\infty\)</span> case, or an arbitrary finite value related to the normalization of <span class="math inline">\(\tau\)</span> in the type II<span class="math inline">\(_1\)</span> case. Conventionally, in the type II<span class="math inline">\(_1\)</span> case, one takes <span class="math inline">\(\lambda = 1\)</span>.</em></p>
+<p><em>In a type III factor with renormalized trace <span class="math inline">\(\tau\)</span>, the possible values of the trace on projectors are <span class="math inline">\(\{0, \infty\}\)</span>.</em></p>
+</div>
+</section>
+</section>
+</section>
+<section id="gns-construction" class="level2">
+<h2>3. GNS construction</h2>
+<p>Next, we want to show that every state is a vector state for some nondegenerate representation. Thus, starting from a state <span class="math inline">\(\omega\)</span> on a C*-algebra <span class="math inline">\(\mathfrak{A}\)</span>, we must construct a representation <span class="math inline">\((\mathfrak{H}_{\omega},\pi_{\omega})\)</span> of <span class="math inline">\(\mathfrak{A}\)</span> and a cyclic vector <span class="math inline">\(\Omega_{\omega}\in\mathfrak{H}_{\omega}\)</span> such that <span class="math inline">\(\omega\)</span> is identified as the vector state associated with <span class="math inline">\(\Omega_{\omega}\)</span>, i.e., <span class="math display">\begin{align}
+    \omega(A)=\langle \Omega_{\omega},\pi_{\omega}(A)\Omega_{\omega}\rangle, \quad \forall A\in\mathfrak{A}.\label{state}
+\tag{3.1}\end{align}</span> First, we need to consider the construction of the representation space <span class="math inline">\(\mathfrak{H}_{\omega}\)</span>. The algebra <span class="math inline">\(\mathfrak{A}\)</span> is a Banach space and with the aid of the state <span class="math inline">\(\omega\)</span> it may be converted into a pre-Hilbert space by introducing a positive semidefinite scalar product <span class="math display">\begin{align}
+    \langle A,B\rangle=\omega(A^*B)
+\tag{3.2}\end{align}</span> Next, we define the closed left ideal <span class="math inline">\(\mathfrak{I}_{\omega}\)</span> : <span class="math display">\begin{align}
+    \mathfrak{I}_{\omega}=\{A\in\mathfrak{A}\mid \omega(A^*A)=0\}
+\tag{3.3}\end{align}</span> The equivalence classes <span class="math inline">\(\psi_A\)</span> in the quotient space <span class="math inline">\(\mathfrak{A}/\mathfrak{I}_{\omega}\)</span> are defined by: <span class="math display">\begin{align}
+    \psi_A=\{B \in \mathfrak{A}\mid B=A+I, I\in\mathfrak{I}_{\omega}\}
+\tag{3.4}\end{align}</span> The inner product on the equivalence classes is naturally defined as: <span class="math display">\begin{align}
+    \langle\psi_A,\psi_B\rangle=\omega(A^*B),\label{inner}
+\tag{3.5}\end{align}</span> which is well-defined and strictly positive definite (nondegenerate) on <span class="math inline">\(\mathfrak{A}/\mathfrak{I}_{\omega}\)</span>. Equipped with the linear operations <span class="math inline">\(\psi_A+\psi_B=\psi_{A+B}\)</span> and <span class="math inline">\(\alpha\psi_A=\psi_{\alpha A}\)</span>, the quotient space <span class="math inline">\(\mathfrak{A}/\mathfrak{I}_{\omega}\)</span> forms a strict pre-Hilbert space under the inner product defined in <span class="math inline">\(\eqref{inner}\)</span>. This strict pre-Hilbert space can be linearly embedded as a dense subspace of a complete Hilbert space. We denote this completed representation space as <span class="math inline">\(\mathfrak{H}_{\omega}\)</span>.</p>
+<p>Next, let us define the action of the representation <span class="math inline">\(\pi_{\omega}(A)\)</span>. The action on the dense subspace of <span class="math inline">\(\mathfrak{H}_{\omega}\)</span> is defined as: <span class="math display">\begin{align}
+    \pi_{\omega}(A)\psi_B=\psi_{AB}=\psi_{A(B+I)}=\pi_{\omega}(A)\psi_{B+I}, \quad I\in \mathfrak{I}_{\omega}
+\tag{3.6}\end{align}</span> It is straightforward to verify that <span class="math inline">\(\pi_{\omega}(A)\)</span> is a linear operator and is bounded, allowing it to be uniquely extended to the entire completion <span class="math inline">\(\mathfrak{H}_{\omega}\)</span>: <span class="math display">\begin{align}
+    \pi_{\omega}(A)(\lambda\psi_B+\psi_C) &amp;= \pi_{\omega}(A)\psi_{\lambda B+C} = \psi_{\lambda AB+AC} = \lambda\pi_{\omega}(A) \psi_B+\pi_{\omega}(A)\psi_C \notag\\
+    ||\pi_{\omega}(A)\psi_B||^2 &amp;= \langle\psi_{AB},\psi_{AB}\rangle = \omega(B^*A^*AB) \leq ||A||^2||\psi_B||^2
+\tag{3.7}\end{align}</span> We can also verify that <span class="math inline">\(\pi_{\omega}\)</span> preserves the algebraic multiplication: <span class="math display">\begin{align}
+    \pi_{\omega}(A_1)\pi_{\omega}(A_2)\psi_B=\pi_{\omega}(A_1A_2)\psi_B
+\tag{3.8}\end{align}</span> Thus, we have successfully constructed the representation <span class="math inline">\((\mathfrak{H}_{\omega},\pi_{\omega})\)</span>.</p>
+<div class="proposition">
+<p><strong>Proposition 3.1</strong>. <em>Let <span class="math inline">\(\omega\)</span> be a state on a C*-algebra <span class="math inline">\(\mathfrak{A}\)</span> and <span class="math inline">\((\mathfrak{H}_{\omega},\pi_{\omega})\)</span> be the associated representation constructed above. Then the double commutant <span class="math inline">\(\pi_{\omega}(\mathfrak{A})&#39;&#39;\)</span> is a von Neumann algebra.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Since <span class="math inline">\(\pi_{\omega}(\mathfrak{A})\)</span> is a self-adjoint set of operators (as <span class="math inline">\(\pi_{\omega}\)</span> is a *-morphism), according to the properties of commutants, <span class="math inline">\(\pi_{\omega}(\mathfrak{A})&#39;\)</span> is a C*-algebra, which induces that <span class="math inline">\(\pi_{\omega}(\mathfrak{A})&#39;&#39;\)</span> is also a *-algebra. The double commutant satisfies <span class="math inline">\((\pi_{\omega}(\mathfrak{A})&#39;&#39;)&#39;&#39;=(\pi_{\omega}(\mathfrak{A})&#39;&#39;&#39;)&#39;=\pi_{\omega}(\mathfrak{A})&#39;&#39;\)</span>, which indicates that <span class="math inline">\(\pi_{\omega}(\mathfrak{A})&#39;&#39;\)</span> is strongly/weakly closed, and is therefore a von Neumann algebra. ◻</p>
+</div>
+<div class="remark">
+<p><strong>Remark 3.1</strong>. <em>The commutant <span class="math inline">\(\pi_{\omega}(\mathfrak{A})&#39;\)</span> is also a von Neumann algebra, but in the following physical contexts, we primarily focus on <span class="math inline">\(\pi_{\omega}(\mathfrak{A})&#39;&#39;\)</span> since it represents the algebra of physical observables for the system.</em></p>
+</div>
+<p>Now we need to show <span class="math inline">\(\Omega_{\omega}\)</span> is a cyclic vector. If <span class="math inline">\(\mathfrak{A}\)</span> contains the identity <span class="math inline">\(\mathbb{I}\)</span>, we naturally define <span class="math inline">\(\Omega_{\omega}\)</span> by: <span class="math display">\begin{align}
+    \Omega_{\omega}=\psi_{\mathbb{I}}
+\tag{3.9}\end{align}</span> This gives the correct identification for the expectation value of <span class="math inline">\(\omega\)</span>: <span class="math display">\begin{align}
+    \langle \Omega_{\omega},\pi_{\omega}(A)\Omega_{\omega}\rangle &amp;= \langle\psi_{\mathbb{I}},\psi_{A}\rangle = \omega(\mathbb{I}^* A) = \omega(A)
+\tag{3.10}\end{align}</span> The set <span class="math inline">\(\{\pi_{\omega}(A)\Omega_{\omega}\mid A\in\mathfrak{A}\}\)</span> is exactly the dense set of equivalence classes in <span class="math inline">\(\mathfrak{H}_{\omega}\)</span>, and hence <span class="math inline">\(\Omega_{\omega}\)</span> is mathematically a cyclic vector for <span class="math inline">\((\mathfrak{H}_{\omega},\pi_{\omega})\)</span>.</p>
+<div class="definition">
+<p><strong>Definition 3.1</strong> (GNS Construction). <em>Let <span class="math inline">\(\omega\)</span> be a state on a C*-algebra <span class="math inline">\(\mathfrak{A}\)</span>. The representation <span class="math inline">\((\mathfrak{H}_{\omega},\pi_{\omega}, \Omega_{\omega})\)</span> constructed above is called the Gelfand-Naimark-Segal (GNS) representation.</em></p>
+</div>
+<p>In short, given an abstract C*-algebra <span class="math inline">\(\mathfrak{A}\)</span> and a physical state <span class="math inline">\(\omega\)</span> on <span class="math inline">\(\mathfrak{A}\)</span>, the GNS construction guarantees we can always "build" a concrete Hilbert space representation around it.</p>
+<div class="theorem">
+<p><strong>Theorem 3.1</strong>. <em>Let <span class="math inline">\(\omega\)</span> be a state on a C*-algebra <span class="math inline">\(\mathfrak{A}\)</span>. Then the following two statements are equivalent:</em></p>
+<ol type="1">
+<li><p><em><span class="math inline">\(\omega\)</span> is a pure state.</em></p></li>
+<li><p><em>The GNS representation <span class="math inline">\((\mathfrak{H}_{\omega},\pi_{\omega})\)</span> is irreducible.</em></p></li>
+</ol>
+</div>
+<div class="proof">
+<p><em>Proof.</em></p>
+<ol type="1">
+<li><p>"<span class="math inline">\(2\to1\)</span>": Suppose <span class="math inline">\(\omega\)</span> is not pure state <span class="math inline">\(\omega=\lambda\omega_0+(1-\lambda)\omega_1,\lambda\in(0,1)\)</span>. We define a bilinear form <span class="math inline">\((\psi_A,\psi_B)=\lambda\omega_0(A^*B)\)</span>. <span class="math display">\begin{align}
+            |(\psi_A,\psi_B)|^2&amp;=\lambda^2|\omega_0(A^*B)|^2\notag\\
+            &amp;\leq \lambda^2|\omega_0(A^*A)|\;|\omega(B^*B)|\notag\\
+            &amp;\leq |\omega(A^*A)|\;|\omega(B^*B)|
+        \tag{3.11}\end{align}</span> Moreover, there exists a unique positive bounded linear operator <span class="math inline">\(h\in\mathfrak{H}_{\omega}\)</span> such that <span class="math display">\begin{align}
+            \lambda\omega_0(A^*B)=(\psi_A,\psi_B)=\langle h\psi_A,\psi_B\rangle
+        \tag{3.12}\end{align}</span> we’ll show that <span class="math inline">\(h\propto id_{\mathfrak{H}_{\omega}}\)</span>. Suppose <span class="math inline">\(h=\lambda id_{\mathfrak{H}_{\omega}} ,B=1\)</span>, we’ll obtain <span class="math inline">\(\lambda\omega_0(A^*)=\lambda\omega(A^*)\to\omega=\omega_0\)</span> which is a contradiction. Next we’ll show that <span class="math inline">\(h\)</span> commute with <span class="math inline">\(\pi_{\omega}\)</span>. <span class="math display">\begin{align}
+            \langle\pi_{\omega}(A)h\psi_B,\psi_C\rangle&amp;=\langle h\psi_B,\pi_{\omega}(A)^*\psi_C\rangle\notag\\
+            &amp;=\langle h\psi_B,\psi_{A^*C}\rangle\notag\\
+            &amp;=\lambda\omega_0(B^*A^*C)\notag\\
+            &amp;=\lambda\omega_0((AB)^*C)\notag\\
+            &amp;=\langle h\psi_{AB},\psi_C\rangle\notag\\
+            &amp;=\langle h\pi_{\omega}(A)\psi_B,\psi_C\rangle
+        \tag{3.13}\end{align}</span> Thus <span class="math inline">\(\pi_{\omega}\)</span> is not irreducible which contract with the condition.</p></li>
+<li><p>"<span class="math inline">\(1\to2\)</span>": Let <span class="math inline">\(\omega\)</span> be a pure state, and <span class="math inline">\(\omega=\lambda\omega_0\)</span>. We can obtain that <span class="math inline">\(h=\lambda id_{\mathfrak{H}_{\omega}}\)</span> which shows that <span class="math inline">\(\pi_{\omega}\)</span> is irreducible.</p></li>
+</ol>
+<p> ◻</p>
+</div>
+<div class="proposition">
+<p><strong>Proposition 3.2</strong>. <em><span class="math inline">\(\Omega\)</span> is separating with respect to <span class="math inline">\(\pi_{\omega}(\mathfrak{A})\)</span> if and only if <span class="math inline">\(\omega\)</span> is faithful.</em></p>
+</div>
+<p>We define a vector <span class="math inline">\(\Omega\)</span> to be separating with respect to an algebra if <span class="math inline">\(A\Omega\neq0\)</span> for any nonzero element <span class="math inline">\(A\)</span> of the algebra. When <span class="math inline">\(\omega\)</span> is faithful, the left ideal <span class="math inline">\(\mathfrak{I}_{\omega}\)</span> is trivial. According to <span class="math inline">\(\eqref{state}\)</span>, this means <span class="math inline">\(\Omega\)</span> is automatically separating.</p>
+<div class="example">
+<p><strong>Example 3.1</strong> (Entangled spin system). <em>Let us consider the entangled spin system discussed previously. In this system, the cyclic vector for the infinite spin chain is given by: <span class="math display">\begin{align}
+        |\Phi_{\theta}\rangle &amp;= \bigotimes_{i=1}^N|\phi_{\theta}\rangle_{i}, \quad N\to \infty
+    \tag{3.14}\end{align}</span> Consider the algebra <span class="math inline">\(\mathfrak{A}\)</span> of finite-energy operations, which consists of operators of the form: <span class="math display">\begin{align}
+        A = \alpha_1\otimes \alpha_2\otimes\cdots\otimes\alpha_n\otimes\cdots
+    \tag{3.15}\end{align}</span> where <span class="math inline">\(\alpha_i\)</span> is an operator acting on the <span class="math inline">\(i\)</span>-th spin pair. For any given <span class="math inline">\(A\)</span>, almost all <span class="math inline">\(\alpha_i\)</span> are trivial (i.e., equal to <span class="math inline">\(\mathbb{I}^L_2\otimes\mathbb{I}^R_2\)</span>), and only finitely many of them are nontrivial. This means the operator can only flip a finite number of spins in <span class="math inline">\(|\Phi_{\theta}\rangle\)</span>, ensuring the energy cost remains finite. Furthermore, the operator norm <span class="math inline">\(||A||\)</span> remains finite and well-defined even in the thermodynamic limit <span class="math inline">\(N\to\infty\)</span>. This is because <span class="math inline">\(A\)</span> acts non-trivially on only a finite number of spins, while acting as the identity operator (which has a norm of <span class="math inline">\(||\mathbb{I}||=1\)</span>) on the rest. Upon completion in terms of norm convergence, <span class="math inline">\(\mathfrak{A}\)</span> forms a C*-algebra. Using the cyclic vector <span class="math inline">\(|\Phi_{\theta}\rangle\)</span>, we define a state <span class="math inline">\(\omega_{\theta}\)</span> on <span class="math inline">\(\mathfrak{A}\)</span> through: <span class="math display">\begin{align}
+        \omega_{\theta}(A) = \langle\Phi_{\theta}, A\Phi_{\theta}\rangle, \quad A\in\mathfrak{A}
+    \tag{3.16}\end{align}</span> Note that <span class="math inline">\(\omega_{\theta}\)</span> is <em>not</em> faithful on the total algebra <span class="math inline">\(\mathfrak{A}\)</span>. For instance, consider the projection operator <span class="math inline">\(B=\mathbb{I}_2\otimes \mathbb{I}_2\otimes \cdots\otimes|\xi_i\rangle\langle\xi_i|\otimes\cdots\)</span>, where <span class="math inline">\(\mathbb{I}_2=\mathbb{I}_2^L\otimes\mathbb{I}_2^R\)</span> and <span class="math inline">\(\langle\phi_i|\xi_i\rangle=0\)</span>. Clearly <span class="math inline">\(B \neq 0\)</span>, but <span class="math inline">\(\omega_{\theta}(B)=0\)</span>. Using the GNS construction, the total Hilbert space <span class="math inline">\(\mathfrak{H}_{\Phi_{\theta}}\)</span> obtained from <span class="math inline">\(\mathfrak{A}\)</span> and <span class="math inline">\(\omega_{\theta}\)</span> is <span class="math inline">\(\mathfrak{H}_{\Phi_{\theta}}=\overline{\mathfrak{A}|\Phi_{\theta}\rangle}\)</span>. The bounded operators on this space form <span class="math inline">\(\mathcal{B}(\mathfrak{H}_{\Phi_{\theta}})\)</span>.</em></p>
+<p><em>Now, suppose we only have access to the R-system. Let <span class="math inline">\(M_R\)</span> and <span class="math inline">\(M_L\)</span> be the von Neumann algebras in <span class="math inline">\(\mathcal{B}(\mathfrak{H}_{\Phi_{\theta}})\)</span> consisting of operators acting exclusively on the right and left spin systems, respectively. Since operations on the left and right spins commute, we have: <span class="math display">\begin{align}
+        M_L = M_R&#x27;
+    \tag{3.17}\end{align}</span> Consider the local algebra <span class="math inline">\(\mathfrak{A}_R\)</span> consisting of finite-energy operations on the R-system: <span class="math display">\begin{align}
+        O = a_1\otimes a_2\otimes \cdots
+    \tag{3.18}\end{align}</span> where <span class="math inline">\(a_i\)</span> acts on the right i-th spin system, with only finitely many being nontrivial. <span class="math inline">\(\mathfrak{A}_R\)</span> is also a C*-algebra, and we can define a state on it: <span class="math display">\begin{align}
+        \omega_{\theta}(O) = \langle\Phi_{\theta}, O\Phi_{\theta}\rangle, \quad O\in\mathfrak{A}_R
+    \tag{3.19}\end{align}</span> Crucially, <span class="math inline">\(\omega_{\theta}\)</span> <em>is</em> faithful on <span class="math inline">\(\mathfrak{A}_R\)</span>. Because the L and R systems are highly entangled, the reduced density matrix <span class="math inline">\(\rho_R\)</span> is a full-rank mixed state (e.g., if <span class="math inline">\(|\Phi_{\theta}\rangle = \frac{1}{\sqrt{2}}(|00\rangle+|11\rangle)\)</span>, then <span class="math inline">\(\rho_R = \frac{1}{2}\mathbb{I}_2\)</span>). Since it is full-rank, we cannot construct a nonzero operator purely on the right system that annihilates the state. Using <span class="math inline">\(\mathfrak{A}_R\)</span> and <span class="math inline">\(\omega_\theta\)</span>, we can construct a local GNS Hilbert space <span class="math inline">\(\mathfrak{H}_R = \overline{\mathfrak{A}_R |\Phi_{\theta}\rangle}\)</span>.</em></p>
+<p><em>To understand the relationship between <span class="math inline">\(\mathfrak{H}_R\)</span> and the total space <span class="math inline">\(\mathfrak{H}_{\Phi_{\theta}}\)</span>, we rely on a fundamental proposition (for a proof, see <span class="citation" data-cites="Bratteli:1979tw">(Bratteli and Robinson 1979)</span>):</em></p>
+<div class="proposition">
+<p><em><strong>Proposition 3.3</strong>. <em>Let <span class="math inline">\(\mathfrak{B}\)</span> be a von Neumann algebra on <span class="math inline">\(\mathfrak{H}\)</span> and <span class="math inline">\(\Omega\in \mathfrak{H}\)</span> be a vector. The following conditions are equivalent:</em></em></p>
+<ol type="1">
+<li><p><em><em><span class="math inline">\(\Omega\)</span> is cyclic for <span class="math inline">\(\mathfrak{B}\)</span>;</em></em></p></li>
+<li><p><em><em><span class="math inline">\(\Omega\)</span> is separating for <span class="math inline">\(\mathfrak{B}&#39;\)</span>.</em></em></p></li>
+</ol>
+</div>
+<p><em>Since for a von Neumann algebra we have <span class="math inline">\(\mathfrak{B}=\mathfrak{B}&#39;&#39;\)</span>, we can conclude that <span class="math inline">\(\Omega\)</span> is separating for <span class="math inline">\(\mathfrak{B}\)</span>, and hence it is cyclic for <span class="math inline">\(\mathfrak{B}&#39;\)</span>. In our case, because the system exhibits complete symmetry between L and R, <span class="math inline">\(\omega_\theta\)</span> is faithful on the left algebra <span class="math inline">\(M_L\)</span> for the exact same reasons it is faithful on <span class="math inline">\(M_R\)</span>. Therefore, <span class="math inline">\(|\Phi_\theta\rangle\)</span> is a separating vector for <span class="math inline">\(M_L\)</span>. Since <span class="math inline">\(M_L = M_R&#39;\)</span>, applying the proposition tells us that <span class="math inline">\(|\Phi_\theta\rangle\)</span> must be cyclic for <span class="math inline">\(M_R\)</span>. This result implies that <span class="math inline">\(\overline{M_R |\Phi_\theta\rangle} = \mathfrak{H}_{\Phi_{\theta}}\)</span>, meaning the Hilbert space generated purely by the right system is identical to the total Hilbert space.</em></p>
+<p><em>To build intuition for this, let us revisit the single-pair Bell state <span class="math inline">\(|\Phi_{\theta}\rangle=\frac{1}{\sqrt{2}}(|00\rangle+|11\rangle)\)</span>. The total Hilbert space is spanned by the four basis vectors <span class="math inline">\(\{|00\rangle, |01\rangle, |10\rangle, |11\rangle\}\)</span>. Suppose we only apply operators from the right algebra <span class="math inline">\(\mathfrak{A}_R = \text{span}\{\mathbb{I}^R, \sigma_x^R, \sigma_y^R, \sigma_z^R\}\)</span>. Acting on <span class="math inline">\(|\Phi_\theta\rangle\)</span> yields: <span class="math display">\begin{align}
+        \mathbb{I}^R |\Phi_\theta\rangle &amp;= \frac{1}{\sqrt{2}}(|00\rangle + |11\rangle) \notag\\
+        \sigma_x^R |\Phi_\theta\rangle &amp;= \frac{1}{\sqrt{2}}(|01\rangle + |10\rangle) \notag\\
+        \sigma_y^R |\Phi_\theta\rangle &amp;= \frac{1}{\sqrt{2}}(i|01\rangle - i|10\rangle) \notag\\
+        \sigma_z^R |\Phi_\theta\rangle &amp;= \frac{1}{\sqrt{2}}(|00\rangle - |11\rangle)
+    \tag{3.20}\end{align}</span> Taking linear combinations of these four resulting states allows us to isolate <span class="math inline">\(|00\rangle, |01\rangle, |10\rangle\)</span>, and <span class="math inline">\(|11\rangle\)</span>. Therefore, we can generate the entire total Hilbert space using only operations on the right subsystem, vividly demonstrating the cyclic nature of the separating vector.</em></p>
+</div>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-Bar:2009zzb" class="csl-entry" role="listitem">
+Bär, C., and K. Fredenhagen, eds. 2009. <em><span class="nocase">Quantum field theory on curved spacetimes</span>: <span class="nocase">Concepts and Mathematical Foundations</span></em>. Vol. 786. <a href="https://doi.org/10.1007/978-3-642-02780-2">https://doi.org/10.1007/978-3-642-02780-2</a>.
+</div>
+<div id="ref-Bratteli:1979tw" class="csl-entry" role="listitem">
+Bratteli, O., and D. W. Robinson. 1979. <em><span class="nocase">Operator Algebras and Quantum Statistical Mechanics. 1. <span class="math inline">\(C^*\)</span>- and <span class="math inline">\(W^*\)</span>-Algebras, Symmetry Groups, Decomposition of States</span></em>.
+</div>
+<div id="ref-Casini:2025lfn" class="csl-entry" role="listitem">
+Casini, Horacio, and Javier M. Magan. 2025. <span>“<span class="nocase">A generalization of the DHR theorem for higher form symmetries</span>,”</span> November. <a href="https://arxiv.org/abs/2511.21810">https://arxiv.org/abs/2511.21810</a>.
+</div>
+<div id="ref-Liu:2025krl" class="csl-entry" role="listitem">
+Liu, Hong. 2025. <span>“<span class="nocase">Lectures on entanglement, von Neumann algebras, and emergence of spacetime</span>.”</span> In <em><span class="nocase">Theoretical Advanced Study Institute in Elementary Particle Physics 2023</span>: <span class="nocase">Aspects of Symmetry</span></em>. <a href="https://arxiv.org/abs/2510.07017">https://arxiv.org/abs/2510.07017</a>.
+</div>
+<div id="ref-putnam2019lecture" class="csl-entry" role="listitem">
+Putnam, Ian F. 2019. <span>“Lecture Notes on c∗-Algebras.”</span> <em>Online Lecture Notes</em>.
+</div>
+<div id="ref-Sorce:2023fdx" class="csl-entry" role="listitem">
+Sorce, Jonathan. 2024. <span>“<span class="nocase">Notes on the type classification of von Neumann algebras</span>.”</span> <em>Rev. Math. Phys.</em> 36 (02): 2430002. <a href="https://doi.org/10.1142/S0129055X24300024">https://doi.org/10.1142/S0129055X24300024</a>.
+</div>
+</div>
+</section>
+</article>
+<p id="math-status" role="status">Loading formula rendering…</p></main>
+<footer>Converted from the author’s LaTeX source. Web layout and numbering can differ from the typeset PDF.</footer></body></html>

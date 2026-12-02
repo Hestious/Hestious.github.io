@@ -1,0 +1,19 @@
+<h1>$if(title)$$title$$else$$catalog-title$$endif$</h1>
+$if(author)$
+<p class="byline">$for(author)$$author$$sep$, $endfor$$if(date)$ · $date$$endif$</p>
+$elseif(date)$
+<p class="byline">$date$</p>
+$endif$
+$if(toc)$
+<nav id="TOC" aria-label="Table of contents">
+<details open><summary>Contents</summary>
+$table-of-contents$
+</details>
+</nav>
+$endif$
+<article>
+$if(abstract)$
+<section aria-label="Abstract">$abstract$</section>
+$endif$
+$body$
+</article>

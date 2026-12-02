@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quantum field theory · Lecture notes</title><meta name="description" content="Canonical quantization of vector fields, propagators, Feynman rules, the path integral, and the LSZ reduction formula.">
+<style>
+:root{color-scheme:light;font-family:Georgia,'Times New Roman',serif;color:#21353b;background:#fbfdfc}*{box-sizing:border-box}body{margin:0;font-size:18px;line-height:1.75}header,main,footer{max-width:54rem;margin:auto;padding:1.5rem 1.4rem}header{font-family:system-ui,sans-serif;border-bottom:1px solid #dbe4e1;font-size:.9rem}header a{margin-right:1.5rem}a{color:#246961;text-underline-offset:3px}h1,h2,h3{line-height:1.25;margin-top:2rem}h1{font-size:2.2rem}h2{font-size:1.6rem}p{overflow-wrap:anywhere}img{max-width:100%;height:auto}figure{margin:2rem 0;text-align:center}figcaption{font-size:.9rem;color:#536461}table{border-collapse:collapse;display:block;overflow:auto;max-width:100%}td,th{padding:.45rem .7rem;border-bottom:1px solid #dbe4e1}.math.display{display:block;overflow-x:auto;overflow-y:hidden;margin:1.4rem 0;padding:1rem .4rem}mjx-container{max-width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#edf2f0;border-radius:.4rem;font-size:.85rem}code{font-size:.88em}.theorem,.lemma,.proposition,.definition,.corollary{border-left:3px solid #5b8a80;padding:.2rem 1rem;margin:1.5rem 0}.proof{padding:.2rem 1rem}.conversion-notice{background:#f1f5f3;border:1px solid #d4e1db;padding:1rem;margin:1.5rem 0;font: .88rem/1.6 system-ui,sans-serif}.conversion-notice summary{cursor:pointer;font-weight:600}#math-status{font:.85rem/1.5 system-ui,sans-serif;color:#647770}footer{font: .85rem/1.6 system-ui,sans-serif;border-top:1px solid #dbe4e1;margin-top:3rem}#TOC{font: .95rem/1.6 system-ui,sans-serif;padding:1rem;background:#f1f5f3}.unconverted-latex{color:#6d3f24}@media(max-width:600px){body{font-size:17px}h1{font-size:1.8rem}header,main,footer{padding:1.2rem}}
+#TOC summary{cursor:pointer;font-weight:600}#TOC ul{padding-left:1.3rem;margin:.45rem 0}
+@media(max-width:700px){.math.inline{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}}
+</style>
+<script src="../../../assets/mathjax-config.js"></script>
+<script defer src="../../../assets/owner-ui.js"></script>
+<script defer src="../../../assets/vendor/mathjax/tex-svg.js" onerror="document.getElementById('math-status').textContent='Formula rendering could not load. Reload this page to try again.'"></script>
+</head><body><header><a href="../../../">Research homepage</a><a href="../../../?note=quantum-field-theory">Topic overview</a><a data-owner-only hidden href="../../../import.html?topic=quantum-field-theory">Replace LaTeX ZIP</a></header>
+<main><h1>Parts of lecture notes of QFT</h1>
+<nav id="TOC" aria-label="Table of contents">
+<details open><summary>Contents</summary>
+<ul>
+<li><a href="#vector-field" id="toc-vector-field">1. Vector field</a>
+<ul>
+<li><a href="#part-1-canonical-quantization" id="toc-part-1-canonical-quantization">Part 1: canonical quantization</a>
+<ul>
+<li><a href="#massive-vector-field" id="toc-massive-vector-field">massive vector field</a></li>
+</ul></li>
+</ul></li>
+<li><a href="#lsz-formula" id="toc-lsz-formula">2. LSZ formula</a>
+<ul>
+<li><a href="#motivation" id="toc-motivation">Motivation</a></li>
+<li><a href="#greens-functions" id="toc-greens-functions">Green’s functions </a></li>
+<li><a href="#scattering-without-an-adiabatic-function" id="toc-scattering-without-an-adiabatic-function">Scattering without an adiabatic function</a></li>
+<li><a href="#greens-functions-in-the-heisenberg-picture" id="toc-greens-functions-in-the-heisenberg-picture">Green’s functions in the Heisenberg picture</a></li>
+<li><a href="#constructing-in-and-out-states" id="toc-constructing-in-and-out-states">Constructing in and out states</a></li>
+<li><a href="#the-proof-of-the-lsz-formula" id="toc-the-proof-of-the-lsz-formula">The proof of the LSZ formula</a></li>
+</ul></li>
+</ul>
+</details>
+</nav>
+<article>
+<section id="vector-field" class="level2">
+<h2>1. Vector field</h2>
+<p>This section is divided into four parts. Part 1 is related to the canonical quantization of vector field. The propagator of vector field will be introduced in part 2. Part 3 is mainly about the interaction Feynman rules. The last part is the path integral of vector field which will contain some renormalization.</p>
+<section id="part-1-canonical-quantization" class="level3">
+<h3>Part 1: canonical quantization</h3>
+<p>After learning the quantization of free scalar field, we already the Lagrangian, the commute relation and the relation between the field and creation and annihilation operators. Before we do quantization, we need to know what is the Lagrangian looks like for vector field. For free scalar case, the Lagrangian is (here we consider real scalar field) <span class="math display">\begin{equation}
+\mathcal{L}=\frac{1}{2} \partial_\mu \phi \partial^\mu \phi -\frac{1}{2} m^2 \phi^2\end{equation}</span> The simple promotion is <span class="math display">\begin{equation}
+    \mathcal{L}=-\frac{1}{2} \partial_\mu A_\nu \partial^\mu A^\nu+\frac{1}{2} m^2 A^\mu A_\mu\end{equation}</span> If we calculate the equation of motion, we’ll get <span class="math display">\begin{equation}
+    \left (\square+m^2 \right ) A^\mu =0\end{equation}</span> It seems everything is fine. But this equation is scalar EoM, you just write four kinds of scalar field into vector form, it doesn’t mean it’s vector field for the four quantity is irrelevant. And the energy is also unbounded. Thus we need to rewrite the Lagrangian. Before we do it, we must know which term can be contained in Lagrangian.</p>
+<blockquote>
+<p>The property of Lagrangian:</p>
+<ul>
+<li><p>Lorentz invariant;</p></li>
+<li><p>Casual;</p></li>
+<li><p>Bounded from below for the corresponding potential;</p></li>
+<li><p>If the system is gauge invariant, so did the Lagrangian;</p></li>
+<li><p>Renormalizable.</p></li>
+</ul>
+</blockquote>
+<p>Here are the possible term:</p>
+<ol>
+<li><p><em>No derivative</em>: For the Lagrangian is scalar, thus we have <span class="math display">\begin{equation}
+        A_\mu A^\mu \quad and \quad (A_\mu A^\mu)^n\end{equation}</span> For the last term can be regarded as interaction term. Therefore, in Lagrangian, we have only the first term.</p></li>
+<li><p><em>One derivative</em>: The possible term is <span class="math display">\begin{equation}
+        \partial_\mu A^\mu\end{equation}</span> but this term is total derivative, after partial integrate, it becomes 0 (suppose at infinity the field is 0). Thus in Lagrangian we don’t have one derivative term.</p></li>
+<li><p><em>Two derivative</em>: We have three possible terms: <span class="math display">\begin{align}
+        \partial_\mu A_\nu \partial ^\mu A^\nu \\
+        \partial_\mu A_\nu \partial^\nu A^\mu \label{1} \\ 
+        \partial_\mu A^\mu \partial _\nu A^\nu       \label{2}\end{align}</span> after partial integrate, <span class="math inline">\(\ref{1}\)</span> and <span class="math inline">\(\ref{2}\)</span> are equal. We have two kinds of two derivative terms in Lagrangian.</p></li>
+<li><p><em>Higher derivative</em>: For the derivative term must be less than 4, otherwise the theory is not renormalizable, the three derivative term can be regarded as interaction term, here we only discuss free theory. So in Lagrangian, we don’t have a higher derivative term.</p></li>
+</ol>
+<p>The Lagrangian of vector field is <span class="math display">\begin{equation}
+    \mathcal{L}=\pm(\frac{1}{2} (\partial_\mu A_\nu)^2+a\partial_\mu A_\nu \partial^\nu A^\mu+b A^\mu A_\mu)\end{equation}</span> The corresponding equation of motion is <span class="math display">\begin{equation}
+    -\partial_\mu \partial^\mu A_\nu-a\partial_\nu\partial_\mu A^\mu+bA_\nu=0\end{equation}</span> Do the Fourier transformation on the both side at the same time, <span class="math display">\begin{equation}
+    k^2 \tilde{A_\nu}+ak_\nu k\cdot \tilde{A}+b\tilde{A_\nu}=0\end{equation}</span> This equation has two kinds of solutions: <em>longitudinal</em> solutions, where <span class="math inline">\(\tilde{A_\mu}\)</span> is aligned along <span class="math inline">\(k_\mu\)</span>; and the <em>transverse</em> solutions, with <span class="math inline">\(\tilde{A_\mu}\)</span> perpendicular to <span class="math inline">\(k_mu\)</span>.</p>
+<ul>
+<li><p><em>Longitudinal</em>: <span class="math inline">\(\tilde{A_\nu} \propto k_\nu\)</span> <span class="math display">\begin{equation}
+        (k^2+ak^2+b)k_\nu=0; \quad k^2=\mu_L^2=-\frac{b}{1+a}\end{equation}</span> where <span class="math inline">\(\mu_L\)</span> is the mass of longitudinal mode;</p></li>
+<li><p><em>Transverse</em>: <span class="math inline">\(\tilde{A} \cdot k=0\)</span> <span class="math display">\begin{equation}
+        k^2 \tilde{A_\nu}+b\tilde{A_\nu}=0;\quad k^2=\mu_T^2=-b\end{equation}</span> where <span class="math inline">\(\mu_T\)</span>is the mass of transverse mode.</p></li>
+</ul>
+<p>The longitudinal oscillation would correspond to the scalar particles(one degree of freedom),and the transverse oscillations would correspond to the spin one(vector particles with three degrees of freedom). But we would like to get a theory that when we quantize describes vector particles only, <strong>without</strong> longitudinal oscillations.</p>
+<p>If we choose <span class="math inline">\(a=-1\)</span>, as long as <span class="math inline">\(b\neq0\)</span>, the free wave equation has no longitudinal solutions; there only transverse modes, with a mass <span class="math inline">\(b=-\mu^2\)</span>. But if <span class="math inline">\(b=0\)</span>, we can obtain longitudinal oscillations of any mass. In this case, there are both scalar and vector particles with independent mass.</p>
+<p>With these choices, <span class="math inline">\(a=-1,b=-m^2\neq0\)</span>(there are another reason why <span class="math inline">\(a=-1\)</span>, it’s about the ghost field, we’ll talk about it in propagator) <span class="math display">\begin{equation}
+    \mathcal{L}=\pm \frac{1}{2}((\partial_\mu A_\nu)^2-\partial_\mu A_\nu \partial^\nu A^\mu-m^2 A^\mu A_\mu)\end{equation}</span> The corresponding equation of motion is <span class="math display">\begin{equation}
+    (\Box+m^2-\partial_\nu \partial^\mu )A_\mu=0\end{equation}</span> take the derivative on the both side, <span class="math display">\begin{equation}
+    m^2 \partial_\mu A^\mu=0\end{equation}</span></p>
+<blockquote>
+<ul>
+<li><p>For massive case, we have <span class="math inline">\(\partial_\mu A^\mu=0\)</span>, thus the massive spin-1 field has three degrees of freedom;</p></li>
+<li><p>For massless case, we don’t have <span class="math inline">\(\partial_\mu A^\mu=0\)</span>.</p></li>
+</ul>
+</blockquote>
+<section id="massive-vector-field" class="level4">
+<h4>massive vector field</h4>
+<p>The equation of motion of massive vector field is called Proca equation, <span class="math display">\begin{equation}
+    (\Box+m^2-\partial_\nu \partial^\mu )A_\mu=0 \quad and \quad \partial_\mu A^\mu=0\end{equation}</span> Now we need to determine the sign of Lagrangian. Here we need to calculate the Hamiltonian. The energy momentum is <span class="math display">\begin{equation}
+    T^{\mu\nu}=\pm F^{\mu\alpha}\partial^\nu A_\alpha-\eta^{\mu\nu}\mathcal{L} \quad for \quad \frac{\partial \mathcal{L}}{\partial\partial_\mu A_\alpha}=\pm F^{\mu\alpha};\eta^{\mu\nu}=diag\{1,-1,-1,-1\}\end{equation}</span> For <span class="math inline">\(F^{i0}=E^i,F^{ij}=\epsilon^{ijk}B_k\)</span>, <span class="math display">\begin{align}
+    T^{00}&amp;=\pm(F^{0i}\partial^0A_i-\frac{1}{2}F^{0i}F_{0i}-\frac{1}{2}F^{ij}F_{ij}+\frac{1}{2}m^2(A^0A_0+A_iA^i))\\
+    &amp;=\pm(-\frac{1}{2}(-{\vec{E}}^2+{\vec{B}}^2)-\frac{1}{2}m^2(A^0A_0+\vec{A}^2)+F^{0i}\partial^0 A_i+m^2A_0A^0)\end{align}</span> For <span class="math display">\begin{align}
+    \partial_0A_i&amp;=F_{0i}+\partial_i A_0;\\
+    F^{i0}\partial_i A_0&amp;=-A_0\partial_iF^{i0} \quad \label{3}\end{align}</span> The equation of <span class="math inline">\(\ref{3}\)</span> is the total derivative term can be eliminated. Using the equation of motion, the Hamiltonian is <span class="math display">\begin{equation}
+    \mathcal{H}=T^{00}=\pm(-\frac{1}{2}(\vec{E}^2+\vec{B}^2)-\frac{1}{2} m^2( A_0 A^0+A^iA_i))\geqslant0\end{equation}</span> The Lagrangian of massive vector field is <span class="math display">\begin{equation}
+    \mathcal{L}=\frac{1}{2}(-(\partial_\mu A_\nu)^2+\partial_\mu A_\nu \partial^\nu A^\mu+m^2 A^\mu A_\mu)\end{equation}</span> The total momentum corresponding to <span class="math inline">\(T^{0i}\)</span> is <span class="math display">\begin{align}
+    T^{0i}&amp;=-F^{0j}\partial^iA_j \\
+    &amp;=-F^{j0}\partial^jA^i-F^{j0}F^{ij}\\
+    &amp;=\epsilon^{ijk}E_j B_k\\
+    &amp;=(\vec{E} \times\vec{B})^i \\
+    P^i&amp;=\int d^3x T^{0i}\\
+    &amp;=\int d^3x(\vec{E} \times\vec{B})^i\end{align}</span> Now let’s consider the classical solution of EoM. Do the three dimensional Fourier transformation on the both side, <span class="math display">\begin{equation}
+    (\partial_t^2+\omega_p^2)\tilde{A}(\mathbf{p},t)=0; \quad \omega_p=\sqrt{\mathbf{p}^2+m^2}\end{equation}</span> <span class="math inline">\(\tilde{A}(\mathbf{p},t)\)</span> can be written as <span class="math display">\begin{equation}
+    \tilde{A}(\mathbf{p},t)=c^{(-)}_\mu(\mathbf{p})e^{- i \omega_pt}+c^{(+)}_\mu(\mathbf{p})e^{i \omega_pt}\end{equation}</span> Thus the massive vector field is <span class="math display">\begin{equation}
+    A_\mu(x)=\int \frac{d^3\mathbf{p}}{(2\pi)^3}(c^{(-)}_\mu(\mathbf{p})e^{- i \omega_pt}+c^{(+)}_\mu(\mathbf{-p})e^{i \omega_pt})\end{equation}</span> If we consider real vector field, we have <span class="math display">\begin{equation}
+    c_\mu^{*(-)}(\mathbf{p)}=c_\mu^{(+)}(-\mathbf{p})\end{equation}</span> We can always expanding <span class="math inline">\(c_\mu^{(\pm)}(\mp \mathbf{p)}\)</span> into four independent basis vectors <span class="math inline">\(\epsilon_\mu^\lambda(\mathbf{p})\)</span>. <span class="math display">\begin{equation}
+    c_\mu^{(\pm)}(\mp \mathbf{p)}=\sum_{\lambda=0}^3c_\lambda^{(\pm)}(\mp \mathbf{p)}\epsilon_\mu^\lambda(\mathbf{p})\end{equation}</span> Suppose the four momentum is <span class="math inline">\(p^\mu=(E,\vec{p})\)</span>, then we can choose <span class="math inline">\(\epsilon^{(1)\mu}=(0,\epsilon^{(1)i}),\epsilon^{(2)\mu}=(0,\epsilon^{(2)i}),\epsilon^{(3)\mu}=(\frac{|\vec{p}|}{m},\frac{\vec{p}}{|\vec{p}|}\frac{E}{m})\)</span>, s.t. <span class="math inline">\(p^\mu\epsilon^{(1)}_\mu=p^\mu\epsilon^{(2)}_\mu=p^\mu\epsilon^{(3)}_\mu=0, \epsilon^{\lambda\mu}\epsilon^{\lambda}_\mu=-1(\lambda=1,2,3)\)</span>. And <span class="math inline">\(\epsilon^{(0)\mu}=\frac{p^\mu}{m}\)</span>, s.t. <span class="math inline">\(p^\mu \epsilon^{(0)}_\mu=m,\epsilon^{(0)\mu}\epsilon^{(0)}_\mu=1\)</span>. The four basis are orthogonal to each other <span class="math display">\begin{equation}
+    \epsilon^{(\lambda)\mu} \epsilon^{(\lambda&#x27;)}_\mu=\delta_{\lambda \lambda&#x27;}\end{equation}</span> The completeness relation is <span class="math display">\begin{equation}
+    \sum_{\lambda=0}^3\eta_{\lambda \lambda}\epsilon_\mu^\lambda(\mathbf{p})\epsilon_\nu^\lambda(\mathbf{p})=\eta_{\mu\nu}\end{equation}</span> For we consider real vector field, we have <span class="math inline">\(\epsilon_\mu^{\lambda *}=\epsilon_\mu^\lambda\)</span>. According to <span class="math inline">\(\partial_\mu A^\mu=0\)</span>, we have <span class="math display">\begin{equation}
+    p^\mu \epsilon_\mu^{\lambda}=0\end{equation}</span> Thus <span class="math inline">\(\lambda=0\)</span> must be removed from the completeness relation, <span class="math display">\begin{equation}
+    \sum_{\lambda=1}^3 \eta_{\lambda \lambda} \epsilon_\mu^{\lambda}\epsilon_\nu^{\lambda}=\eta_{\mu \nu}-\frac{p_\mu p_\nu}{m^2}\end{equation}</span></p>
+</section>
+</section>
+</section>
+<section id="lsz-formula" class="level2">
+<h2>2. LSZ formula</h2>
+<section id="motivation" class="level3">
+<h3>Motivation</h3>
+<p>After calculating the scattering matrix, we observe that introducing an adiabatic function becomes necessary for the computation. However, this leads to a phase shift when transitioning between vacuum states. The reason for this is that we are using different vacuum states within the same process. To reconcile the mismatch in vacuum energies, we introduce a counter-term associated with vacuum renormalization. Now we’re going to try and redeem our scattering theory and all our Feynman graphs by re-establishing things in such a way that the adiabatic function does not appear, and doing things straight. Before that, there is a question.</p>
+<p><strong><em>What is the meaning of a Feynman diagram when the external lines are off the mass shell?</em></strong></p>
+<blockquote>
+<p>There are two reasons:</p>
+<ol>
+<li><p>In the complicated Feynman diagram, we have to calculate the subgraph first and then put it back to the original diagram to obtain the final answer.</p></li>
+<li><p>When we have an external source, the corresponding Lagrangian is <span class="math display">\begin{equation}
+        \mathcal{L} = \rho(x) \phi(x).\end{equation}</span> We also have the diagram where external lines are off-shell, so it is necessary to discuss Feynman diagrams with off-shell external lines.</p></li>
+</ol>
+</blockquote>
+</section>
+<section id="greens-functions" class="level3">
+<h3>Green’s functions </h3>
+<div style="color: red">
+<ol type="a">
+<li><p>Why do we use Heisenberg fields here but interaction fields when calculating the propagator? <span id="Qa" label="Qa"></span></p></li>
+<li><p>Why don’t we use interaction fields in this case? <span id="Qb" label="Qb"></span></p></li>
+<li><p>What is the advantage of the Heisenberg picture in establishing scattering theory? <span id="Qc" label="Qc"></span></p></li>
+<li><p>Why do we usually use plane wave states in the LSZ formula instead of wave packets? As plane wave state is unphysical. <span id="Qd" label="Qd"></span></p></li>
+<li><p>Why can we expand interacting fields in plane waves? <span id="Qe" label="Qe"></span></p></li>
+</ol>
+</div>
+<ol type="I">
+<li><p><em>Subgraph</em>:</p>
+<p>Next we’ll talk about the off-shell scalar external lines.</p>
+<blockquote>
+<div class="definition">
+<p><strong>Definition 2.1</strong>. <em>Let <span class="math inline">\(\tilde{G}^{(4)}(k_1,k_2,k_3,k_4)\)</span> (the Fourier transform of <span class="math inline">\(G^{(4)}(x_i)\)</span>)be the four-point function representing the sum of all graphs with four external meson lines to all orders in perturbation theory. The momenta of the external lines are oriented inward. The corresponding graph can be depicted as four lines connected to a shaded bubble.</em></p>
+</div>
+</blockquote>
+<figure>
+<p><img src="media/diagram-001.png" class="latex-diagram" alt="Diagram from the LaTeX source" /></p>
+<figcaption><em>The series for <span class="math inline">\(\widetilde{G}^{(4)}(k_1,\ldots,k_4)\)</span></em></figcaption>
+</figure>
+<p><strong>Rmk:</strong>We can define these graphs to include: all connected graphs, all disconnected graphs, all delta functions, including the overall energy-momentum conserving delta function which we previously have been factoring out of our Feynman graphs, and all propagators.</p>
+<p>Here is an example to help us understanding the definition.</p>
+<p>Consider the zeroth-order contributions in which all that happens is that the four lines go right through the blob and don’t interact at all. The four-point function of this diagram is <span class="math display">\begin{equation}
+        \tilde{G}^{(4)}(k_1,k_2,k_3,k_4)=(2\pi)^4\delta^{(4)}(k_1+k_3)\frac{i}{k_1^2-\mu^2+i\epsilon}(2\pi)^4\delta^{(4)}(k_2+k_4)\frac{i}{k_4^2-\mu^2+i\epsilon}+(k_3\leftrightarrow  k_2)+(k_3\leftrightarrow k_4)\end{equation}</span> If we have an expression for <span class="math inline">\(\tilde{G}^{(4)}\)</span> off-shell, then we have it on the mass shell as well, simply by putting the lines on the mass shell. <span class="math display">\begin{equation}
+        &lt;k_3,k_4|S-1|k_1,k_2&gt;=\prod_{i=1}^4(-i(k_i^2-\mu^2))\tilde{G}^{(4)}(-k_1,-k_2,k_3,k_4) \label{S-matrix}\end{equation}</span> Now <span class="math inline">\(k_1,k_2,k_3,k_4\)</span> are on the mass shell. The product of the factors <span class="math inline">\(k_i^2-\mu^2\)</span> is to cancel out the two propagator we’ve put on the out lines by convention. The three disconnected graphs that appear in zeroth order do not contribute to the S-matrix, as we have four factors of zero but only two propagators.</p>
+<p>We can define <span class="math inline">\(\tilde{G}^{(n)}(k_i)\)</span> in exactly same way for external lines.</p>
+<div class="center">
+<p><span class="math inline">\(\tilde{G}^{(n)}(k_i)\)</span>=<em>sum of all graphs with n external lines</em></p>
+</div>
+<p>The function <span class="math inline">\(\tilde{G}^{(n)}\)</span> follow these conventions:</p>
+<blockquote>
+<ol>
+<li><p>The momenta <span class="math inline">\(k_i\)</span> are oriented inward;</p></li>
+<li><p>The external lines include propagators <span class="math inline">\(\frac{1}{k^2_i-\mu^2+i\epsilon}\)</span>;</p></li>
+<li><p>All 4-momentum conserving delta functions are included;</p></li>
+<li><p>All connected graphs are included;</p></li>
+<li><p>All disconnected graphs are included.</p></li>
+</ol>
+</blockquote></li>
+<li><p><em>External source</em>:</p>
+<p>The only different thing is that we’ll obtain <span class="math inline">\(-i\tilde{\rho}(k)\)</span> which related to the dot on the external lines. We can define <span class="math inline">\(&lt;0|S|0&gt;\)</span> in the presence of the source <span class="math inline">\(\rho\)</span> to be a functional of <span class="math inline">\(\rho\)</span>, a numerical function of <span class="math inline">\(\rho\)</span>, which we call <span class="math inline">\(Z[\rho]\)</span>: <span class="math display">\begin{align}
+        &lt;0|S|0&gt;=Z[\rho]&amp;\equiv1+\sum_{n=1}^{\infty}\frac{(-i)^n}{n!}\int\frac{d^4k_1}{(2\pi)^4}\dots\frac{d^4k_n}{(2\pi)^4}\tilde{G^{(n)}}(k_1,\dots,k_n)\tilde{\rho}(-k_1)\dotsc\tilde{\rho}(-k_n)\\
+        &amp;=1+\sum_{n=1}^{\infty}\frac{(-i)^n}{n!}\int d^4x_1\dots d^4x_nG^{(n)}(x_1,\dots,x_n)\rho(x_1)\dotsc \rho(x_n) \label{Green and generate}\end{align}</span> Here <span class="math inline">\(k_i\)</span> are on the mass shell. If we know <span class="math inline">\(Z[\rho]\)</span> for an arbitrary <span class="math inline">\(\rho\)</span> , then we know the <span class="math inline">\(G^{(n)}\)</span>’s. <span class="math display">\begin{equation}
+        G^{(n)}(x_1,\dots,x_n)=i^n \frac{\partial^nZ[\rho]}{\partial\rho(x_1)\dots\partial\rho(x_n)}|_{\rho(x)=0}\end{equation}</span> And if we know the <span class="math inline">\(G^{(n)}\)</span>’s, then we know the scattering amplitudes. <span class="math inline">\(Z[\rho]\)</span> is called a generating functional. Also we can write the generating functional in terms of connected Green’s functions: <span class="math display">\begin{align}
+        Z_c[\rho]&amp;=1+\sum_{n=1}^{\infty}\frac{(-i)^n}{n!}\int d^4x_1\dots d^4x_nG_c^{(n)}(x_1,\dots,x_n)\rho(x_1)\dotsc \rho(x_n) \\ 
+        &amp;=\ln{Z[\rho]} \\
+        Z[\rho]&amp;=e^{iW[\rho]}\end{align}</span> Here <span class="math inline">\(iW[\rho]=Z_c[\rho]\)</span> is the sum of the connected Feynman diagrams.</p></li>
+</ol>
+</section>
+<section id="scattering-without-an-adiabatic-function" class="level3">
+<h3>Scattering without an adiabatic function</h3>
+<p>We consider there exists external source. Now we’ll redefine <span class="math inline">\(Z[\rho]\)</span> as the amplitude for getting from the physical vacuum <span class="math inline">\(|0\rangle^P\)</span> to the physical vacuum, in the presence of the source <span class="math inline">\(\rho\)</span>: <span class="math display">\begin{equation}
+    Z[\rho]= {}^P \langle0|U_I(\infty,-\infty)|0\rangle^P\end{equation}</span> Here <span class="math inline">\(U_I=U_0 S^\dagger\)</span>, <span class="math inline">\(U_0\)</span> corresponding to free Hamiltonian, <span class="math inline">\(S\)</span> corresponds to Heisenberg picture. Equation <span class="math inline">\(\ref{S-matrix}\)</span> is approximately true (as derived from the adiabatic theorem) but requires a correction. The correction factor is called <strong>wave function renormalization</strong>. Nevertheless, the Green’s function still equals the sum of all Feynman diagrams.</p>
+</section>
+<section id="greens-functions-in-the-heisenberg-picture" class="level3">
+<h3>Green’s functions in the Heisenberg picture</h3>
+<p>Let’s see why the Green’s function still is the sum of the Feynman graphs. The Hamiltonian can be divided into two parts: <span class="math display">\begin{equation}
+    \mathcal{H}= \mathcal{H}&#x27;+\mathcal{H}_I, \quad \mathcal{H}_I=\rho(x)\phi(x)\end{equation}</span> Here <span class="math inline">\(\mathcal{H}&#39;\)</span> can obtain interaction terms. And when <span class="math inline">\(\rho(x)=0\)</span>, the interaction field <span class="math inline">\(\phi_I(x)\)</span> of this Hamiltonian <span class="math inline">\(\mathcal{H}\)</span> equals to the Heisenberg field <span class="math inline">\(\phi_H&#39;(x)\)</span> of the original Hamiltonian <span class="math inline">\(\mathcal{H}&#39;\)</span>. Thus we can apply Dyson’s formula to compute <span class="math inline">\(Z[\rho]\)</span> <span class="math display">\begin{align}
+    Z[\rho]&amp;={}^P\langle0|U_I(\infty,-\infty)|0\rangle^P \\
+    &amp;={}^P\langle0|T\{e^{-i\int dt H_I(t)}\}|0\rangle^P \\
+    &amp;={}^P\langle0|T\ \text{exp}[-i\int d^4x \rho(x)\phi_H(x)]|0\rangle^P\end{align}</span> <strong>Hints</strong>: <span class="math inline">\(\phi_H(x)\)</span> is the Heisenberg field of <span class="math inline">\(\mathcal{H}\)</span>, NOT <span class="math inline">\(\mathcal{H}&#39;\)</span>. <span class="math inline">\(Z[\rho]\)</span> can be expanded as a sequence of powers in <span class="math inline">\(\rho\)</span>. <span class="math display">\begin{equation}
+    Z[\rho]=\sum_{n=0}^{\infty}\frac{(-i)^n}{n!}\int d^4x_1\dots d^4x_n \rho(x_1)\dots \rho(x_n) {}^P\langle0|T\{\phi_H(x_1)\dots\phi_H(x_n)\}|0\rangle^P \label{Z}\end{equation}</span> <strong>Rmk</strong>:Here, we cannot directly apply Wick’s theorem. Wick’s theorem requires the field to be expressible as a linear combination of creation and annihilation operators, which is valid only for the <strong>free field</strong> (a solution of the free equation of motion). In the free theory, the Hamiltonian <span class="math inline">\(H_0\)</span> is diagonalizable, allowing canonical quantization. However, in the Heisenberg picture with interactions, the full Hamiltonian <span class="math inline">\(H = H_0 + H_{\text{int}}\)</span> is no longer diagonal, and the field operator cannot be decomposed into simple creation/annihilation operators. Thus, Wick’s theorem fails for the full interacting field. This is why, when deriving Feynman rules, we use the <strong>interaction picture field <span class="math inline">\(\phi_I\)</span></strong>: its time evolution depends solely on <span class="math inline">\(H_0\)</span> (which remains diagonal), preserving the validity of Wick’s theorem for <span class="math inline">\(\phi_I\)</span>, while interactions are handled via the S-matrix expansion.</p>
+<p>Comparing this formula <span class="math inline">\(\ref{Z}\)</span> for <span class="math inline">\(Z[\rho]\)</span> with the previous expression <span class="math inline">\(\ref{Green and generate}\)</span>, we see that <span class="math display">\begin{equation}
+    G^{(n)}(x_1,\dots,x_n)={}^P\langle0|T\{\phi_H(x_1)\dots \phi_H(x_n)\}|0\rangle^P \label{Green phy}\end{equation}</span> The meaning of Green’s function:</p>
+<blockquote>
+<ol type="a">
+<li><p>The sum of all graphs with four external meson lines to all orders of perturbation theory;</p></li>
+<li><p>The Green’s functions give the response of a system to an external perturbation;</p></li>
+<li><p>In position space, simply the physical vacuum expectation values of the time-ordered product of a string of Heisenberg fields <span class="math inline">\(\phi _H(x_1),\dots,\phi_H(x_n)\)</span></p></li>
+</ol>
+</blockquote>
+<p>We just show the "if" part why the Green’s function equals the sum of all Feynman graphs. Now we’ll show the "only if" part.</p>
+<p>Let <span class="math inline">\(Z[\rho]^{Feyn}\)</span> denote <span class="math inline">\(Z[\rho]\)</span> as we would compute it by summing the Feynman graphs, and the quantities <span class="math inline">\(G^{(n)Feyn}(x_1,\dots,x_n)\)</span> will be defined to be the coefficients of powers of <span class="math inline">\(\rho\)</span>, as before. We will show that <span class="math inline">\(Z[\rho]\)</span> is equal to the original <span class="math inline">\(Z[\rho]\)</span>. The expression for <span class="math inline">\(Z[\rho]^{Feyn}\)</span> is <span class="math display">\begin{equation}
+    Z[\rho]^{Feyn}=\lim_{\substack{t_+\to\infty \\ t_-\to-\infty}}\frac{\langle0|T \ \text{exp}[-i\int_{t_-} ^{t_+}d^4x(\mathcal{H}_I&#x27;+\rho\phi_I)]|0\rangle}{\langle0|T \ \text{exp}[-i\int_{t_-}^{t_+}d^4x \mathcal{H}_I]|0\rangle}\end{equation}</span> Here <span class="math inline">\(\mathcal{H}_I&#39;\)</span> is the original interaction Hamiltonian. The vacuum we used here is bare vacuum instead of physical vacuum. We expand <span class="math inline">\(Z[\rho]^{Feyn}\)</span> in powers of <span class="math inline">\(\rho\)</span>, and obtain <span class="math display">\begin{align}
+    Z[\rho]^{Feyn}&amp;=\sum_{n=0}^{\infty}\frac{(-i)^n}{n!}\int d^4x_1\dots d^4x_n \rho(x_1)\dots \rho(x_n) G^{(n)Feyn}(x_1,\dots,x_n) \\
+    G^{(n)Feyn}(x_1,\dots,x_n)&amp;=\lim_{\substack{t_+\to \infty \\ t_-\to -\infty}}\frac{\langle0|T\ \{\text{exp}[-i \int_{t_-}^{t_+}d^4x \mathcal{H}_I]\phi_I(x_1)\dots\phi_I(x_n)\}|0\rangle}{\langle0|T \ \text{exp}[-i \int_{t_-}^{t_+}d^4x \mathcal{H}_I] |0\rangle} \label{Green of T}\end{align}</span> <strong>Rmk</strong>: Here we use <span class="math inline">\(\mathcal{H}_I\)</span> instead of <span class="math inline">\(\mathcal{H}_I&#39;\)</span> because the expansion is evaluated at <span class="math inline">\(\rho=0\)</span>, where <span class="math inline">\(\mathcal{H}_I\)</span> and <span class="math inline">\(\mathcal{H}_I&#39;\)</span> coincide. Rewrite equation <span class="math inline">\(\ref{Green of T}\)</span> into <span class="math inline">\(U_I\)</span> <span class="math display">\begin{align}
+    G^{(n)Feyn}(x_1,\dots,x_n)&amp;=\lim_{\substack{t_+\to \infty \\ t_-\to -\infty}}\frac{\langle0|U_I(t_+,t_1)\phi_I(x_1)\dots \phi_I(x_n)U_I(t_n,t_-)|0\rangle}{\langle0|U_I(t_+,t_-)|0\rangle}\\
+    &amp;=\lim_{\substack{t_+\to \infty \\ t_-\to -\infty}}\frac{\langle0|U_I(t_+,0)\phi_H(x_1)\dots \phi_H(x_n)U_I(0,t_-)|0\rangle}{\langle0|U_I(t_+,t_-)|0\rangle} \label{Green bare}\end{align}</span> In order to obtain equation <span class="math inline">\(\ref{Green phy}\)</span>, we’ll hold <span class="math inline">\(t_+\)</span> fixed, and consider the limit as <span class="math inline">\(t_-\to -\infty\)</span>. We introduce a fixed state <span class="math inline">\(\langle\psi|\)</span> , which is <span class="math display">\begin{equation}
+    \langle\psi|\equiv\langle0|U_I(t_+,0)\phi_H(x_1)\dots\phi_H(x_n)\end{equation}</span> We can do the same thing for the denominator, letting <span class="math inline">\(\langle0|U_I(t_+,0)\)</span> be the fixed state <span class="math inline">\(\langle\chi|\)</span>. We have <span class="math display">\begin{align}
+    \langle\psi|U_I(0,t_-)|0\rangle&amp;=\langle\psi|e^{iHt_-} e^{-iH_0t_-}|0\rangle\\
+    &amp;=\langle\psi|e^{iHt_-}|0\rangle\\
+    &amp;=\sum _n\langle\psi|n\rangle\langle n|e^{iHt_-}|0\rangle\\
+    &amp;=\langle\psi|0\rangle^P{}^P\langle0|0\rangle+\lim_{t_-\to-\infty}\sum _{n\ne0}e^{iE_nt_-}\langle\psi|n\rangle\langle n|0\rangle \\
+    &amp;=\langle\psi|0\rangle^P{}^P\langle0|0\rangle\end{align}</span> Then equation can be rewritten as <span class="math display">\begin{align}
+     G^{(n)Feyn}(x_1,\dots,x_n)&amp;=\lim_{\substack{t_+\to \infty \\ t_-\to -\infty}}\frac{\langle0|0\rangle^P{}^P\langle0|\phi_H(x_1)\dots\phi_H(x_n)|0\rangle^P{}^P\langle0|0\rangle}{\langle0|0\rangle^P{}^P\langle0|0\rangle^P{}^P\langle0|0\rangle }\\
+     &amp;=G^{(n)}(x_1,\dots,x_n)\end{align}</span></p>
+</section>
+<section id="constructing-in-and-out-states" class="level3">
+<h3>Constructing in and out states</h3>
+<p>How do we construct the S-matrix without adiabatic function? Given these <span class="math inline">\(G^{(n)}\)</span>’s , how do we compute the S-matrix in terms of them? Before that, let’s figure out how to construct in and out states.</p>
+<p>We will always work on physical vacuum; it is appropriate to define the state in Heisenberg picture. Since our field operators are interacting, they’re not going to make only one-particle states when they hit the vacuum.</p>
+<p><strong>Rmk</strong>:</p>
+<ol>
+<li><p>The interaction picture field <span class="math inline">\(\phi_I\)</span> can create a one-particle state when acting on the vacuum, since it can be expressed as a linear combination of creation and annihilation operators. However, the Heisenberg picture field <span class="math inline">\(\phi_H\)</span> cannot create single-particle states in this manner, as it takes the form <span class="math inline">\(\phi_H = U_I^\dagger\phi_IU_I\)</span> and therefore cannot be expressed as a simple linear combination of these operators.</p></li>
+<li><p>Why is the interaction picture not employed in the following context? In the interaction picture, operators evolve according to the free Hamiltonian, while states evolve under the influence of the interaction Hamiltonian. Utilizing the interaction picture in this discussion would require us to account for the evolution of the vacuum state as well.(the evolution of vacuum is complicated? How to see it?)</p></li>
+</ol>
+<p>We’re going to make several definitions to construct a limit on time that will enable us to get, from the field operator hitting the vacuum, <strong>only</strong> the one-particle part. Then we can define the in and out state.</p>
+<p><strong>Note</strong>:We only talk about Heisenberg picture, thus</p>
+<blockquote>
+<ul>
+<li><p><span class="math inline">\(\phi_H\equiv\phi\)</span></p></li>
+<li><p><span class="math inline">\(|0\rangle\equiv|0\rangle^P\)</span></p></li>
+</ul>
+</blockquote>
+<p>For this field , we require two normalization conditions.</p>
+<blockquote>
+<ol type="1">
+<li><p><span class="math inline">\(\langle0|\phi(x)|0\rangle=\langle0|\phi(0)|0\rangle\)</span>, for <span class="math inline">\(\phi(x)=e^{iP\cdot x}\phi(0)e^{-iP\cdot x}\)</span>. We require the field to have a vacuum expectation value of zero. If it’s not zero, we can always redefine the field as <span class="math inline">\(\phi&#39;(x)\)</span>, s.t., the value is zero.</p></li>
+<li><p><span class="math inline">\(\langle k|\phi&#39;(x)|0\rangle=e^{i k\cdot x}\langle k|\phi&#39;(0)|0\rangle\)</span>. <span class="math inline">\(\langle k|\phi&#39;(0)|0\rangle\)</span> is a constant for it’s Lorentz invariant and the one-particle state is on its mass shell. By convention this constant is denoted by <span class="math inline">\(\sqrt{Z_3}\)</span>. Redefine <span class="math inline">\(\phi&#39;(x)\)</span> by <span class="math display">\begin{equation}
+            \phi&#x27;(x)=Z^{-1/2}_3(\phi(x)-\langle0|\phi(0)|0\rangle)\equiv Z_3^{-1/2}\phi(x)_s\end{equation}</span> The next condition is <span class="math display">\begin{equation}
+            \langle k|\phi&#x27;(x)|0\rangle=\frac{1}{\sqrt Z_3}\langle k|\phi(0)|0\rangle e^{ik\cdot x}=e^{i k\cdot x}\end{equation}</span> <span class="math inline">\(\phi&#39;(x)\)</span> is called the <strong>renormalized field</strong></p></li>
+</ol>
+</blockquote>
+<p>In our calculation, we will perform the limits using normalizable wave packet states rather than plane wave states, for using plane waves would imply the interaction never truly turns off in the asymptotic limit, since plane waves have infinite extent in both space and time. The wave packet states are: <span class="math display">\begin{align}
+    |f\rangle&amp;\equiv \int \frac{d^3k}{(2\pi)^3 2\omega_k}F(\mathbf{k})|k\rangle\\
+    f(x)&amp;\equiv \int \frac{d^3k}{(2\pi)^3 2\omega_k}F(\mathbf{k}) e^{-ik\cdot x}\end{align}</span> <span class="math inline">\(|f\rangle\)</span> is the one-particle state. Then we can define our field operator as <span class="math display">\begin{equation}
+    \phi^{&#x27;f}(t)\equiv i\int d^3x[\phi&#x27;(x)\partial_0f-f(x)\partial_0\phi&#x27;(x)]\end{equation}</span> For <span class="math inline">\(\phi^{&#39;f}(t)\)</span>’s vacuum-to-vacuum matrix element is zero as we defined before. It’s one-particle matrix elements: <span class="math display">\begin{align}
+    \langle k|\phi^{&#x27;f}(t)|0\rangle&amp;=\int \frac{d^3x d^3k&#x27;}{(2\pi)^3 2\omega_k&#x27;}F(\mathbf{k&#x27;})[-i\omega_{k&#x27;}e^{-i k&#x27;\cdot x}-e^{-ik&#x27;\cdot x}\partial_0]\langle k |\phi&#x27;(x)|0\rangle\\
+    &amp;=\int \frac{d^3x d^3k&#x27;}{(2\pi)^3 2\omega_k&#x27;}F(\mathbf{k&#x27;})e^{-i k&#x27;\cdot x}e^{i k\cdot x}[-i\omega_{k&#x27;}-i\omega_k]\\
+    &amp;=F(\mathbf{k})=\langle k|f\rangle\end{align}</span> Thus we can say <span class="math display">\begin{equation}
+    \phi^{&#x27;f}(t)|0\rangle=|f\rangle\end{equation}</span> <span class="math inline">\(\phi^{&#39;f}(t)\)</span> is like a creation operator for normalized state <span class="math inline">\(|f\rangle\)</span>. The multiparticle matrix elements: <span class="math display">\begin{align}
+    \braket{n|\phi&#x27;^f(t)|0} &amp;= i\int d^3\mathbf{x}\left[\partial_0 f - f\partial_0\right]e^{ip_n\cdot x}\,\braket{n|\phi&#x27;(0)|0} \\
+&amp;= i\int\frac{d^3\mathbf{k}}{(2\pi)^3 2\omega_{\mathbf{k}}}F(\mathbf{k})(-i\omega_{\mathbf{k}} - iE_n)\,\braket{n|\phi&#x27;(0)|0}\int d^3\mathbf{x}\,e^{-i(k-p_n)\cdot x} \\
+&amp;= \left[\frac{\omega_{\mathbf{p}_n} + E_n}{2\omega_{\mathbf{p}_n}}\right]F(\mathbf{p}_n)\,\braket{n|\phi&#x27;(0)|0}\,e^{-i(\omega_{\mathbf{p}_n}-E_n)t}\end{align}</span> When time goes to infinity, the elements of this matrix approach zero. Thus, we define a field such that when it acts on the vacuum, it yields a one-particle state. For a two-particle state, we can define it using two wave packets that are far apart from each other. <span class="math display">\begin{align}
+    \lim_{t \to +\infty}\langle\psi|\phi^{&#x27;f_2}(t)|f_1\rangle&amp;=\langle \psi|f_1,f_2\rangle^{out} \\
+     \lim_{t \to -\infty}\langle\psi|\phi^{&#x27;f_2}(t)|f_1\rangle&amp;=\langle \psi|f_1,f_2\rangle^{in}\end{align}</span> Here <span class="math inline">\(|\psi\rangle\)</span> is a fixed, normalizable state.</p>
+</section>
+<section id="the-proof-of-the-lsz-formula" class="level3">
+<h3>The proof of the LSZ formula</h3>
+<p>Let’s derive the relation between S-matrix and Green’s function. Here we’ll use the renormalized field <span class="math inline">\(\phi&#39;(x)\)</span>. We want to prove <span class="math display">\begin{equation}
+    \begin{aligned}
+        \langle g_1, g_2 | S - 1 | f_1, f_2 \rangle \stackrel{?}{=} (i)^4 
+&amp; \int d^4x_1 \cdots d^4x_4 \, g_1^*(x_1) g_2^*(x_2) f_1(x_3) f_2(x_4) \\
+&amp; \times \prod_{r=1}^4 (\Box_r^2 + \mu^2) \, \langle 0 | T \left( \phi&#x27;(x_1) \cdots \phi&#x27;(x_4) \right) | 0 \rangle \
+    \end{aligned}\end{equation}</span> Let <span class="math inline">\(A(x)\)</span> be another quantity which could be a single field, or maybe a string of operators, with the dependence on the other variables besides <span class="math inline">\(x\)</span> suppressed. Also we can define, in analogy with <span class="math inline">\(\phi^{&#39;f}(t)\)</span> <span class="math display">\begin{equation}
+    A^f(t)\equiv i\int d^3x [A\partial_0f-f\partial_0A]\end{equation}</span></p>
+<blockquote>
+<div class="lemma">
+<p><strong>Lemma 2.1</strong>. <em><span class="math display">\begin{equation}
+            i\int d^4x f(x)(\Box^2+\mu^2)A(x)=(\lim_{t\to-\infty}-\lim_{t\to \infty})A^f(t)\end{equation}</span></em></p>
+</div>
+</blockquote>
+<p><strong>Pf</strong>: <span class="math display">\begin{align}
+    i \int d^4x \, f(x) (\partial^2 + \mu^2) A(x) &amp;= i \int d^4x \, f(\partial_0^2 A - \nabla^2 A + \mu^2 A) \\
+&amp;= i \int d^4x \, \left[ f(\partial_0^2 A) + A(-\nabla^2 f + \mu^2 f) \right] \\
+&amp;= i \int d^4x \, \left[ f(\partial_0^2 A) - A(\partial_0^2 f) \right] = i \int d^4x \, \partial_0 \, \left[ f(\partial_0 A) - A(\partial_0 f) \right] \\
+&amp;= i \int dt \, \partial_0 \, \int d^3\mathbf{x} \, \left[ f(\partial_0 A) - A(\partial_0 f) \right] = - \int dt \, \partial_0 A^f(t)\\
+&amp;=(\lim_{t\to-\infty}-\lim_{t\to \infty})A^f(t)\end{align}</span> Assuming <span class="math inline">\(A\)</span> is Hermitian operator. <span class="math display">\begin{equation}
+    i\int d^4x f^*(x)(\Box^2+\mu^2)A(x)=(\lim_{t\to-\infty}-\lim_{t\to \infty})A^{f\dagger}(t)\end{equation}</span> Using this lemma, we have <span class="math display">\begin{equation}
+    \begin{aligned}
+        \langle g_1, g_2 | S - 1 | f_1, f_2 \rangle \stackrel{?}{=} 
+&amp;\left( \lim_{t_4 \to -\infty} - \lim_{t_4 \to \infty} \right) (i)^3 \int d^4x_1 \cdots d^4x_3 \, g_1^*(x_1) g_2^*(x_2) f_1(x_3) \\
+&amp;\times \prod_{r=1}^3 (\Box_r^2 + \mu^2) \, \langle 0 | T \left( \phi^{&#x27;f_2}(t_4) \phi&#x27;(x_1) \cdots \phi&#x27;(x_3) \right) | 0 \rangle
+    \end{aligned}\end{equation}</span> Here if we keep <span class="math inline">\(\{t_1,t_2,t_3\}\)</span> fixed and send <span class="math inline">\(t_4\)</span> to either plus or minus infinity, <span class="math inline">\(t_4\)</span> is not the same time as any of the other three times, therefore we can push the time derivative through the time ordering symbol without losing anything.</p>
+<p>Continuing in this way, we can have: <span class="math display">\begin{equation}
+    \begin{aligned}
+        \langle g_1, g_2 | S - 1 | f_1, f_2 \rangle\\
+        &amp;\stackrel{?}{=}  \prod_{r=1}^2 \left[ \lim_{t_r \to \infty} - \lim_{t_r \to -\infty} \right] \prod_{s=3}^4 \left[ \lim_{t_s \to -\infty} - \lim_{t_s \to \infty} \right] \langle 0 | T \left( \phi^{&#x27;g_1^\dagger}(t_1) \phi^{&#x27;g_2^\dagger}(t_2) \phi^{&#x27;f_1}(t_3) \phi^{&#x27;f_2}(t_4) \right) | 0 \rangle \\
+        &amp;=\prod_{r=1}^2 \left[ \lim_{t_r \to \infty} - \lim_{t_r \to -\infty} \right] (\lim_{t_3\to -\infty}-\lim_{t_3\to \infty})(\lim_{t_4\to -\infty}-\lim_{t_4\to \infty})\langle 0 | T \left( \phi^{&#x27;g_1^\dagger}(t_1) \phi^{&#x27;g_2^\dagger}(t_2) \phi^{&#x27;f_1}(t_3) \phi^{&#x27;f_2}(t_4) \right) | 0 \rangle \\
+        &amp;=\prod_{r=1}^2 \left[ \lim_{t_r \to \infty} - \lim_{t_r \to -\infty} \right] (\lim_{t_3\to -\infty}-\lim_{t_3\to \infty})\langle 0 | T \left( \phi^{&#x27;g_1^\dagger}(t_1) \phi^{&#x27;g_2^\dagger}(t_2) \phi^{&#x27;f_1}(t_3)  \right) | f_2 \rangle  \\
+        &amp;=\prod_{r=1}^2 \left[ \lim_{t_r \to \infty} - \lim_{t_r \to -\infty} \right] \langle 0 | T \left( \phi^{&#x27;g_1^\dagger}(t_1) \phi^{&#x27;g_2^\dagger}(t_2)  \right) | f_1,f_2 \rangle^{in} \\
+        &amp;=\left[ \lim_{t_1 \to \infty} - \lim_{t_1 \to -\infty} \right] (\langle g_2 | \phi^{&#x27;g_1 \dagger}(t_1)|f_1,f_2\rangle^{in} -\langle0| \phi^{&#x27;g_1^\dagger}(t_1)  | \psi  \rangle^{in} \\
+        &amp;={}^{out}\langle g_2,g_1|f_1,f_2\rangle^{in}-\langle g_1|\psi\rangle-{}^{in}\langle g_1,g_2| f_1,f_2\rangle^{in}+\langle g_1 | \psi \rangle \\
+        &amp;=\langle g_1, g_2 | S - 1 | f_1, f_2 \rangle
+    \end{aligned}\end{equation}</span> It doesn’t matter which one we integrate first. Here <span class="math inline">\(|\psi\rangle=\lim_{t_2\to -\infty}\phi^{&#39;g_2\dagger}(t_2)|f_1,f_2\rangle^{in}\)</span></p>
+<p><em><strong>Summary</strong></em>:</p>
+<ol>
+<li><p>We correctly compute the Green’s functions for the unrenormalized fields by summing up the Feynman diagrams.</p></li>
+<li><p>We correctly get S-matrix elements by putting the Green’s function lines on the mass shell and multiplying by factors of <span class="math inline">\((k^2-\mu^2)\)</span> to get rid of the extra propagators for the renormalized Green’s functions.</p></li>
+</ol>
+<blockquote>
+<p><strong>Answer</strong> for the five questions we list at the beginning:</p>
+<ol type="I">
+<li><p>For the <strong>Heisenberg field</strong> <span class="math inline">\(\phi_H\)</span> acting on the vacuum (<span class="math inline">\(\phi_H|0\rangle\)</span>), the resulting state is <em>not</em> a single-particle state, because <span class="math inline">\(\phi_H\)</span> cannot be expressed as a linear combination of creation (<span class="math inline">\(a^\dagger\)</span>) and annihilation (<span class="math inline">\(a\)</span>) operators. Although one could construct a field operator that creates one-particle states(as we did before), such a definition is often impractical for calculations.</p>
+<p>In contrast, the <strong>interaction picture field</strong> <span class="math inline">\(\phi_I\)</span> can be written as: <span class="math display">\begin{equation}
+\phi_I = \int \frac{d^3p}{(2\pi)^3} \frac{1}{\sqrt{2E_p}} \left( a_p e^{-ip\cdot x} + a_p^\dagger e^{ip\cdot x} \right),\end{equation}</span> which is a linear combination of creation and annihilation operators. This property allows us to apply <strong>Wick’s theorem</strong> and compute Feynman propagators systematically in perturbation theory.</p></li>
+<li><p>Question <a href="#Qb">b</a> and <a href="#Qc">c</a> are equivalent. The key point is that the <strong>Heisenberg field</strong> is directly tied to the physical vacuum state <span class="math inline">\(\ket{\Omega}\)</span>, and it is the only field operator with explicit time dependence. If we instead use the <strong>interaction picture field</strong>, the vacuum state is the eigenstate of <strong>free Hamiltonian</strong> instead of <strong>total Hamiltonian</strong> . As we define vacuum is according to the annihilation operator. Thus, in this case, the Hamiltonian acting on the interaction vacuum yields a non-zero result: which obscures the simple relationship between matrix elements of the bare vacuum and the interaction vacuum. Consequently, it becomes unclear how to demonstrate that the Green’s function corresponds to the sum of Feynman diagrams.</p></li>
+<li><p>We’ll make that expression the definition of an <span class="math inline">\((S-1)\)</span> matrix element for plane waves. But we only get something physically measurable when we smear out the plane waves into wave packets. The S-matrix <span class="math inline">\(\langle g_1, g_2 | S - 1 | f_1, f_2 \rangle\)</span> we discussed before can be expressed as <span class="math display">\begin{equation}
+            \langle g_1, g_2 | S - 1 | f_1, f_2 \rangle=\int \prod_{i=1}^4 \frac{d^3k_i}{(2\pi)^3 2\omega_{k_i}} G^*_1(\mathbf{k_3)}G^*_2(\mathbf{k_4})F_1(\mathbf{k_1})F_2(\mathbf{k_2})\langle k_3,k_4|S-1|k_1,k_2\rangle\end{equation}</span> For <span class="math inline">\(\langle k_3,k_4|S-1|k_1,k_2\rangle\)</span> we have <span class="math display">\begin{equation}
+            \begin{aligned}
+                \langle k_3,k_4|S-1|k_1,k_2\rangle&amp;= (i)^4 \int d^4x_1 \cdots d^4x_4 \, e^{i(k_3\cdot x_3+k_4\cdot x_4-k_1\cdot x_1-k_2\cdot x_2)} \\
+&amp; \times \prod_{r=1}^4 (\Box_r^2 + \mu^2) \, \langle 0 | T \left( \phi&#x27;(x_1) \cdots \phi&#x27;(x_4) \right) | 0 \rangle \
+            \end{aligned}\end{equation}</span> This is our familiar LSZ formula. The concept is analogous to to the electrostatic energy. As no one can build a point charge, and so no one can make a charge distribution the directly measures the Coulomb potential. All we can do is measure <span class="math inline">\(E_0\)</span> for various charge distributions. Then we can abstract the notion of an interaction between two point charges. <span class="math inline">\(\langle k_3,k_4|S-1|k_1,k_2\rangle\)</span> is easier to calculate, that’s why we focus on it.</p></li>
+<li><p>Technically, the interaction field should be expressed as a wave packet rather than a plane wave to reflect physical localization. However, since the evolution of the field operator in the interaction picture is governed solely by the free Hamiltonian (which is diagonal in momentum space), the equation of motion for the interaction field remains that of a free field. Thus, we can still expand it at any time in terms of plane waves. Moreover, calculations involving plane waves are simpler than those with wave packets, making them the preferred choice in perturbative computations.</p></li>
+</ol>
+</blockquote>
+</section>
+</section>
+</article>
+<p id="math-status" role="status">Loading formula rendering…</p></main>
+<footer>Converted from the author’s LaTeX source. Web layout and numbering can differ from the typeset PDF.</footer></body></html>

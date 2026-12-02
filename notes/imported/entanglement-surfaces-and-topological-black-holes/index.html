@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entanglement surfaces and topological black hole horizons · Lecture notes</title><meta name="description" content="The conformal map for a spherical CFT region and the relation between its holographic entanglement surface and a hyperbolic black hole horizon.">
+<style>
+:root{color-scheme:light;font-family:Georgia,'Times New Roman',serif;color:#21353b;background:#fbfdfc}*{box-sizing:border-box}body{margin:0;font-size:18px;line-height:1.75}header,main,footer{max-width:54rem;margin:auto;padding:1.5rem 1.4rem}header{font-family:system-ui,sans-serif;border-bottom:1px solid #dbe4e1;font-size:.9rem}header a{margin-right:1.5rem}a{color:#246961;text-underline-offset:3px}h1,h2,h3{line-height:1.25;margin-top:2rem}h1{font-size:2.2rem}h2{font-size:1.6rem}p{overflow-wrap:anywhere}img{max-width:100%;height:auto}figure{margin:2rem 0;text-align:center}figcaption{font-size:.9rem;color:#536461}table{border-collapse:collapse;display:block;overflow:auto;max-width:100%}td,th{padding:.45rem .7rem;border-bottom:1px solid #dbe4e1}.math.display{display:block;overflow-x:auto;overflow-y:hidden;margin:1.4rem 0;padding:1rem .4rem}mjx-container{max-width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#edf2f0;border-radius:.4rem;font-size:.85rem}code{font-size:.88em}.theorem,.lemma,.proposition,.definition,.corollary{border-left:3px solid #5b8a80;padding:.2rem 1rem;margin:1.5rem 0}.proof{padding:.2rem 1rem}.conversion-notice{background:#f1f5f3;border:1px solid #d4e1db;padding:1rem;margin:1.5rem 0;font: .88rem/1.6 system-ui,sans-serif}.conversion-notice summary{cursor:pointer;font-weight:600}#math-status{font:.85rem/1.5 system-ui,sans-serif;color:#647770}footer{font: .85rem/1.6 system-ui,sans-serif;border-top:1px solid #dbe4e1;margin-top:3rem}#TOC{font: .95rem/1.6 system-ui,sans-serif;padding:1rem;background:#f1f5f3}.unconverted-latex{color:#6d3f24}@media(max-width:600px){body{font-size:17px}h1{font-size:1.8rem}header,main,footer{padding:1.2rem}}
+#TOC summary{cursor:pointer;font-weight:600}#TOC ul{padding-left:1.3rem;margin:.45rem 0}
+@media(max-width:700px){.math.inline{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}}
+</style>
+<script src="../../../assets/mathjax-config.js"></script>
+<script defer src="../../../assets/owner-ui.js"></script>
+<script defer src="../../../assets/vendor/mathjax/tex-svg.js" onerror="document.getElementById('math-status').textContent='Formula rendering could not load. Reload this page to try again.'"></script>
+</head><body><header><a href="../../../">Research homepage</a><a href="../../../?note=entanglement-surfaces-and-topological-black-holes">Topic overview</a><a data-owner-only hidden href="../../../import.html?topic=entanglement-surfaces-and-topological-black-holes">Replace LaTeX ZIP</a></header>
+<main><h1>The relation between entanglement surface and topological black hole horizon</h1>
+<p class="byline">Hestia, Teyvat</p>
+<nav id="TOC" aria-label="Table of contents">
+<details open><summary>Contents</summary>
+<ul>
+<li><a href="#abstract" id="toc-abstract">Abstract</a></li>
+<li><a href="#introduction" id="toc-introduction">1. Introduction</a></li>
+<li><a href="#cft-part" id="toc-cft-part">2. CFT part</a>
+<ul>
+<li><a href="#rindler-space" id="toc-rindler-space">Rindler space</a></li>
+<li><a href="#thermal-behavior" id="toc-thermal-behavior">Thermal behavior</a></li>
+</ul></li>
+<li><a href="#ads-part" id="toc-ads-part">3. AdS part</a></li>
+<li><a href="#discussion" id="toc-discussion">4. Discussion</a></li>
+<li><a href="#bifurcation" id="toc-bifurcation">A. Preliminaries</a></li>
+<li><a href="#references" id="toc-references">References</a></li>
+</ul>
+</details>
+</nav>
+<article>
+<section id="abstract" class="level2 unnumbered">
+<h2 class="unnumbered">Abstract</h2>
+<p>By using a conformal map, we connect the causal domain of the spherical space in vacuum CFT (Conformal Field Theory) to Rindler space. Since the modular Hamiltonian in Rindler space is already known, we apply the inverse conformal map to derive the modular Hamiltonian for the spherical space. This Hamiltonian plays a crucial role in proving the equivalence between the linearized Einstein equation and the entanglement first law. Subsequently, after a Weyl transformation, the Rindler space becomes a thermal hyperbolic space, indicating that a conformal map exists between vacuum CFT and thermal CFT. Leveraging this conformal map and the AdS/CFT correspondence, we demonstrate that the bifurcation surface of the topological black hole can be interpreted as the entanglement surface of the spherical space.</p>
+</section>
+<section id="introduction" class="level2">
+<h2>1. Introduction</h2>
+<p>Entanglement entropy has become an important quantity for studying quantum matter. It plays a key role in discussions of holographic descriptions of quantum gravity, particularly in the context of the AdS/CFT correspondence <span class="citation" data-cites="ads/cft">(Natsuume 2015)</span>. Ryu and Takayanagi proposed the holographic entanglement entropy formula (known as the RT formula) <span class="citation" data-cites="rt">(Ryu and Takayanagi 2006)</span>, which provides a profound insight: the geometry of bulk spacetime can emerge from the entanglement structure of the boundary space. To demonstrate this directly, we consider a special case where the entanglement entropy of a ball-shaped subregion can be calculated from the black hole entropy in the dual spacetime <span class="citation" data-cites="mh">(Casini, Huerta, and Myers 2011)</span>.</p>
+<p>In Section 2, we use field-theoretic methods to show that a spherical subregion in vacuum CFT corresponds to hyperbolic space in thermal CFT. The entanglement entropy of spherical subregion equals the thermal entropy. In Section 3, we discuss their relationship holographically; after performing a diffeomorphism, we reveal that the entanglement surface is connected to the topological black hole horizon.</p>
+</section>
+<section id="cft-part" class="level2">
+<h2>2. CFT part</h2>
+<p>We assume that d-dimensional CFT in Minkowski space <span class="math inline">\(R^{1,d-1}\)</span>; subregion is a ball <span class="math inline">\(S^{d-2}\)</span>.And in this part, we won’t talk about the holography dual of CFT.</p>
+<figure id="fig:division">
+<img src="media/modular%20Hamiltonian.png" />
+<figcaption>The division of the <span class="math inline">\(t=0\)</span> time slice into two region</figcaption>
+</figure>
+<p>The reduced density matrix over subregion <span class="math inline">\(V\)</span> is <span class="math inline">\(\rho=e^{-H}\)</span>, here <span class="math inline">\(H\)</span> is modular Hamiltonian in axiomatic quantum field theory. Generally speaking, <span class="math inline">\(H\)</span> is non-local quantity which means it can not be expressed as some local expression constructed with the fields on <span class="math inline">\(V\)</span>. But modular Hamiltonian related to the symmetry group. Consider the unitary operator <span class="math inline">\(U(s)\)</span> that generates a symmetry of the system, <span class="math inline">\(U(s)\)</span> is defined by <span class="math display">\begin{equation}
+    U(s)=\rho^{is}=e^{-iHs}
+\tag{2.1}\end{equation}</span> For any operator <span class="math inline">\(\mathcal{O}\)</span> localized inside <span class="math inline">\(V\)</span>. We denoted the set of all local operators inside <span class="math inline">\(V\)</span> as <span class="math inline">\(\mathcal{O}[V]\)</span>. The set of all local operators inside <span class="math inline">\(\mathcal{D}\)</span> which is the causal development of <span class="math inline">\(V\)</span> as <span class="math inline">\(\mathcal{O}[\mathcal{D}]\)</span>. Because of the causality, <span class="math display">\begin{equation}
+    U(s):\quad \mathcal{O}[V]\to \mathcal{O}[\mathcal{D}]
+\tag{2.2}\end{equation}</span> The one-parameter group of transformations <span class="math inline">\(U(s)\)</span> is called the modular group.</p>
+<div class="definition">
+<p><strong>Definition 2.1</strong>. <em><span class="math inline">\(\mathcal{D}\)</span> is called causal domain, if <span class="math inline">\(\forall\)</span> points p <span class="math inline">\(\in\mathcal{D}\)</span>, the causal curves through p necessarily intersect <span class="math inline">\(V\)</span></em></p>
+</div>
+<p>The modular Hamiltonian satisfy two properties:</p>
+<ol>
+<li><p>The one point function is invariant under this symmetry. <span class="math display">\begin{align}
+    \langle\mathcal{O}(s)\rangle&amp;=\operatorname{tr}(\rho U(s)\mathcal{O}U(-s))\tag{2.3}\\
+    &amp;=\operatorname{tr}(\rho e^{-iHs}\mathcal{O}e^{iHs})\tag{2.4}\\
+    &amp;=\operatorname{tr}(e^{iHs}\rho e^{-iHs}\mathcal{O})\tag{2.5}\\
+    &amp;=\operatorname{tr}(\rho \mathcal{O})
+\tag{2.6}\end{align}</span></p></li>
+<li><p>If <span class="math inline">\(s\to\)</span> complex, the correlators obey KMS(Kudo-Martin-Schwinger) periodicity relation in imaginary time. Suppose <span class="math inline">\(s=i\)</span>, then <span class="math inline">\(U(i)=\rho^{-1}\)</span>, two-point function satisfy <span class="math display">\begin{align}
+            \langle\mathcal{O}_1(i)\mathcal{O}_2\rangle&amp;=\operatorname{tr}(\rho \mathcal{O}_1(i)\mathcal{O}_2)\tag{2.7}\\
+            &amp;=\operatorname{tr}(\mathcal{O}_1\rho\mathcal{O}_2)\tag{2.8}\\
+            &amp;=\operatorname{tr}(\rho \mathcal{O}_2\mathcal{O}_1) \tag{2.9}\\
+            &amp;=\operatorname{tr}(e^{-H}\mathcal{O}_2\mathcal{O}_1)
+        \tag{2.10}\end{align}</span> Thus <span class="math inline">\(\rho\)</span> is thermal with respect to the time evolution dictated by the internal symmetry <span class="math inline">\(U(s)\)</span>, with the inverse temperature <span class="math inline">\(\beta=1\)</span>.</p></li>
+</ol>
+<p>The above discussion is just formal expression. For <span class="math inline">\(H\)</span> is generally non-local, <span class="math inline">\(U(s)\)</span> does not generate a local (geometry) flow on <span class="math inline">\(\mathcal{D}\)</span>, i.e., if we begin with a local operator defined at a point, <span class="math inline">\(\mathcal{O}=\phi(x)\)</span>, after transformation <span class="math inline">\(\mathcal{O}(s)\)</span> will become non-local operator in <span class="math inline">\(\mathcal{D}\)</span>.But we’ll discuss in special case, modular flow and modular Hamiltonian are in fact local.</p>
+<section id="rindler-space" class="level3">
+<h3>Rindler space</h3>
+<p>Consider (d) Rindler space <span class="math inline">\(\mathcal{R}\)</span>, the metric is <span class="math display">\begin{equation}
+    ds^2=dR^2-R^2d\eta^2+\sum_{i=2}^{d-2}(dX^i)^2
+\tag{2.11}\end{equation}</span> Here <span class="math inline">\(R\)</span> is related to the acceleration of observer. The corresponding Killing vector is <span class="math inline">\(\xi_\eta=\partial_\eta\)</span></p>
+<div class="theorem">
+<p><strong>Theorem 2.1</strong>. <em>If <span class="math inline">\(\exists\)</span> <span class="math inline">\(\{x^\mu\}\)</span> such that, for any components of <span class="math inline">\(g_{ab}\)</span> satisfy <span class="math inline">\(\frac{\partial g_{\mu\nu}}{\partial x^1}=0\)</span>. Then <span class="math inline">\((\frac{\partial}{\partial x^1})^a\)</span> is the Killing vector corresponding to the coordinates.</em></p>
+</div>
+<p>Use the coordinate transformation, <span class="math display">\begin{align}
+     X&amp;=R\cosh{\eta}\tag{2.12}\\
+     T&amp;=R\sinh{\eta}\tag{2.13}\\
+     ds^2&amp;=-dT^2+dX^2+\sum_{i=2}^{d-2}(dX^i)^2
+ \tag{2.14}\end{align}</span> The metric becomes the Minkowski metric, and the corresponding Killing vector becomes <span class="math display">\begin{align}
+     \frac{\partial}{\partial\eta}&amp;=\frac{\partial X}{\partial\eta}\frac{\partial}{\partial X}+\frac{\partial T}{\partial\eta}\frac{\partial}{\partial T}\tag{2.15}\\
+     &amp;=R\sinh{\eta}\partial_X+R\cosh{\eta}\partial_T\tag{2.16}\\
+     &amp;=T\partial_X+X\partial_T
+ \tag{2.17}\end{align}</span> which related to the boost transformation. According to Bisognano-Wichmann theorem, for any QFT, the modular Hamiltonian is just the boost generator, i.e., <span class="math inline">\(H_\mathcal{R}=2\pi i\partial_\eta\)</span>. In this case, the modular transformations act geometrically in Rindler space. They map the algebra of operators <span class="math inline">\(\mathcal{A}(B)\)</span> localized in a region <span class="math inline">\(B\subseteq \mathcal{R}\)</span> to the algebra of operators <span class="math inline">\(\mathcal{A}(B_s)\)</span> in the region <span class="math inline">\(B_s\)</span>, <span class="math display">\begin{equation}
+     U_\mathcal{R}(s)\mathcal{A}(B)U_\mathcal{R}(-s)=\mathcal{A}(B_s),
+ \tag{2.18}\end{equation}</span></p>
+<p>Now, we introduce the null coordinate to transform the boost into scale transformation. <span class="math display">\begin{align}
+    X^+&amp;=T+X\tag{2.19}\\
+    X^-&amp;=X-T
+\tag{2.20}\end{align}</span> The Killing vector is <span class="math display">\begin{align}
+    \frac{\partial}{\partial\eta}&amp;=T(\frac{\partial X^+}{\partial X}\frac{\partial}{\partial X^+}+\frac{\partial X^-}{\partial X}\frac{\partial}{\partial X^-})+X(\frac{\partial X^+}{\partial T}\frac{\partial}{\partial X^+}+\frac{\partial X^-}{\partial T}\frac{\partial}{\partial X^-})\tag{2.21}\\
+    &amp;=\frac{1}{2}(X^+-X^-)(\partial_{X^+}+\partial_{X^-})+\frac{1}{2}(X^++X^-)(\partial_{X^+}-\partial_{X^-})\tag{2.22}\\
+    &amp;=X^+\partial_{X^+}-X^{-}\partial_{X^-}
+\tag{2.23}\end{align}</span> This is exactly scale transformation generator we defined in CFT. The modular flow is given by <span class="math display">\begin{align}
+    X^{\pm}(s)&amp;=U_\mathcal{R}(s)X^{\pm}U_\mathcal{R}(-s)\tag{2.24}\\
+    &amp;=e^{2\pi s\partial\eta}X^{\pm}e^{-2\pi s\partial\eta}\tag{2.25}\\
+    [\partial_\eta,X^+]&amp;=[X^+\partial_{X^+}-X^{-}\partial_{X^-},X^+]\tag{2.26}\\
+    &amp;=X^+\tag{2.27}\\
+    [\partial_\eta,X^-]&amp;=[X^+\partial_{X^+}-X^{-}\partial_{X^-},X^-]\tag{2.28}\\
+    &amp;=-X^-\tag{2.29}\\
+    X^{\pm}(s)&amp;=X^{\pm}\pm2\pi sX^{\pm}+...\tag{2.30}\\
+    &amp;=X^{\pm}e^{\pm 2\pi s} \label{rindler modular flow}
+\tag{2.31}\end{align}</span> The modular flow leaves all other coordinates invariant,i.e.,<span class="math inline">\(X^i(s)=X^i\)</span> for <span class="math inline">\(i=2,\dots,d-1\)</span>.</p>
+<p>In the following, we particular interested in the entanglement entropy for the region <span class="math inline">\(\Sigma\)</span> as we shown in <a href="#fig:division" data-reference-type="ref" data-reference="fig:division">1</a>. Define the null coordinates <span class="math inline">\(x^{\pm}=r\pm t,\ r=\sqrt{(x^1)^2+\dots+(x^{(d-1)})^2}\)</span>. The causal domain of this region as shown in figure <a href="#fig:subregion" data-reference-type="ref" data-reference="fig:subregion">2</a>.</p>
+<figure id="fig:subregion">
+<img src="media/subregion.jpg" />
+<figcaption>causal domain of ball-shaped region</figcaption>
+</figure>
+<p>Then the causal development <span class="math inline">\(\mathcal{D}\)</span> of the ball is the spacetime region defined by <span class="math inline">\(\{x^+\leq R\}\cup\{x^-\leq R\}\)</span>. In this case , we’ll show the modular Hamiltonian on <span class="math inline">\(\mathcal{D}\)</span> will in fact be a local operator. Implicity, we are assuming <span class="math inline">\(x^++x^-=2r\geq0\)</span>.</p>
+<p>Now we want to establish the relation between the causal domain of subregion and Rindler space. The Rindler spacetime diagram as shown in figure <a href="#fig:Rindler" data-reference-type="ref" data-reference="fig:Rindler">3</a>.</p>
+<figure id="fig:Rindler">
+<img src="media/Rindler.jpg" />
+<figcaption>Rindler spacetime</figcaption>
+</figure>
+<p>If we want to map the Rindler spacetime which is infinite into the causal domain of ball-shaped subregion which is finite, we need to use the special conformal map. <span class="math display">\begin{equation}
+    x^\mu=\frac{X^\mu-(X\cdot X)C^\mu}{1-2(X\cdot C)+(X\cdot X)(C\cdot C)}+2R^2C^\mu \label{SCT}
+\tag{2.32}\end{equation}</span> with <span class="math inline">\(C^\mu=(0,\frac{1}{2R},0,\dots,0)\)</span>. Define <span class="math inline">\(C^\pm=C^r\pm C^0=\frac{1}{2R}\)</span>. When <span class="math inline">\(X^\mu\to\infty,r\to R,x^{0/i}\to0\)</span>. When <span class="math inline">\(X^\pm\to 0\)</span>, <span class="math display">\begin{align}
+       x^{\pm}&amp;=r\pm t \tag{2.33}\\
+       &amp;=r\pm \frac{T}{1-2(X\cdot C)+(X\cdot X)(C\cdot C)}\tag{2.34}\\
+       &amp;\leq R\pm\frac{T}{1-2(X\cdot C)+(X\cdot X)(C\cdot C)} \tag{2.35}\\
+       x^+&amp;\leq R\tag{2.36}\\
+       x^-&amp;\leq R
+\tag{2.37}\end{align}</span> <span class="math inline">\(X^+\to x^+; X^- \to x^-\)</span>. It is straightforward to show that <span class="math inline">\(X^\pm\geq0\)</span> covers <span class="math inline">\(x^\pm\leq R\)</span>. Using <span class="math inline">\(\Omega^2(x)\eta_{\mu\nu}=\eta_{\alpha \beta} \frac{\partial x^\alpha}{\partial X^\mu}\frac{\partial x^\beta}{\partial X^\nu}\)</span>, it’s obviously that <span class="math display">\begin{align}
+   \Omega&amp;=1-2(X\cdot C)+(X\cdot X)(C\cdot C)\tag{2.38}\\&amp;=(1+2(x\cdot C)+(x\cdot x)(C\cdot C))^{-1}
+\tag{2.39}\end{align}</span> Further this special conformal transformation maps the flow <span class="math inline">\(\ref{rindler modular flow}\)</span> to the following geometric flow(Geometric Flow refers to the evolution of geometric objects (such as metrics, curves, submanifolds, etc.) over time or a certain parameter, governed by differential equations that encode their dynamic deformation.) in <span class="math inline">\(\mathcal{D}\)</span>. <span class="math display">\begin{equation}
+    x^\pm(s)=R\frac{(R+x^\pm)-e^{\mp2\pi s}(R-x^\pm)}{(R+x^\pm)+e^{\mp2\pi s}(R-x^\pm)} \label{modular flow of D related to R}
+\tag{2.40}\end{equation}</span> Next, we’ll show the induced flow is the modular flow of the CFT on <span class="math inline">\(\mathcal{D}\)</span>. For this modular flow, there is a unitary operator <span class="math inline">\(U_0\)</span> related to the conformal map <span class="math inline">\(\ref{SCT}\)</span>. The primary operators of the CFT transform locally as (considering spinless operators for simplicity) <span class="math display">\begin{equation}
+     \phi(x)=\Omega(X)^{\Delta} U_0\phi(X)U^{-1}_0
+ \tag{2.41}\end{equation}</span> where <span class="math inline">\(\Delta\)</span> is the scaling dimension of the field.</p>
+<p><strong>Rmk:</strong> The representation of special conformal symmetry</p>
+<p><span class="math display">\begin{align}
+ K_\mu\Phi(x)&amp;=\left\{\kappa_\mu+2x_\mu\tilde{\Delta}-x^\nu S_{\mu\nu}-2ix_\mu x^\nu\partial_\nu+ix^2\partial_\mu\right\}\Phi(x)\tag{2.42}\\
+    \phi(x)&amp;\to\phi^{\prime}(x^{\prime})=\left|\frac{\partial x^{\prime}}{\partial x}\right|^{-\Delta/d}\phi(x)\tag{2.43}\\
+    \left|\frac{\partial x^{\prime}}{\partial x}\right|&amp;=\Omega(x)^{-d}
+\tag{2.44}\end{align}</span> Here <span class="math inline">\(\phi(x)\)</span> is the quasi-primer field.</p>
+<p>And we have <span class="math inline">\(\rho_{\mathcal{D}}=U_0\rho_{\mathcal{R}}U_0^{-1}\)</span>. Now we may apply <span class="math inline">\(U_0\)</span> to construct the quantum operator generating the modular flow on <span class="math inline">\(\mathcal{D}\)</span> with <span class="math display">\begin{equation}
+     U_{\mathcal{D}}(s)=U_0U_{\mathcal{R}}(s)U_0^{-1} \label{modular operator R}
+ \tag{2.45}\end{equation}</span> To confirm that eq.<span class="math inline">\(\ref{modular operator R}\)</span> generates the ’modular transformation’ for the sphere <span class="math inline">\(\Sigma\)</span>, we must verify that (The flow related to the Rindler space is modular flow which satisfy two condition.)</p>
+<ol>
+<li><p><span class="math display">\begin{align}
+        \operatorname{tr}(\rho_\mathcal{D}U_\mathcal{D}(s)\phi(x[s_0])U_\mathcal{D}(-s))&amp;=\operatorname{tr}(\rho_\mathcal{D}U_0U_\mathcal{R}(s)U_0^{-1}\phi(x[s_0])U_0U_\mathcal{R}(-s)U_0^{-1})\tag{2.46}\\
+        &amp;=\operatorname{tr}(U_0^{-1}\rho_\mathcal{D}U_0U_\mathcal{R}(s)\Omega(X[s_0])^{\Delta} \phi(X[s_0])U_\mathcal{R}(-s))\tag{2.47}\\
+        &amp;=\Omega(X[s_0])^{\Delta}\operatorname{tr}(\rho_\mathcal{R}\phi(X[s_0])\tag{2.48}\\
+        &amp;=\operatorname{tr}(U_0^{-1}\rho_\mathcal{D}U_0U_0^{-1}\phi(x[s_0]U_0)\tag{2.49}\\
+        &amp;=\operatorname{tr}(\rho_\mathcal{D}\phi(x[s_0])
+    \tag{2.50}\end{align}</span></p></li>
+<li><p>When <span class="math inline">\(s=i\)</span>, <span class="math inline">\(X^{\pm}(s)=X^{\pm}\)</span>, thus the conformal factor is also periodic in <span class="math inline">\(s\)</span> with imaginary period <span class="math inline">\(i\)</span>. <span class="math display">\begin{align}
+        \operatorname{tr}(\rho_DU_D(i)\phi_1(x_1[s_0])U_D(-i)\phi_2(x_2[s_0]))&amp;=\operatorname{tr}(\rho_DU_0U_{\mathcal{R}}(i)U_0^{-1}\phi_1(x_1[s_0])U_0U_{\mathcal{R}}(-i)U_0^{-1}\phi_2(x_2[s_0]))\tag{2.51}\\
+        &amp;=\operatorname{tr}(\rho_RU_{\mathcal{R}}(i)\Omega(X_1[s_0])^{\Delta_1}\phi_1(X_1[s_0])U_{\mathcal{R}}(-i)\Omega(X_2[s_0])^{\Delta_2}\phi_2(X_2[s_0])\tag{2.52}\\
+        &amp;=\Omega(X_1[s_0])^{\Delta_1}\Omega(X_2[s_0])^{\Delta_2}\operatorname{tr}(\rho_R\phi_2(X_2[s_0] \phi_1(X_1[s_0]))\tag{2.53}\\
+        &amp;= \operatorname{tr}(\rho_D\phi_2(x_2[s_0]) \phi_1(x_1[s_0]))
+    \tag{2.54}\end{align}</span></p></li>
+</ol>
+<p>In order to get the precise expression of modular Hamiltonian, we need to figure out the transformation of primary field under the modular flow.</p>
+<p>Then <span class="math display">\begin{align}
+        U_\mathcal{D}(s)\phi(x[s_0])U_\mathcal{D}(-s)&amp;=U_\mathcal{D}(s)\Omega(X[s_0])^\Delta U_0\phi(X[s_0])U_0^{-1}U_\mathcal{D}(-s)\tag{2.55}\\
+        &amp;=U_0U_{\mathcal{R}}(s)U_0^{-1}\Omega(X[s_0])^\Delta U_0\phi(X[s_0])U_0^{-1}U_0U_{\mathcal{R}}(-s)U_0^{-1}\tag{2.56}\\
+        &amp;=U_0U_{\mathcal{R}}(s)\Omega(X[s_0])^\Delta U_\mathcal{R}(-s)U_{\mathcal{R}}(s)\phi(X[s_0])U_{\mathcal{R}}(-s)U_0^{-1}\tag{2.57}\\
+        &amp;=U_0\Omega(X[s_0])^\Delta \phi(X[s_0+s])U_0^{-1}\tag{2.58}\\
+        &amp;=U_0\Omega(X[s_0])^\Delta U_0^{-1}\Omega(X[s_0+s])^{-\Delta} \phi(x[s_0+s])U_0U_0^{-1}\tag{2.59}\\
+        &amp;=\Omega(X[s_0])^\Delta\Omega(X[s_0+s])^{-\Delta} \phi(x[s_0+s]) \label{modulaeH related transformation}
+    \tag{2.60}\end{align}</span> <span class="math inline">\(U_\mathcal{D}(s)\)</span> acts both to translate the operator along the geometric flow and multiplies it with a particular (c-number) pre-factor. The key point is <span class="math inline">\(U_\mathcal{D}(s)\)</span> remains a <strong><em>local</em></strong> transformation, taking an operator defined at a point to that same operator defined at a new point.</p>
+<p>Now, we can produce an explicit expression for the modular Hamiltonian at this point. We focus on <span class="math inline">\(V\)</span>, the ball of radius <span class="math inline">\(R\)</span>, in the time slice <span class="math inline">\(t=0\)</span>. Since the modular Hamiltonian is the generator for the transformation <span class="math inline">\(\ref{modulaeH related transformation}\)</span>, it will produce an infinitesimal shift <span class="math inline">\(\delta s\)</span> on the surface <span class="math inline">\(t=0\)</span>. <span class="math display">\begin{equation}
+    \delta t=2\pi\frac{R^2-r^2}{2R}\delta s\quad\mathrm{and}\quad\delta r=0.
+\tag{2.61}\end{equation}</span> At the same time, an infinitesimal shift <span class="math inline">\(\delta s\)</span> produces a pre-factor which takes the form <span class="math display">\begin{align}
+    \Omega(X[s_0])^\Delta\Omega(X[s_0+\delta s])^{-\Delta}|_{t=0}&amp;\simeq\Omega(X[s_0])^\Delta(\Omega (X[s_0])+\frac{\partial\Omega(X[s])}{\partial s} \delta s)^{-\Delta}|_{t=0}\tag{2.62}\\
+    &amp;\simeq\Omega(X[s_0])^\Delta(\Omega (X[s_0])+\frac{\partial\Omega(X[s])}{\partial s} \delta s)^{-\Delta}|_{t=0}\tag{2.63}\\
+    &amp;\simeq1-\Delta\frac{\partial_s\Omega}{\Omega}|_{t=0}\delta s \label{conformal factor}
+\tag{2.64}\end{align}</span> For <span class="math inline">\(\Omega(X)=\Omega(x)\)</span>, <span class="math display">\begin{align}
+    \partial_s\Omega(X)&amp;=\partial_s\Omega(x)\tag{2.65}\\
+    &amp;=\partial_s((1+2(x\cdot C)+(x\cdot x)(C\cdot C))^{-1})\tag{2.66}\\
+    &amp;\propto\partial_0((1+2(x\cdot C)+(x\cdot x)(C\cdot C))^{-1})\tag{2.67}\\
+    &amp;=\frac{2 t C^2}{(1+2(x\cdot C)+(x\cdot x)(C\cdot C))}\tag{2.68}\\
+    &amp;=0
+\tag{2.69}\end{align}</span> Thus the pre-factor is simply 1 at this order. The transformation <span class="math inline">\(\ref{modulaeH related transformation}\)</span> becomes <span class="math display">\begin{equation}
+    U_\mathcal{D}(s)\phi(x[s_0])U_\mathcal{D}(-s)=\phi(x[s_0+s])
+\tag{2.70}\end{equation}</span> The corresponding unitary operator is <span class="math inline">\(U_\mathcal{D}=e^{-isH_\mathcal{D}}\)</span>. Hence the modular Hamiltonian on <span class="math inline">\(\mathcal{D}\)</span> is <span class="math display">\begin{align}
+       H_\mathcal{D}&amp;=i\partial_s\tag{2.71}\\
+       &amp;= i\frac{\partial t}{\partial s}\partial_t\tag{2.72}\\
+       &amp;=2\pi\int_Vd^{d-1}x\frac{(R^2-r^2)}{2R}T^{00}(x)+c^{\prime}
+\tag{2.73}\end{align}</span></p>
+<p><strong>Rmk:</strong> One point that we feel is worth emphasizing is that the standard CFT correlators in <span class="math inline">\(\mathcal{D}\)</span> transform ’covariantly’ under <span class="math inline">\(U_{\mathcal{D}}(s)-\)</span> that is, they are not invariant, as one might naïvely surmise.</p>
+<p>For the mapping is a conformal symmetry of Minkowski space, it leaves the vacuum state invariant in a conformal theory,i.e.,<span class="math inline">\(U_0|0\rangle=|0\rangle\)</span>. The vacuum correlators on <span class="math inline">\(\mathcal{R}\)</span> are mapped to vacuum correlators on <span class="math inline">\(\mathcal{D}\)</span> <span class="math display">\begin{align}
+     \langle\phi_1(x_1)\cdots\phi_n(x_n)\rangle&amp;=\langle \Omega(X_1)^{\Delta_1} U_0\phi_1(X_1)U_0^{-1}\cdots\Omega(X_n)^{\Delta_n}U_0\phi_n(X_n)U_0^{-1}\rangle\tag{2.74}\\
+     &amp;=\Omega(X_1)^{\Delta_1}\cdots\Omega(X_n)^{\Delta_n}\operatorname{tr}(\rho_DU_0\phi_1(X_1)U_0^{-1}\cdots U_0\phi_n(X_n)U_0^{-1}\rangle) \tag{2.75}\\
+     &amp;=\Omega(X_1)^{\Delta_1}\cdots\Omega(X_n)^{\Delta_n}\operatorname{tr}(U_0^{-1}\rho_DU_0\phi_1(X_1)\cdots \phi_n(X_n)\rangle)\tag{2.76}\\
+  &amp;=\Omega(X_1)^{\Delta_1}\cdots\Omega(X_n)^{\Delta_n}\left\langle\phi_1(X_1)\cdots\phi_n(X_n)\right\rangle
+ \tag{2.77}\end{align}</span></p>
+<p>This is simply the observation that if we begin with <span class="math inline">\(\mathcal{O}=\phi_{1}(x_{1}[s_{0}])\cdots\phi_{n}(x_{n}[s_{0}])\)</span> , then generally <span class="math inline">\(\mathcal{O}(s)\neq\phi_1(x_1[s_0+s])\cdots\phi_n(x_n[s_0+s])\)</span>. Instead, the correlators of (spinless) primary operators transform as <span class="math display">\begin{align}
+    \Omega(x_{1}[s_{0}])^{-\Delta_{1}}\cdots\Omega(x_{n}[s_{0}])^{-\Delta_{n}}\langle\phi_{1}(x_{1}[s_{0}])\cdots\phi_{n}(x_{n}[s_{0}])\rangle&amp;=\notag \\
+    &amp;\Omega(x_{1}[s_{0}+s])^{-\Delta_{1}}\cdots\Omega(x_{n}[s_{0}+s])^{-\Delta_{n}}\notag\\
+    &amp;\left\langle\phi_{1}(x_{1}[s_{0}+s])\cdots\phi_{n}(x_{n}[s_{0}+s])\right\rangle
+\tag{2.78}\end{align}</span></p>
+<p>Interpreted in the sense of Unruh, the state in <span class="math inline">\(\mathcal{R}\)</span> is thermal with respect to the notion of time translations along the boost orbits. Choose conventional Rindler coordinates, <span class="math display">\begin{align}
+    T&amp;=z\sinh{\frac{\tau}{R}}\tag{2.79}\\
+    X&amp;=z\cosh{\frac{\tau}{R}}\tag{2.80}\\
+    {}&amp;
+\tag{2.81}\end{align}</span> The metric becomes <span class="math display">\begin{equation}
+    ds^2=dX^+dX^-+\sum_{i=2}^{d-1}\left(dX^i\right)^2=-\frac{z^2}{R^2}d\tau^2+dz^2+\sum_{i=2}^{d-1}\left(dX^i\right)^2.
+\tag{2.82}\end{equation}</span> It’s obviously to see that Rindler state is thermal with respect to <span class="math inline">\(H_\tau\)</span>, the Hamiltonian generating <span class="math inline">\(\tau\)</span> translations, with a temperature <span class="math inline">\(T=\frac{1}{2\pi R}\)</span>. The reduced density matrix is <span class="math display">\begin{equation}
+    \rho_{\mathcal{R}}=\frac{e^{-\beta H_\tau}}{Z}=e^{-H_{\mathcal{R}}},\ Z=\operatorname{tr}{e^{-\beta H_\tau}}
+\tag{2.83}\end{equation}</span> We have <span class="math inline">\(H_\mathcal{R}=2 \pi RH_\tau+\log Z\)</span>. With this notation, the modular flow on <span class="math inline">\(\mathcal{R}\)</span> simply corresponds to the time translation <span class="math display">\begin{equation}
+    \tau \to \tau+2\pi R s
+\tag{2.84}\end{equation}</span> The modular flow becomes <span class="math display">\begin{align}
+    X^{\pm}&amp;=z(\cosh{\frac{\tau}{R}}\pm\sinh{\frac{\tau}{R}})\tag{2.85}\\
+    &amp;=ze^{\pm\frac{\tau}{R}}
+\tag{2.86}\end{align}</span> Rewrite the metric as <span class="math display">\begin{equation}
+    ds^2=\Lambda^2(x)(-d\tau^2+\frac{R^2}{z^2}(dz^2+\sum_{i=2}^{d-1}(dX^i)^2)
+\tag{2.87}\end{equation}</span> where <span class="math inline">\(\Lambda(x)=\frac{z}{R}\)</span>. The Rindler metric is mapped precisely to the metric on <span class="math inline">\(\mathbb{R}\times\mathbb{H}^{d-1}\)</span>. Now <span class="math inline">\(R\)</span> can be regarded as the curvature scale of the hyperbolic plane <span class="math inline">\(\mathbb{H}^{d-1}\)</span>. For this conformal transformation, there exists a unitary operator which maps the CFT from <span class="math inline">\(\mathcal{R}\)</span> to <span class="math inline">\(\mathcal{H}\)</span>, which we’ll denote <span class="math inline">\(U_1\)</span>. Further we may again apply <span class="math inline">\(U_1\)</span> to construct the operator generating the modular flow on <span class="math inline">\(\mathcal{H}\)</span> with <span class="math display">\begin{align}
+    U_\mathcal{H}(s)&amp;=U_1U_\mathcal{R}U_1^{-1}\tag{2.88}\\
+    &amp;=U_1e^{-iH_{\mathcal{R}}s}U_1^{-1}\tag{2.89}\\
+    &amp;=U_\mathcal{R}\tag{2.90}\\
+    H_\mathcal{H}&amp;=H_\mathcal{R}=2\pi RH_\tau+\log Z
+\tag{2.91}\end{align}</span> For the conformal mapping is time independent and so <span class="math inline">\(U_1\)</span> acts ’trivially’ on the modular Hamiltonian. Here <span class="math inline">\(H_\tau\)</span> is the generator of <span class="math inline">\(\tau\)</span>-translations in <span class="math inline">\(\mathcal{H}\)</span>. Therefore the new density matrix <span class="math inline">\(\rho_\mathcal{H}\)</span> inherits the same thermal state. Thus we can map the reduced density matrix on <span class="math inline">\(\mathcal{D}\)</span> to the thermal density matrix on <span class="math inline">\(\mathcal{R}\)</span> and then to a thermal density matrix on <span class="math inline">\(\mathcal{H}\)</span>.</p>
+</section>
+<section id="thermal-behavior" class="level3">
+<h3>Thermal behavior</h3>
+<p>We’ll extend this approach of transplanting modular flows to relate the density matrix of a CFT on <span class="math inline">\(\mathcal{D}\)</span> to that on a new geometry <span class="math inline">\(\mathbb{R}\times\mathbb{H}^{d-1}\)</span>, which we will denote as <span class="math inline">\(\mathcal{H}\)</span> in the following. In particular, we will show that beginning with the Minkowski vacuum for an arbitrary, the density matrix on <span class="math inline">\(\mathcal{D}\)</span> becomes a thermal density matrix on <span class="math inline">\(\mathcal{H}\)</span>.</p>
+<p>The main logical is the following figure <a href="#fig:thermal logical" data-reference-type="ref" data-reference="fig:thermal logical">4</a>.</p>
+<figure id="fig:thermal logical">
+<p><img src="media/diagram-001.png" class="latex-diagram" alt="Diagram from the LaTeX source" /></p>
+<figcaption>thermal behavior</figcaption>
+</figure>
+<p>According to this commute picture, we have <span class="math inline">\(U_2=U_1U_0^{-1}\)</span>.</p>
+<p>It’s natural to ask is there a version that we can combine the relation <span class="math inline">\(\rho_\mathcal{D}\)</span> and <span class="math inline">\(\rho_\mathcal{H}\)</span> directly.</p>
+<p><strong>First</strong>, we present the conformal transformation which maps <span class="math inline">\(\mathcal{D}\)</span> to <span class="math inline">\(\mathcal{H}\)</span>. Consider the Minkowski metric in sphere coordinates: <span class="math display">\begin{equation}
+    ds^2=-dt^2+dr^2+r^2d\Omega_{d-2}^2
+\tag{2.92}\end{equation}</span> The subregion is the same as we discussed above. Now we make the coordinate transformation <span class="math display">\begin{align}
+    t&amp;=R\frac{\sinh(\tau/R)}{\cosh u+\cosh(\tau/R)}\tag{2.93}\\r&amp;=R\frac{\sinh u}{\cosh u+\cosh(\tau/R)} \label{conformal transformation}
+\tag{2.94}\end{align}</span> The metric becomes <span class="math display">\begin{align}ds^{2}&amp;=\Gamma^{2}\left[-d\tau^{2}+R^{2}\left(du^{2}+\sinh^{2}ud\Omega_{d-2}^{2}\right)\right]\tag{2.95}\\\mathrm{where}\quad\Gamma&amp;=\left(\cosh u+\cosh(\tau/R)\right)^{-1} \label{metric of thermal before cm}
+\tag{2.96}\end{align}</span></p>
+<p>After the conformal transformation, we obtain the metric of <span class="math inline">\(\mathbb{R}\times\mathbb{H}^{d-1}\)</span> which is the maximal symmetry spacetime. Thus the curvature on the hyperbolic space is <span class="math display">\begin{equation}
+    R_{ij}{}^{k\ell}=-\frac{1}{R^2}\left(\delta_i{}^k\delta_j{}^\ell-\delta_i{}^\ell\delta_j{}^k\right)
+\tag{2.97}\end{equation}</span> Consider the limit: <span class="math display">\begin{align}
+    \tau\to\pm\infty&amp;:\quad(t,r)\to(\pm R,0)\tag{2.98}\\u\to\infty&amp;:\quad(t,r)\to(0,R)
+\tag{2.99}\end{align}</span> Hence the new coordinates cover precisely <span class="math inline">\(\mathcal{D}\)</span>, the causal development of the region inside of <span class="math inline">\(V\)</span>. Thus we find the conformal map from <span class="math inline">\(\mathcal{D}\)</span> to <span class="math inline">\(\mathcal{H}\)</span>. This conclusion still valid for arbitrary CFT.</p>
+<p><strong>Next</strong>, relate the two reduced density matrices:<span class="math inline">\(\rho_\mathcal{D}\)</span> describing the vacuum state on <span class="math inline">\(\mathcal{D}\)</span> and <span class="math inline">\(\rho_\mathcal{H}\)</span> for the corresponding state on <span class="math inline">\(\mathcal{H}\)</span>. The process is the same as the Rindler’s case, find the induced geometric flow and verify it is the modular flow. <span class="math display">\begin{align}
+    x^+&amp;=t+r\tag{2.100}\\
+    &amp;=\frac{\left(-1+e^{u+\frac{\tau}{R}}\right)R}{1+e^{u+\frac{\tau}{R}}}\tag{2.101}\\
+    &amp;=\frac{1-e^{-v^+}}{1+e^{-v^+}}R\tag{2.102}\\
+    x^-&amp;=r-t\tag{2.103}\\
+    &amp;=-\frac{\left(-\mathrm{e}^{\mathrm{u}}+\mathrm{e}^{\frac{\tau}{\mathrm{R}}}\right)\mathrm{R}}{\mathrm{e}^{\mathrm{u}}+\mathrm{e}^{\frac{\tau}{\mathrm{R}}}}\tag{2.104}\\
+    &amp;=\frac{1-e^{-v^-}}{1+e^{-v^-}}R \tag{2.105}\\
+    x^\pm&amp;=\frac{1-e^{-v^\pm}}{1+e^{-v^\pm}}R \label{modular to H}
+\tag{2.106}\end{align}</span> here <span class="math inline">\(v^\pm=u\pm \frac{\tau}{R}\)</span>. Bring <span class="math inline">\(\ref{modular to H}\)</span> into <span class="math inline">\(\ref{modular flow of D related to R}\)</span>, we have <span class="math display">\begin{align}
+    x^\pm(s)&amp;=R\frac{(R+x^\pm)-e^{\mp2\pi s}(R-x^\pm)}{(R+x^\pm)+e^{\mp2\pi s}(R-x^\pm)}\tag{2.107}\\
+    &amp;=R\frac{(R+\frac{1-e^{-v^\pm}}{1+e^{-v^\pm}}R)-e^{\mp2\pi s}(R-\frac{1-e^{-v^\pm}}{1+e^{-v^\pm}}R)}{(R+\frac{1-e^{-v^\pm}}{1+e^{-v^\pm}}R)+e^{\mp2\pi s}(R-\frac{1-e^{-v^\pm}}{1+e^{-v^\pm}}R)}\tag{2.108}\\
+    &amp;=R\frac{((1+e^{-v^\pm})+(1-e^{-v^\pm}))-e^{\mp2\pi s}((1+e^{-v^\pm})-(1-e^{-v^\pm}))}{((1+e^{-v^\pm})+(1-e^{-v^\pm}))+e^{\mp2\pi s}((1+e^{-v^\pm})-(1-e^{-v^\pm}))}\tag{2.109}\\
+    &amp;=R\frac{1-e^{\mp2\pi s}e^{-v^\pm}}{1+e^{\mp2\pi s}e^{-v^\pm}}\tag{2.110}\\
+    &amp;=R\frac{1-e^{\mp2\pi s- u\mp \frac{\tau}{R}}}{1+e^{\mp2\pi s-u\mp\frac{\tau}{R}}}
+\tag{2.111}\end{align}</span> From these expressions, it is straightforward to show that the modular flow <span class="math inline">\(\ref{modular flow of D related to R}\)</span> on <span class="math inline">\(\mathcal{D}\)</span> correspond to a time translation <span class="math display">\begin{equation}
+    \tau\to\tau+2\pi Rs
+\tag{2.112}\end{equation}</span> in <span class="math inline">\(\mathcal{H}\)</span>. Here we use the modular flow over <span class="math inline">\(\mathcal{D}\)</span> induced the modular flow over <span class="math inline">\(\mathcal{H}\)</span>. Thus for a thermal state, the induced flow must correspond to a symmetry of the correlators, i.e., <span class="math inline">\(\langle\phi_1(x_1^{\prime}[s_0])\cdots\phi_n(x_n^{\prime}[s_0])\rangle_{\mathcal{H}}=\langle\phi_1(x_1^{\prime}[s_0+s])\cdots\phi_n(x_n^{\prime}[s_0+s])\rangle_{\mathcal{H}}\)</span> The transformation of field operator is <span class="math display">\begin{equation}
+    \phi(x&#x27;)=\Gamma(x&#x27;)^\Delta U_2\phi(x)U_2^{-1}
+\tag{2.113}\end{equation}</span> Hence the correlation functions under the conformal transformation as <span class="math display">\begin{equation}
+    \langle\phi_1(x_1^{\prime})\cdots\phi_n(x_n^{\prime})\rangle_{\mathcal{H}}=\Gamma(x_1^{\prime})^{\Delta_1}\cdots\Gamma(x_n^{\prime})^{\Delta_n}\langle\phi_1(x_1)\cdots\phi_n(x_n)\rangle_{\mathcal{D}}
+\tag{2.114}\end{equation}</span> The modular flow on <span class="math inline">\(\mathcal{H}\)</span> is <span class="math display">\begin{equation}
+    U_{\mathcal{H}}(s)=U_2 U_\mathcal{D}(s)U_2^{-1}
+\tag{2.115}\end{equation}</span> According to eq.<span class="math inline">\(\ref{metric of thermal before cm}\)</span>, the conformal pre-factor is not invariant under shifts of <span class="math inline">\(\tau\)</span>. <span class="math display">\begin{align}
+    \langle U_\mathcal{H}(s)\phi_1(x_1^{\prime}[s_0])\cdots\phi_n(x_n^{\prime}[s_0])U_{\mathcal{H}}(-s)\rangle_{\mathcal{H}}&amp;=\langle U_2 U_\mathcal{D}(s)U_2^{-1}\Gamma(x_1&#x27;[s_0])^{\Delta_1} U_2\phi_1(x_1[s_0])U_2^{-1}\notag\\
+    &amp;\cdots\Gamma(x_n&#x27;[s_0])^{\Delta_n} U_2\phi_n(x_n[s_0])U_2^{-1}U_2 U_\mathcal{D}(-s)U_2^{-1}\rangle_{\mathcal{H}}  \tag{2.116}\\ 
+  &amp;=\langle  U_\mathcal{D}(s)U_2^{-1}\Gamma(x_1&#x27;[s_0])^{\Delta_1} U_2U_\mathcal{D}(-s) U_\mathcal{D}(s)\phi_1(x_1[s_0])U_\mathcal{D}(-s)\notag\\
+    &amp;\cdots\Gamma(x_n&#x27;[s_0])^{\Delta_n} U_2U_\mathcal{D}(-s)U_\mathcal{D}(s)\phi_n(x_n[s_0]) U_\mathcal{D}(-s)\rangle_{\mathcal{H}}  \tag{2.117}\\
+    &amp;=\langle  U_\mathcal{D}(s)U_2^{-1}\Gamma(x_1&#x27;[s_0])^{\Delta_1} U_2U_\mathcal{D}(-s) \Omega(x_1[s_0])^{\Delta_1}\Omega(x_1[s_0+s])^{-\Delta_1} \phi(x_1[s_0+s])\notag\\
+    &amp;\cdots\Gamma(x_n&#x27;[s_0])^{\Delta_n} U_2U_\mathcal{D}(-s)\Omega(x_n[s_0])^{\Delta_n}\Omega(x_n[s_0+s])^{-\Delta_n} \phi(x_n[s_0+s])\rangle_{\mathcal{H}} \tag{2.118}\\
+    &amp;=\langle  U_\mathcal{D}(s)U_2^{-1}\Gamma(x_1&#x27;[s_0])^{\Delta_1} U_2U_\mathcal{D}(-s) \Omega(x_1[s_0])^{\Delta_1}\Omega(x_1[s_0+s])^{-\Delta_1} \notag \\
+    &amp;U_2^{-1}\Gamma^{-\Delta_1}(x_1&#x27;[s_0+s]) \phi(x_1&#x27;[s_0+s])
+    \cdots\Gamma(x_n&#x27;[s_0])^{\Delta_n} U_2U_\mathcal{D}(-s) 
+     \notag\\
+    &amp;\Omega(x_n[s_0])^{\Delta_n}\Omega(x_n[s_0+s])^{-\Delta_n} U_2^{-1}\Gamma^{-\Delta_n}(x_n&#x27;[s_0+s]) \phi(x_n&#x27;[s_0+s])U_2\rangle_{\mathcal{H}} \tag{2.119}\\
+    &amp;=\langle\phi_1(x_1^{\prime}[s_0+s])\cdots\phi_n(x_n^{\prime}[s_0+s])\rangle_{\mathcal{H}}
+\tag{2.120}\end{align}</span> Thus the modular flow in <span class="math inline">\(\mathcal{H}\)</span> is just the ordinary time translation.</p>
+<p>About the KMS condition, for the correlators on <span class="math inline">\(\mathcal{D}\)</span> is already satisfied, we only need to show the conformal pre-factor is periodic for an imaginary shifts of <span class="math inline">\(\tau\)</span> by <span class="math inline">\(2\pi R\)</span>.</p>
+<p>Hence the two requirements above are both satisfied and so we have established the desired result: The conformal mapping <span class="math inline">\(\ref{metric of thermal before cm}\)</span> takes the CFT in the Minkowski vacuum on <span class="math inline">\(\mathcal{D}\)</span> to a thermal state on <span class="math inline">\(\mathcal{H}\)</span> where the latter is thermal with respect to the standard Hamiltonian <span class="math inline">\(H_\tau\)</span> with a physical temperature <span class="math inline">\(T=1/(2\pi R).\)</span> That is, we have <span class="math inline">\(\rho_{\mathcal{H}}=e^{-\beta H_{\tau}}/Z.\)</span> Now the unitary operator <span class="math inline">\(U_2\)</span> will map between the reduced density matrix on <span class="math inline">\(\mathcal{D}\)</span> and the thermal density matrix on <span class="math inline">\(\mathcal{H}.\)</span> More explicitly, we may write the density matrix on <span class="math inline">\(\mathcal{D}\)</span> as <span class="math display">\begin{equation}
+    \rho_{\mathcal{D}}\equiv e^{-H_{\mathcal{D}}}=\frac{1}{Z}U_{2}^{-1}e^{-\beta H_{\tau}}U_{2}.
+\tag{2.121}\end{equation}</span> Since the von Neumann entropy is invariant under unitary transformation, so we have <span class="math display">\begin{equation}
+    S_{EE}|_V=S_{thermal}|_\mathcal{H}
+\tag{2.122}\end{equation}</span> But we need be careful about the equality, since both of these quantities are divergent.</p>
+<p>For entanglement entropy, there is a UV divergence at the boundary <span class="math inline">\(\Sigma\)</span> and so we need to introduce a short distance cut-off scale <span class="math inline">\(\delta\)</span>. So <span class="math inline">\(r=R-\delta\)</span> and <span class="math inline">\(\frac{\delta}{R}\ll1\)</span>. For thermal entropy, there is a IR divergence because we have a uniform entropy density but the volume of the spatial slices,i.e.,<span class="math inline">\(\mathbb{H}^{d-1}\)</span> , is infinite. Similarly, we regulate the entropy by integrating out to some maximum radius, <span class="math inline">\(u=u_{max}\gg1\)</span>. The two cut-off should be matched under conformal transformation. Now we focus on the <span class="math inline">\(t=0\)</span> slice, then <span class="math display">\begin{align}
+    R-\delta&amp;=R\frac{\sinh{u_{max}}}{\cosh{u_{max}+1}}\tag{2.123}\\
+    &amp;=R\frac{e^{u_{max}}-e^{-u_{max}}}{e^{u_{max}}+e^{-u_{max}}+2}\tag{2.124}\\
+    &amp;=R\frac{e^{u_{max}}}{e^{u_{max}}+2}\tag{2.125}\\
+    (1-\frac{\delta}{R})(e^{u_{max}}+2)&amp;=e^{u_{max}}\tag{2.126}\\
+    2(1-\frac{\delta}{R})&amp;=e^{u_{max}}\frac{\delta}{R}\tag{2.127}\\
+    e^{-u_{max}}&amp;\simeq \frac{\delta}{2R}
+\tag{2.128}\end{align}</span> The conformal map introduced a UV/IR relation between the relevant cut-offs in the two CFT states.</p>
+</section>
+</section>
+<section id="ads-part" class="level2">
+<h2>3. AdS part</h2>
+<p>But according to the discussion above, we just replaced one difficult problem with another equally difficult problem. But according to AdS/CFT, we already know, the thermal entropy of boundary CFT equal to the topological black hole entropy in the dual spacetime which can be calculated from Wald’s formula. <span class="math display">\begin{align}
+    S&amp;=-2\pi\int_\mathrm{horizon}d^{d-1}x\sqrt{h}\frac{\partial\mathcal{L}}{\partial R^{ab}{}_{cd}}\hat{\varepsilon}^{ab}\hat{\varepsilon}_{cd} \tag{3.1}\\
+    \frac{\delta\mathcal{L}}{\delta R^{ab}{}_{cd}}\hat{\varepsilon}^{ab}\hat{\varepsilon}_{cd}|_{\mathrm{AdS}}&amp;=-\frac{\Gamma(d/2)}{\pi^{d/2}}\frac{a_{d}^{*}}{L^{d-1}} \label{c-theorem} \tag{3.2}\\
+    S&amp;=\frac{2\Gamma(d/2)}{\pi^{d/2-1}}\frac{a_d^*}{L^{d-1}}\int_\mathrm{horizon}d^{d-1}x\sqrt{h}
+\tag{3.3}\end{align}</span> Here <span class="math inline">\(\hat{\varepsilon}_{ab}\)</span> is the binormal to the horizon. <span class="math inline">\(L\)</span> is the AdS curvature scale. The (dimensionless) constant <span class="math inline">\(a^*_d\)</span> is a central charge that characterizes the number of degrees of freedom in the boundary CFT. The second eq. <span class="math inline">\(\ref{c-theorem}\)</span> is related to Holographic c-theorem.</p>
+<p>The main structure of this part as shown in figure <a href="#fig:AdS part" data-reference-type="ref" data-reference="fig:AdS part">5</a></p>
+<figure id="fig:AdS part">
+<img src="media/AdS%20part.jpg" />
+<figcaption>AdS part structure</figcaption>
+</figure>
+<p>Consider the standard description of <span class="math inline">\(AdS_{d+1}\)</span> geometry as the following surface <span class="math display">\begin{equation}
+    -y_{-1}^2-y_0^2+y_1^2+\cdots+y_d^2=-L^2 \label{constrain of ads}
+\tag{3.4}\end{equation}</span> embedded in <span class="math inline">\(\mathbb{R}^{2,d}\)</span> with <span class="math display">\begin{equation}
+    ds^2=-dy_{-1}^2-dy_0^2+dy_1^2+\cdots+dy_d^2
+\tag{3.5}\end{equation}</span> Connect this geometry to the standard Poincaré coordinates on <span class="math inline">\(AdS_{d+1}\)</span> space with <span class="math display">\begin{align}
+    y_{-1}+y_d=\frac{L^2}{z},&amp;\quad y^a=\frac{L}{z}x^a\quad\text{with }a=0,\dots,d-1 \label{M}\tag{3.6}\\ 
+    (y_d-y_{-1})(y_d+y_{-1})&amp;=-L^2-\frac{L^2}{z^2}\eta_{\mu\nu}x^\mu x^\nu\tag{3.7}\\
+    y_{-1}-y_d&amp;=z+\frac{1}{z}\eta_{ab}x^a x^b\tag{3.8}\\
+    y_{-1}&amp;=(\frac{L^2}{z}+z+\frac{1}{z}\eta_{\mu\nu}x^\mu x^\nu)\frac{1}{2}\tag{3.9}\\
+    y_d&amp;=(\frac{L^2}{z}-z-\frac{1}{z}\eta_{\mu\nu}x^\mu x^\nu)\frac{1}{2}
+\tag{3.10}\end{align}</span> The induced metric on the hyperboloid then becomes the standard <span class="math inline">\(AdS_{d+1}\)</span> metric <span class="math display">\begin{equation}
+    ds^2=\frac{L^2}{z^2}(dz^2+\eta_{ab}dx^a dx^b)
+\tag{3.11}\end{equation}</span> where the bulk spacetime is foliated with slices corresponding to flat d-dimensional Minkowski space. Taking the asymptotic limit <span class="math inline">\(z\to0\)</span> and remove a factor of <span class="math inline">\(\frac{L^2}{z^2}\)</span> from the boundary metric. This yields <span class="math display">\begin{equation}
+    ds^2_{CFT}=\eta_{ab}x^a x^b \label{CFTM}
+\tag{3.12}\end{equation}</span></p>
+<div class="definition">
+<p><strong>Definition 3.1</strong>. <em><strong>Conformal compactification</strong>: bring points at <span class="math inline">\(\infty\)</span> on a non-compact pseudo-Riemannian manifold <span class="math inline">\(M\)</span> to a finite distance by a conformal rescaling of the metric <span class="math inline">\(\tilde{g}=\Omega^2g\)</span>. <span class="math inline">\((M,\tilde{g})\)</span> can be isometrically embedded into a compact domain <span class="math inline">\(\tilde{M}\)</span> of another (possibly non-compact) pseudo-Riemannian manifold <span class="math inline">\(M&#39;\)</span>. That’s why we can talk about the asymptotic behavior of the manifold.</em></p>
+</div>
+<p>Another useful foliation of <span class="math inline">\(AdS_{d+1}\)</span> is given by <span class="math display">\begin{align}
+    y_{-1}&amp;=\rho \cosh{u} \notag\\ 
+    y_d&amp;=\tilde{\rho}\sinh{\frac{\tilde{\tau}}{L}} \notag\\
+    y_0&amp;=\tilde{\rho}\cosh{\frac{\tilde{\tau}}{L}}\notag\\
+    y_1&amp;=\rho \sinh u \cos{\phi_1} \notag\\
+    y2&amp;=\rho \sinh u \sin\phi_1 \cos \phi_2 \notag\\
+    &amp;\vdots\notag \\
+    y_{d-1}&amp;=\rho \sinh u\sin \phi_1 \sin \phi_2\dots \sin\phi_{d-2} \label{H}
+\tag{3.13}\end{align}</span> In this case, the constrain imposed by eq. <span class="math inline">\(\ref{constrain of ads}\)</span> yields <span class="math inline">\(\tilde{\rho}^2=\rho^2-L^2\)</span> and the induced metric on the hyperboloid becomes <span class="math display">\begin{equation}
+    ds^2=\frac{d\rho^2}{\frac{\rho^2}{L^2}-1}-\left(\frac{\rho^2}{L^2}-1\right)d\tilde{\tau}^2+\rho^2\left(du^2+\sinh^2ud\Omega_{d-2}^2\right) \label{hyperbolic foliation}
+\tag{3.14}\end{equation}</span> where <span class="math inline">\(d\Omega_{d-2}^2=d\phi_1^2+\sin^2\phi_1\left(d\phi_2^2+\sin^2\phi_2\left(d\phi_3^2+\cdots\right)\right)\)</span>. The bracketed expression in eq.<span class="math inline">\(\ref{hyperbolic foliation}\)</span>, which is multiplied by <span class="math inline">\(\rho^2\)</span>, corresponds to (d-1)-dimensional hyperbolic plan <span class="math inline">\(\mathbb{H}^{d-1}\)</span>. <span class="math display">\begin{align}
+    ds^2=\frac{d\rho^2}{\frac{\rho^2}{L^2}-1}+d\tilde{\tau}^2+\frac{\rho^2}{L^2}\left(-d\tilde{\tau}^2+L^2 (du^2+\sinh^2u d\Omega_{d-2}^2)\right) \label{hyperbolic ads}
+\tag{3.15}\end{align}</span> Take <span class="math inline">\(\rho\to \infty\)</span> and eliminating the conformal factor <span class="math inline">\(\frac{\rho^2}{L^2}\)</span>, we obtain the boundary CFT metric in hyperbolic coordinates. <span class="math display">\begin{equation}
+    ds^2_{CFT}=-d\tilde{\tau}^2+L^2 (du^2+\sinh^2u d\Omega_{d-2}^2) \label{CFTH}
+\tag{3.16}\end{equation}</span> Compare it with eq.<span class="math inline">\(\ref{metric of thermal before cm}\)</span>, we found that when <span class="math inline">\(R=L\)</span> and <span class="math inline">\(\tilde{\tau}=\tau\)</span>, the metric is same. Replace <span class="math inline">\(R\)</span> and <span class="math inline">\(\tau\)</span> by <span class="math inline">\(L\)</span> and <span class="math inline">\(\tilde{\tau}\)</span> in eq.<span class="math inline">\(\ref{conformal transformation}\)</span>, we obtain the conformal map between the causal domain of ball-shaped subregion related to eq.<span class="math inline">\(\ref{CFTM}\)</span> and <span class="math inline">\(\ref{CFTH}\)</span>.</p>
+<p>The metric <span class="math inline">\(\ref{hyperbolic foliation}\)</span> can be interpreted as a topological black hole where the horizon at <span class="math inline">\(\rho=L\)</span>. Next, we must determine the Hawking temperature of the topological black hole. <span class="math display">\begin{align}
+    T&amp;=\frac{\kappa}{2\pi}\tag{3.17}\\
+    &amp;=\frac{1}{2\pi L}
+\tag{3.18}\end{align}</span> which is the same as thermal temperature. Thus the entanglement entropy across the sphere <span class="math inline">\(r=L\)</span> in flat space equals the thermal entropy of this Gibbs state and further, in the holographic setting, the latter is given by the horizon entropy of the bulk black hole.</p>
+<p>We want to know the asymptotic behavior of this topological black hole in Poincaé coordinates. Considering the bifurcation surface(some details see <a href="#bifurcation" data-reference-type="ref" data-reference="bifurcation">A</a>) which corresponds to <span class="math inline">\(\rho=L\)</span> and any finite value of <span class="math inline">\(\tilde{\tau}\)</span>. Combining eq.<span class="math inline">\(\ref{M}\)</span> and <span class="math inline">\(\ref{H}\)</span>, we find on this surface <span class="math display">\begin{align}
+         y_{-1}+y_{d}&amp;=\frac{L^{2}}{z}=L\cosh u\notag\\ y_{1}^{2}+\cdots+y_{d-1}^{2}&amp;=\frac{L^{2}}{z^{2}}r^{2}=L^{2}\sinh^{2}u
+     \tag{3.19}\end{align}</span> here <span class="math inline">\(r^2=(x^1)^2+...+(x^{d-1})^2\)</span>. Hence we can see that the bifurcation surface intersects the asymptotic boundary in the Poincaré coordinates with <span class="math display">\begin{equation}
+         r^2=z^2\sinh^2u=L^2\tanh^2u\underset{u\to\infty}{\operatorname*{\rightarrow}}L^2
+     \tag{3.20}\end{equation}</span> Consider a sphere of radius <span class="math inline">\(r=L\)</span>in the Minkowski coordinates of the boundary CFT. We demonstrate that the bifurcation surface of the topological black hole coincides with the entanglement surface of the subregion <span class="math inline">\(D\)</span>.First, the bifurcation surface is codimension-2. Its intrinsic properties automatically satisfy the extremal surface condition. Furthermore, as shown in the preceding analysis, the boundary of the bifurcation surface matches the boundary of the subregion <span class="math inline">\(D\)</span>. Thus, the entanglement entropy across the sphere <span class="math inline">\(r=L\)</span> in flat space equals the thermal entropy of the Gibbs state. In the holographic setting, the latter is given by the horizon entropy of the bulk black hole.</p>
+</section>
+<section id="discussion" class="level2">
+<h2>4. Discussion</h2>
+<p>Using the AdS/CFT correspondence, we present a special case to verify the RT formula, which provides a direct interpretation: the bulk spacetime can be understood as emerging from the entanglement structure of the boundary space.</p>
+<p>Furthermore, in the CFT framework, we employ a conformal map to derive the modular Hamiltonian for a spherical subregion. This Hamiltonian plays a central role in establishing the connection between the entanglement first law and the linearized Einstein equation<span class="citation" data-cites="lashkari2014gravitational blanco2013relative">(Lashkari, McDermott, and Van Raamsdonk 2014; Blanco et al. 2013)</span>. Crucially, this demonstrates how entanglement entropy encodes the dynamics of the bulk spacetime.</p>
+</section>
+<section id="bifurcation" class="level2">
+<h2>A. Preliminaries</h2>
+<p>Let <span class="math inline">\(M\)</span> be a smooth spacetime.</p>
+<div class="definition">
+<p><strong>Definition A.1</strong>. <em>Let <span class="math inline">\(v\)</span> be the vector field of <span class="math inline">\(M\)</span>. The curve <span class="math inline">\(C(t)\)</span> is called the integral curve of <span class="math inline">\(v\)</span>, if the tangent vector at every point of this curve equals the vector field at this point,i.e., <span class="math inline">\(\frac{\partial C(t)}{\partial t}|_p=v|_p\)</span>.</em></p>
+</div>
+<div class="theorem">
+<p><strong>Theorem A.1</strong>. <em>Let <span class="math inline">\(v\)</span> be the smooth vector field over <span class="math inline">\(M\)</span>, <span class="math inline">\(\forall p\in M,\ \exists!\)</span> integral curve <span class="math inline">\(C(t)\)</span> related to <span class="math inline">\(v\)</span> satisfy <span class="math inline">\(C(0)=p\)</span>.</em></p>
+</div>
+<div class="definition">
+<p><strong>Definition A.2</strong>. <em>Consider a <span class="math inline">\(C^\infty\)</span> map <span class="math display">\begin{equation}
+        \phi :\mathbb{R}\times M\to M
+    \tag{A.1}\end{equation}</span> is called one-parameter group of diffeomorphisms, if</em></p>
+<ol>
+<li><p><em><span class="math inline">\(\phi_t:M\to M, \ \forall t \in \mathbb{R}\)</span> is diffeomorphisms;</em></p></li>
+<li><p><em><span class="math inline">\(\phi_t \circ\phi_s=\phi_{t+s},\ \forall t,s\in \mathbb{R}\)</span></em></p></li>
+</ol>
+<p><em>For any one-parameter group of diffeomorphisms will give us the smooth vector field.</em></p>
+</div>
+<div class="corollary">
+<p><strong>Corollary A.1</strong>. <em>For any smooth vector field will yield one-parameter group of diffeomorphisms in <span class="math inline">\(M\)</span> by the integral curve <span class="math inline">\(C(t)\)</span>.</em></p>
+</div>
+<div class="definition">
+<p><strong>Definition A.3</strong>. <em>Let <span class="math inline">\((M,g_{ab})\)</span> be a smooth spacetime which admits a one-parameter group of isometries, <span class="math inline">\(\phi_\lambda\)</span>, generated by a Killing vector <span class="math inline">\(\xi^a\)</span>. A Killing horizon of <span class="math inline">\((M,g_{ab})\)</span> is defined to be a null hypersurface <span class="math inline">\(\mathcal{N}\)</span> of <span class="math inline">\(M\)</span> which is invariant under the action of isometry group, i.e., <span class="math inline">\(\phi_\lambda:\mathcal{N}\to\mathcal{N}\)</span>, and on which <span class="math inline">\(\xi^a \xi_a=0\)</span>, which means <span class="math inline">\(\xi^a\)</span> is orthogonal to the null hypersurface <span class="math inline">\(\mathcal{N}\)</span>.</em></p>
+</div>
+<div class="remark">
+<p><strong>Remark A.1</strong>. <em>hypersurface means an embedded submainfold of codimension 1.</em></p>
+</div>
+<p>And we also want Killing horizons satisfy the following condition.</p>
+<div id="condition" class="condition">
+<p><strong>Condition A.1</strong>. <em>All orbits(integral curves) of <span class="math inline">\(\xi^a\)</span> on <span class="math inline">\(\mathcal{N}\)</span> are diffeomorphic to <span class="math inline">\(\mathbb{R}\)</span>, and <span class="math inline">\(\mathcal{N}\)</span> admits a smooth cross section cross section, <span class="math inline">\(\Sigma\)</span>, such that each orbit intersects <span class="math inline">\(\Sigma\)</span> precisely once. </em></p>
+</div>
+<p>In particular, condition <a href="#condition" data-reference-type="ref" data-reference="condition">A.1</a> implies that the topology of <span class="math inline">\(\mathcal{N}\)</span> is <span class="math inline">\(\mathbb{R}\times\Sigma\)</span>. This condition excludes two case:</p>
+<ol>
+<li><p><span class="math inline">\(\nexists p\in \mathcal{N}\)</span> such that <span class="math inline">\(\phi_\lambda(p)=p\)</span>,i.e.,<span class="math inline">\(\xi^a=\frac{d\phi_\lambda(p)}{\partial \lambda}|_{\lambda=0}=0\)</span>;</p></li>
+<li><p><span class="math inline">\(\xi^a\)</span> has an <span class="math inline">\(S^1\)</span> orbit on <span class="math inline">\(\mathcal{N}\)</span>.</p></li>
+</ol>
+<div class="definition">
+<p><strong>Definition A.4</strong>. <em><strong>Strong causality condition:</strong> Let <span class="math inline">\((M,g_{ab})\)</span> be the smooth spacetime, the spacetime is strong causality condition if <span class="math inline">\(\forall p\in M\)</span> and <span class="math inline">\(\forall O(p)\)</span> (the neighborhood of <span class="math inline">\(p\)</span>), <span class="math inline">\(\exists V(p)\subset O(p)\)</span>, such that for arbitrary causal curve intersect with <span class="math inline">\(V(p)\)</span> no more than once. Such spacetime is called strong causality spacetime.</em></p>
+</div>
+<p>Thus, in strong causality spacetime, there does not exist closed null or timelike causality curve. Hence, for strong causality spacetime, condition <a href="#condition" data-reference-type="ref" data-reference="condition">A.1</a> should hold as long as <span class="math inline">\(\forall\xi^a\in \mathcal{N},\xi^a\neq0\)</span>. In particular, in a strong causal spacetime with Killing horizon <span class="math inline">\(\mathcal{N}\)</span>, the Killing horizon <span class="math inline">\(\mathcal{N&#39;}=\mathcal{N} \setminus\mathcal{F}\)</span> should satisfy condition <a href="#condition" data-reference-type="ref" data-reference="condition">A.1</a>.</p>
+<div class="definition">
+<p><strong>Definition A.5</strong>. <em>A bifurcation Killing horizon <span class="math inline">\(\mathcal{H}\)</span> is comprised by two Killing horizons, <span class="math inline">\(\mathcal{H}_A\)</span> and <span class="math inline">\(\mathcal{H}_B\)</span>, which intersect on a spacelike two-dimensional surface <span class="math inline">\(\mathcal{S}\)</span>, which is called bifurcation surface of <span class="math inline">\(\mathcal{H}\)</span>.</em></p>
+</div>
+<p>For <span class="math inline">\(\xi^a\)</span> must orthogonal to the two Killing horizon on <span class="math inline">\(\mathcal{S}\)</span>, thus <span class="math inline">\(\xi^a\)</span> must vanish on <span class="math inline">\(\mathcal{S}\)</span>. So <span class="math inline">\(\mathcal{H}\)</span> does not satisfy condition <a href="#condition" data-reference-type="ref" data-reference="condition">A.1</a>.</p>
+<p>Since the vector field <span class="math inline">\(\xi^a\)</span> is normal to the hypersurface <span class="math inline">\(\mathcal{N}\)</span> and <span class="math inline">\(\xi^a\xi _a=0\)</span> on <span class="math inline">\(\mathcal{N}\)</span>, there exists a function <span class="math inline">\(\kappa\)</span> on <span class="math inline">\(\mathcal{N}\)</span>, called a surface gravity, defined by the following equation: <span class="math display">\begin{align}
+         \frac{1}{2}\nabla^{a}(\xi^{b}\xi_{b})&amp;=-\kappa\xi^{a}\tag{A.2}\\
+         \xi^{b}\nabla_{b}\xi^{a}&amp;=\kappa\xi^{a}
+     \tag{A.3}\end{align}</span> Thus, if <span class="math inline">\(\kappa\)</span> happens to be zero along one of these geodesics, <span class="math inline">\(\gamma\)</span>, the Killing parameter is an affine parameter along it and the geodesic is complete.</p>
+</section>
+<section id="references" class="level2 unnumbered">
+<h2 class="unnumbered">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-blanco2013relative" class="csl-entry" role="listitem">
+Blanco, David D, Horacio Casini, Ling-Yan Hung, and Robert C Myers. 2013. <span>“Relative Entropy and Holography.”</span> <em>Journal of High Energy Physics</em> 2013 (8): 1–65.
+</div>
+<div id="ref-mh" class="csl-entry" role="listitem">
+Casini, Horacio, Marina Huerta, and Robert C Myers. 2011. <span>“Towards a Derivation of Holographic Entanglement Entropy.”</span> <em>Journal of High Energy Physics</em> 2011 (5): 1–41.
+</div>
+<div id="ref-gallier2020differential" class="csl-entry" role="listitem">
+Gallier, JEAN QUAINTANCE, and Jocelyn Quaintance. 2020. <em>Differential Geometry and Lie Groups</em>. Vol. 12. Springer.
+</div>
+<div id="ref-hawking2023large" class="csl-entry" role="listitem">
+Hawking, Stephen W, and George FR Ellis. 2023. <em>The Large Scale Structure of Space-Time</em>. Cambridge university press.
+</div>
+<div id="ref-lashkari2014gravitational" class="csl-entry" role="listitem">
+Lashkari, Nima, Michael B McDermott, and Mark Van Raamsdonk. 2014. <span>“Gravitational Dynamics from Entanglement <span>‘Thermodynamics’</span>.”</span> <em>Journal of High Energy Physics</em> 2014 (4): 1–16.
+</div>
+<div id="ref-ads/cft" class="csl-entry" role="listitem">
+Natsuume, Makoto. 2015. <em>AdS/CFT Duality User Guide</em>. Vol. 903. Springer.
+</div>
+<div id="ref-racz1992extensions" class="csl-entry" role="listitem">
+Râcz, Istvan, and Robert M Wald. 1992. <span>“Extensions of Spacetimes with Killing Horizons.”</span> <em>Classical and Quantum Gravity</em> 9 (12): 2643.
+</div>
+<div id="ref-rt" class="csl-entry" role="listitem">
+Ryu, Shinsei, and Tadashi Takayanagi. 2006. <span>“Aspects of Holographic Entanglement Entropy.”</span> <em>Journal of High Energy Physics</em> 2006 (08): 045.
+</div>
+</div>
+</section>
+</article>
+<p id="math-status" role="status">Loading formula rendering…</p></main>
+<footer>Converted from the author’s LaTeX source. Web layout and numbering can differ from the typeset PDF.</footer></body></html>

@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quantum mechanics for mathematicians · Lecture notes</title><meta name="description" content="The axioms of quantum mechanics, Hilbert spaces, observables, measurement, and dynamics.">
+<style>
+:root{color-scheme:light;font-family:Georgia,'Times New Roman',serif;color:#21353b;background:#fbfdfc}*{box-sizing:border-box}body{margin:0;font-size:18px;line-height:1.75}header,main,footer{max-width:54rem;margin:auto;padding:1.5rem 1.4rem}header{font-family:system-ui,sans-serif;border-bottom:1px solid #dbe4e1;font-size:.9rem}header a{margin-right:1.5rem}a{color:#246961;text-underline-offset:3px}h1,h2,h3{line-height:1.25;margin-top:2rem}h1{font-size:2.2rem}h2{font-size:1.6rem}p{overflow-wrap:anywhere}img{max-width:100%;height:auto}figure{margin:2rem 0;text-align:center}figcaption{font-size:.9rem;color:#536461}table{border-collapse:collapse;display:block;overflow:auto;max-width:100%}td,th{padding:.45rem .7rem;border-bottom:1px solid #dbe4e1}.math.display{display:block;overflow-x:auto;overflow-y:hidden;margin:1.4rem 0;padding:1rem .4rem}mjx-container{max-width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#edf2f0;border-radius:.4rem;font-size:.85rem}code{font-size:.88em}.theorem,.lemma,.proposition,.definition,.corollary{border-left:3px solid #5b8a80;padding:.2rem 1rem;margin:1.5rem 0}.proof{padding:.2rem 1rem}.conversion-notice{background:#f1f5f3;border:1px solid #d4e1db;padding:1rem;margin:1.5rem 0;font: .88rem/1.6 system-ui,sans-serif}.conversion-notice summary{cursor:pointer;font-weight:600}#math-status{font:.85rem/1.5 system-ui,sans-serif;color:#647770}footer{font: .85rem/1.6 system-ui,sans-serif;border-top:1px solid #dbe4e1;margin-top:3rem}#TOC{font: .95rem/1.6 system-ui,sans-serif;padding:1rem;background:#f1f5f3}.unconverted-latex{color:#6d3f24}@media(max-width:600px){body{font-size:17px}h1{font-size:1.8rem}header,main,footer{padding:1.2rem}}
+#TOC summary{cursor:pointer;font-weight:600}#TOC ul{padding-left:1.3rem;margin:.45rem 0}
+@media(max-width:700px){.math.inline{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}}
+</style>
+<script src="../../../assets/mathjax-config.js"></script>
+<script defer src="../../../assets/owner-ui.js"></script>
+<script defer src="../../../assets/vendor/mathjax/tex-svg.js" onerror="document.getElementById('math-status').textContent='Formula rendering could not load. Reload this page to try again.'"></script>
+</head><body><header><a href="../../../">Research homepage</a><a href="../../../?note=quantum-mechanics-for-mathematicians">Topic overview</a><a data-owner-only hidden href="../../../import.html?topic=quantum-mechanics-for-mathematicians">Replace LaTeX ZIP</a></header>
+<main><h1>QM for mathematician </h1>
+<p class="byline">Hestia</p>
+<nav id="TOC" aria-label="Table of contents">
+<details open><summary>Contents</summary>
+<ul>
+<li><a href="#axioms-of-qm" id="toc-axioms-of-qm">1. Axioms of QM</a>
+<ul>
+<li><a href="#quantum-system" id="toc-quantum-system">Quantum system</a></li>
+<li><a href="#observables" id="toc-observables">Observables</a></li>
+<li><a href="#states" id="toc-states">States</a></li>
+<li><a href="#measurements" id="toc-measurements">Measurements</a></li>
+<li><a href="#quantum-dynamics" id="toc-quantum-dynamics">Quantum dynamics</a></li>
+</ul></li>
+</ul>
+</details>
+</nav>
+<article>
+<section id="axioms-of-qm" class="level2">
+<h2>1. Axioms of QM</h2>
+<section id="quantum-system" class="level3 unnumbered">
+<h3 class="unnumbered">Quantum system</h3>
+<p>Suppose <span class="math inline">\(\mathcal{H}\)</span> is a Hilbert space over complex plane <span class="math inline">\(\mathbb{C}\)</span> and <span class="math inline">\(dim\mathcal{H}&lt;\infty\)</span>. We can define the inner product on this space, which is named Hermitian product <span class="math inline">\((\cdot,\cdot)\)</span>.</p>
+<div class="definition">
+<p><strong>Definition 1.1</strong>. <em>Hermitian product:</em></p>
+<ul>
+<li><p><em><span class="math inline">\((u,av+bw)=a(u,v)+b(u,w)\)</span></em></p></li>
+<li><p><em><span class="math inline">\((u,v)=\overline{(v,u)}\)</span></em></p></li>
+<li><p><em><span class="math inline">\((u,u)\ge0\)</span> and <span class="math inline">\((u,u)=0\)</span> if and only if <span class="math inline">\(u=0\)</span>. So we can define a norm on <span class="math inline">\(\mathcal{H}\)</span>: <span class="math inline">\(||u||^2=(u,u)\)</span>.</em></p></li>
+</ul>
+</div>
+<div class="definition">
+<p><strong>Definition 1.2</strong>. <em>Norm: Given a vector space <span class="math inline">\(V/F\)</span>, <span class="math inline">\(F\subset \mathbb{C}\)</span>, a norm on <span class="math inline">\(V\)</span> is a real-valued function <span class="math inline">\(p:V\to \mathbb{R}\)</span> with the following properties, where <span class="math inline">\(|s|\)</span> is the absolute value of a scalar s:</em></p>
+<ul>
+<li><p><em><span class="math inline">\(p(x+y)\le p(x)+p(y),\forall x,y \in V\)</span>;</em></p></li>
+<li><p><em><span class="math inline">\(p(s x)=|s|p(x), \forall x\in V\)</span> and all scalars <span class="math inline">\(s\)</span>;</em></p></li>
+<li><p><em><span class="math inline">\(\forall x\in V\)</span>, if <span class="math inline">\(p(x)=0\)</span>, then <span class="math inline">\(x=0\)</span></em></p></li>
+</ul>
+</div>
+<p>In normal QM language is <span class="math inline">\((u,v)=\langle u|v\rangle\)</span> . The property of Hilbert space:</p>
+<ol>
+<li><p><span class="math inline">\(\mathcal{H}^*\cong \mathcal{H}\)</span>, the isomorphic means that <span class="math inline">\(\mathcal{H}\ni v \mapsto i_v\in \mathcal{H}^*(\text{which is anti-linear)}:u\mapsto(u,v)\)</span>.</p></li>
+<li><p><span class="math inline">\(A\in End(\mathcal{H})\mapsto A^*\in End(\mathcal{H^*})\)</span>, such that, <span class="math inline">\((A^*u,v)=(u,Av)\)</span>.(always exists and unique)</p></li>
+<li><p><span class="math inline">\(V\subset{\mathcal{H}},V\text{ is closed subspace }, V^\perp=\{u\in \mathcal{H}|(u,v)=0, \forall v\in V\}\)</span>, thus <span class="math inline">\(\mathcal{H}=V\oplus V^\perp\)</span>,i.e., <span class="math inline">\(\forall v\in \mathcal{H}, \exists!v_\perp \in V^\perp, v_\parallel\in V\)</span>, <span class="math inline">\(v=v_\perp+v_\parallel\)</span>.(orthogonal decomposition)</p></li>
+<li><p><span class="math inline">\(P_V\in End(\mathcal{H})\)</span>, such that <span class="math inline">\(P_Vv=v_\parallel\)</span>, which is called orthogonal projection on the subspace <span class="math inline">\(V\)</span>, <span class="math inline">\(P_V^2=P_V, P_V^*=P_V\)</span>.</p></li>
+<li><p><span class="math inline">\(dimV=1, e\in V, (e,e)=1\)</span>, <span class="math inline">\(P_V v=(e,v)e\)</span>. RMK:mathematical notation :<span class="math inline">\(P_V=e\otimes  e\)</span>, physics notation:<span class="math inline">\(P_V=|e\rangle\langle e|\)</span>, <span class="math inline">\(dimV&gt;1\)</span>, suppose the orthogonal base <span class="math inline">\(\{e_1,\dots,e_k\}\)</span> and <span class="math inline">\((e_i,e_j)=\delta _{ij}\)</span>, the project operator is <span class="math inline">\(P_Vv=\sum _{i}(e_i,v)e_i\)</span>.</p></li>
+</ol>
+</section>
+<section id="observables" class="level3 unnumbered">
+<h3 class="unnumbered">Observables</h3>
+<p><span class="math inline">\(\mathcal{A}=\{A\in End(\mathcal{H})|A^*=A\}\)</span>, which is also called self-adjoint operators. For finite dimension, this operator is well-defined, but in infinite dimension, we need to be careful about the definition.</p>
+<div class="definition">
+<p><strong>Definition 1.3</strong>. <em>Spectral theorem: <span class="math inline">\(\exists \{\lambda_1,\dots,\lambda_k\}\subset \mathbb{R}\)</span>, the spectrum of <span class="math inline">\(A\)</span>, and <span class="math inline">\(\{V_1,\dots,V_k\}\subset \mathcal{H}\)</span>, and <span class="math inline">\(V_i \perp V_j, \mathcal{H}=V_1\oplus\dots\oplus V_k\)</span>, then <span class="math inline">\(A=\sum_i \lambda_iP_i, P_i=P_{V_i}\)</span>, here <span class="math inline">\(dim\mathcal{H}=n, dimV_i=n_i, n=\sum_in_i\)</span>. <strong>Rmk:</strong> <span class="math inline">\(A=\sum_{i=1}^k \lambda _i P_i\)</span> the decomposition is unique, there is a more convenient way is <span class="math inline">\(A=\sum_{j=1}^n \lambda _j P_j\)</span>, here <span class="math inline">\(P_j\)</span> is the projector to 1-dimensional subspace, this is not unique for we can choose different bases for each eigenvalues. (Since <span class="math inline">\(k\neq n\)</span> there exists degeneracy)</em></p>
+</div>
+<p><em>Example</em>: (Spin-1/2)</p>
+<p><span class="math inline">\(\mathcal{H}=\mathbb{C}^2, dim_\mathbb{R}\mathcal{A}=4\)</span>, <span class="math inline">\(\mathbb{R}\)</span> for <span class="math inline">\(\mathcal{A}\)</span> is self-adjoint operator. <span class="math inline">\((u,v)=\bar{u}_1v_1+\bar{u}_2v_2\)</span> , the bases of <span class="math inline">\(\mathcal{A}\)</span> can be choose as matrix, the identity plus Pauli matrix. <span class="math display">\begin{align}
+       \sigma_3&amp;=\begin{pmatrix}
+ 1 &amp; 0\\
+ 0 &amp; -1
+\end{pmatrix}\tag{1.1}\\
+&amp;=1 \begin{pmatrix}
+  1&amp;0 \\
+ 0 &amp;0
+\end{pmatrix}\to(\lambda_1 P_1)+(-1)\begin{pmatrix}
+ 0 &amp; 0 \\
+ 0 &amp; 1
+\end{pmatrix}\to(\lambda_2 P_2)
+   \tag{1.2}\end{align}</span> here <span class="math inline">\(P_1, P_2\)</span> are projector to the one dimensional subspace.</p>
+<p><strong>About the non unique:</strong> We consider another observable <span class="math display">\begin{align}
+    \mathbb{I}&amp;=\begin{pmatrix}
+        1&amp;0\\0&amp;1
+    \end{pmatrix}
+\tag{1.3}\end{align}</span> The eigenvalue is 1. We can consider the projector into the space which is spanned by <span class="math inline">\(e_1=\begin{pmatrix}
+    1\\0
+\end{pmatrix},e_2=\begin{pmatrix}
+    0\\1
+\end{pmatrix}\)</span>, the projector is <span class="math inline">\(P_V=\begin{pmatrix}
+    1&amp;0\\0&amp;1
+\end{pmatrix}\)</span> The decomposition of <span class="math inline">\(\mathbb{I}\)</span> is unique. Now, consider another decomposition that <span class="math display">\begin{align}
+    \mathbb{I}&amp;=1\begin{pmatrix}
+        1&amp;0\\0&amp;0
+    \end{pmatrix}+1\begin{pmatrix}
+        0&amp;0\\0&amp;1
+    \end{pmatrix}
+\tag{1.4}\end{align}</span> here we choose the eigenvector of <span class="math inline">\(\sigma_3\)</span> as the basis. We can also choose <span class="math display">\begin{align}
+    P_1&amp;=\pqty{\frac{1}{\sqrt{2}}}^2\begin{pmatrix}
+        1\\1
+    \end{pmatrix}\begin{pmatrix}
+        1&amp;1
+    \end{pmatrix}
+    \notag\\
+        &amp;=\frac{1}{2}\begin{pmatrix}
+            1&amp;1\\1&amp;1
+        \end{pmatrix}\notag\\
+        P_2&amp;=\frac{1}{2}\begin{pmatrix}
+            1&amp;-1\\-1&amp;1
+        \end{pmatrix}
+\tag{1.5}\end{align}</span> such that <span class="math display">\begin{align}
+    \mathbb{I}=1P_1+1P_2
+\tag{1.6}\end{align}</span> which shows that the decomposition of <span class="math inline">\(A=\sum_{j=1}^n \lambda_jP_j\)</span> is not unique when we have degeneracy.</p>
+<p><strong>Comments on observables:</strong> There is a fact that: Observables are not Lie algebras under commutator. We can show it by considering take the conjugate on the bracket of two observables <span class="math inline">\(A_1,A_2\in \mathcal{A}\)</span> <span class="math display">\begin{align}
+    [A_1,A_2]^*&amp;=[A_2,A_1]=-[A_1,A_2] \notin \mathcal{A}
+\tag{1.7}\end{align}</span> which means that we can not define Lie algebra from the observables. But if we multiply imaginary <span class="math inline">\(i\)</span>, <span class="math inline">\(i\mathcal{A}=\{B\in End(\mathcal{H})|B^*=-B\}\)</span>, we’ll obtain anti-self-adjoint operators but closed under the bracket that is <span class="math inline">\(i\mathcal{A}\)</span> is Lie algebra under commutator. The properties of the Lie algebra are</p>
+<ul>
+<li><p><span class="math inline">\(i\mathcal{A}\times i\mathcal{A}\to i\mathcal{A}\)</span>;</p></li>
+<li><p>skew-symmetry;</p></li>
+<li><p>Jacobi-identity: <span class="math inline">\(Cycl_{1,2.3}[B_1,[B_2,B_3]]=0\)</span> <span class="math display">\begin{align}
+        &amp;[B_1,(B_2B_3-B_3B_2)]+[B_2,(B_3B_1-B_1B_3)]+[B_3,(B_1B_2-B_2B_1)]\notag\\
+        &amp;=B_1B_2B_3-B_1B_3B_2-B_2B_3B_1+B_3B_2B_1+B_2B_3B_1-B_2B_1B_3\notag\\
+        &amp;-B_3B_1B_2+B_1B_3B_2+B_3B_1B_2-B_3B_2B_1-B_1B_2B_3+B_2B_1B_3=0
+    \tag{1.8}\end{align}</span> <strong>Rmk:</strong></p>
+<ul>
+<li><p><span class="math inline">\([i\mathcal{A},\mathcal{A}]\subset \mathcal{A}\)</span>;</p></li>
+<li><p><span class="math inline">\([\mathcal{A},\mathcal{A}]\subset i\mathcal{A}\)</span>.</p></li>
+</ul>
+<p><em>Example:</em> <span class="math inline">\(\mathcal{H}=\mathbb{C}^2,\sigma_1,\sigma_2,\sigma_3\in \mathcal{A}\)</span>, then we can construct Lie algebra which is <span class="math inline">\(\frac{i\sigma_1}{2},\frac{i\sigma_2}{2},\frac{i\sigma_3}{2}\in i\mathcal{A}\)</span>, they satisfy <span class="math display">\begin{align}
+        [\frac{i\sigma_a}{2},\frac{i\sigma_b}{2}]=\frac{i}{2}\epsilon^{abc}\sigma_c
+    \tag{1.9}\end{align}</span></p></li>
+</ul>
+</section>
+<section id="states" class="level3 unnumbered">
+<h3 class="unnumbered">States</h3>
+<p>A set of states(special observables): <span class="math display">\begin{align}
+    \mathcal{S}=\{M\in End(\mathcal{H})|M^*=M,TrM=1,M\ge 0\}
+\tag{1.10}\end{align}</span> The positive means that <span class="math inline">\((u,M_u)\ge 0,\forall u \in \mathcal{H}\)</span> <span class="math inline">\(\Leftrightarrow\)</span> <span class="math inline">\(M=\sum_{i=1}^km_i P_i\)</span>, the positive means <span class="math inline">\(m_i\geq0\)</span> <span class="math inline">\(TrM=\sum_im_i dimV_i=1\)</span>.</p>
+<p>Pure state: we have only one term, <span class="math inline">\(k=1,dimV=1(\text{necessary condition})\to m=1,\)</span> thus <span class="math inline">\(M=P_e, e\in \mathcal{H}, P_e v=(e,v)e\)</span>. Otherwise is called mixed states<span class="math inline">\(=\)</span>convex linear combinations of pure states.</p>
+<p><strong>Rmk:</strong> there exists huge difference between convex and complex combinations, <span class="math display">\begin{align}
+    \text{complex: } &amp;|\psi\rangle=c_1|\psi_1\rangle+c_2|\psi_2\rangle\notag\\
+    &amp;\to \text{ still a pure state}\notag\\
+    \text{convex: }&amp; \rho =p_1P_{e_1}+p_2 P_{e_2}\notag\\
+    &amp;\to \text{ mixed state}
+\tag{1.11}\end{align}</span></p>
+<p><strong>Rmk:</strong> consider pure state, suppose <span class="math inline">\(M=P_e, z\in \mathbb{C},|z|=1, P_{ze}v=(ze,v)ze=\bar{z}z(e,v)e=P_e\)</span>.</p>
+<p><span class="math inline">\(\mathcal{S}^{pure}\cong P(\mathcal{H})\cong \mathbb{C}P^n\)</span>, for <span class="math inline">\(\mathcal{H}\)</span> is vetor space, thus <span class="math inline">\(\mathcal{H}\cong \mathbb{C}^n\)</span>.</p>
+<p>pure state <span class="math inline">\(=\{e\in \mathcal{H}|(e,e)=1\}/\{e\sim ze, \forall z\in \mathbb{C},|z|=1\}\)</span>, <span class="math inline">\(e\)</span> is also known as wave function. This equivalence is valid in any states.</p>
+<div class="theorem">
+<p><strong>Theorem 1.1</strong> (Heisenberg’s uncertainty relation). <em>Consider the observables <span class="math inline">\(A_1,A_2\in \mathcal{A}\)</span> and a state <span class="math inline">\(M\in \mathcal{S}\)</span>, the variation of observables satisfy <span class="math display">\begin{align}
+        \sigma_{A_1}^2\sigma_{A_2}^2\geq \frac{1}{4}|tr(Mi[A_1,A_2])|^2
+    \tag{1.12}\end{align}</span> here we multiply <span class="math inline">\(i\)</span> in front of the commutator to ensure it’s Lie algebra and do note change the results.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em></p>
+<ol>
+<li><p>Given two positive observables <span class="math inline">\(A_1,A_2\in \mathcal{A}\)</span>, we can have <span class="math inline">\(tr(A_1A_2)\geq 0\)</span>: <span class="math display">\begin{align}
+        tr(A_1A_2)&amp;=\sum _{i}(e_i, A_1A_2 e_i)\notag\\
+        &amp;=\sum_{ijk}\lambda_j\lambda_k(e_i,P_jP_ke_i)\notag\\
+        &amp;=\sum_{ijk}\lambda_j\lambda_k|(e_j,e_k)|^2\geq 0 \text{ for } \lambda_j,\lambda_k\geq 0
+    \tag{1.13}\end{align}</span></p></li>
+<li><p><span class="math inline">\(X\in End(\mathcal{H})\)</span>, then <span class="math inline">\(X^*X\)</span> is self-adjoint and positive operator: <span class="math display">\begin{align}
+        (u,X^*Xu)&amp;=(Xu,Xu)=||X_u||^2\geq 0
+    \tag{1.14}\end{align}</span></p></li>
+<li><p>Now consider a parameter <span class="math inline">\(s\in \mathbb{R}\)</span>, combine two observables <span class="math inline">\(A_1,A_2\in \mathcal{A}\)</span> in the following way: <span class="math inline">\(X=A_1+isA_2\in End(\mathcal{H})\)</span>, thus <span class="math display">\begin{align}
+       &amp; tr((A_1+isA_2)^*(A_1+isA_2)M)\geq 0\text{ since } M\geq0,X^*X\geq 0\notag\\ 
+        &amp;=tr((A_1^2+s^2A_2^2+is[A_1,A_2])M)\notag\\
+        &amp;\to tr(A_1^2M)tr(A_2^2M)\geq \frac{1}{4}|tr(i[A_1,A_2]M)|^2
+    \tag{1.15}\end{align}</span> The variation is defined as <span class="math display">\begin{align}
+        \sigma_A&amp;=tr((A-\bar{A})^2M)
+    \tag{1.16}\end{align}</span> We redefine the observable as <span class="math inline">\(\tilde{A}_1=A_1-\bar{A}_1,\tilde{A}_2=A_2-\bar{A}_2\)</span>, according to the property of the commutator <span class="math display">\begin{align}
+        [\tilde{A}_1,\tilde{A}_2]=[A_1,A_2]
+    \tag{1.17}\end{align}</span></p></li>
+</ol>
+<p>Thus <span class="math display">\begin{align}
+         \sigma_{A_1}^2\sigma_{A_2}^2\geq \frac{1}{4}|tr(Mi[A_1,A_2])|^2
+    \tag{1.18}\end{align}</span> ◻</p>
+</div>
+<p><strong>Some comments:</strong> if we can choose a basis such that we can diagonalize <span class="math inline">\(A_1,A_2\)</span> simultaneously, i.e., <span class="math inline">\(A_1=\sum_{i}\lambda_iP_i,A_2=\sum_iu_iP_i\)</span>, and choose <span class="math inline">\(M=P_i\)</span>, there is no uncertainty.</p>
+</section>
+<section id="measurements" class="level3 unnumbered">
+<h3 class="unnumbered">Measurements</h3>
+<p><span class="math display">\begin{align}
+   &amp; \mathcal{A}\times \mathcal{S} \notag \\
+   &amp; (A,M)\mapsto \mu ^M_A \text{ a probability measure on } \mathbb{R} \notag\\
+   &amp;=
+   \text{the probability measure for the outcome of the observation of $A$ in the state $M$} \notag\end{align}</span></p>
+<p>Step1: <span class="math inline">\(A\in \mathcal{A}\)</span>, and consider a projected measure on <span class="math inline">\(\mathbb{R}\)</span>. The projected measure on <span class="math inline">\(\mathbb{R}\)</span> means that: <span class="math inline">\(E\subset \mathbb{R}\mapsto P(E)\)</span> an orthogonal projection. The property is :</p>
+<ul>
+<li><p><span class="math inline">\(P(\emptyset)=0,P(\mathbb{R})=Id_\mathcal{H}\)</span></p></li>
+<li><p>For <span class="math inline">\(E_i\cap E_j=\emptyset,E_i,E_j\in \mathbb{R}, E=\amalg_{i=1}^{\infty}E_i\)</span>, then we have <span class="math inline">\(P(E)=\sum_{i=1}^{\infty}P(E_i)\)</span>, this is convergence. If we have two subregion <span class="math inline">\(E_1\cap E_2=\emptyset,E=E_1\cup E_2\)</span>, <span class="math inline">\(P(E)=P(E_1)+P(E_2)\)</span> and also <span class="math inline">\(P(E_1\cap E_2)=P(E_1)P(E_2)\)</span>. The product of two projection operator is 0 if and only if <span class="math inline">\(ImP(E_1)\perp ImP(E_2)\)</span>. For any <span class="math inline">\(E_i\cap E_j=\emptyset\)</span>, we have <span class="math inline">\(ImP(E_i)\perp ImP(E_j)\)</span> which is property of projection operator.</p></li>
+</ul>
+<p>For <span class="math inline">\(\mathcal{A}\ni A=\sum_{i=1}^k \lambda _i P_i\)</span>, here <span class="math inline">\(\lambda_i\)</span> is the eigenvalue of <span class="math inline">\(A\)</span> which belongs to <span class="math inline">\(\mathbb{R}\)</span>. Then we can choose the subset <span class="math inline">\(E\subset \mathbb{R}\)</span>, the choice is arbitrary, <span class="math inline">\(E\)</span> can contain all the eigenvalues or just some part of the them. <span class="math inline">\(P_A(E)=\sum_{i,\lambda_i\in E}P_i\)</span>. Now we choose <span class="math inline">\(E=(-\infty,\lambda]\)</span>. The diagram of <span class="math inline">\(P_A(\lambda)=\sum_{\lambda_i&lt;\lambda}P_i\)</span> is Fig.<a href="#fig:projection" data-reference-type="ref" data-reference="fig:projection">1</a>.</p>
+<figure id="fig:projection">
+<img src="media/The%20diagram%20P.jpeg" />
+<figcaption>The diagram of <span class="math inline">\(P_A(E)\)</span></figcaption>
+</figure>
+<p>To understand this step, we can treat E as the zone of momentum space when we consider the decay width of a particle. The observable is the square of scattering amplitude. The property is the integral of the square scattering amplitude in the momentum detected region.</p>
+<p>Step2: Now we can define the measurement <span class="math inline">\(\mu_A^M(E)=Tr(MP_A(E))=\sum_{\lambda_i&lt;\lambda}Tr(MP_i)\)</span>. The property of it: <span class="math inline">\(\mu_A^M(\emptyset)=0;\mu_A^M(\mathbb{R})=Tr(M)=1\)</span>. The density of the measure is defined as <span class="math display">\begin{equation}
+     \rho_A^M=\sum_{\lambda_i&lt;\lambda}Tr(MP_i)\delta(\lambda-\lambda_i)
+ \tag{1.19}\end{equation}</span> the coefficient <span class="math inline">\(Tr(MP_i)\)</span> represented the probability of the eigenvalue <span class="math inline">\(\lambda_i\)</span> of <span class="math inline">\(A\)</span> under the state <span class="math inline">\(M\)</span>. There are two examples about the measurement:</p>
+<ul>
+<li><p>pure state: suppose <span class="math inline">\(M=P_u,u\in \mathcal{H},(u,u)=1,dimV_i=1\)</span>, the basis is <span class="math inline">\(e_i\)</span>, now the probability is <span class="math inline">\(Tr(MP_i)=Tr(P_uP_i)=|(u,e_i)|^2\)</span>.</p></li>
+<li><p>Spin-1/2 particles: consider the operator <span class="math inline">\(A=\hbar/2\begin{pmatrix}
+         1&amp;0\\
+         0&amp;-1
+     \end{pmatrix}=\hbar/2\begin{pmatrix}
+         1&amp;0\\
+         0&amp;0
+     \end{pmatrix}+(-\hbar/2)\begin{pmatrix}
+         0&amp;0\\
+         0&amp;1
+     \end{pmatrix}\)</span>, consider the state <span class="math inline">\(u=\begin{pmatrix}
+         1\\
+         0
+     \end{pmatrix},M_u=\begin{pmatrix}
+         1&amp;0\\
+         0&amp;0
+     \end{pmatrix}\)</span>, the density is <span class="math display">\begin{equation}
+         \rho_A^{M_u}=\sum Tr(M_uP_i)\delta(\lambda-\lambda_i)=\delta(\lambda-\hbar/2)
+     \tag{1.20}\end{equation}</span> The probability to find the eigenvalue <span class="math inline">\(\hbar/2\)</span> is 1. If <span class="math inline">\(M\)</span> is the eigenvector of <span class="math inline">\(A\)</span>, then <span class="math inline">\(\mu_A^M\)</span> is the atomic measure with one atom of the eigenvalue off <span class="math inline">\(A\)</span>.</p>
+<p>Consider another state <span class="math inline">\(v=1/\sqrt{2}\begin{pmatrix}
+         1\\
+         1
+     \end{pmatrix},M_v=1/2\begin{pmatrix}
+         1&amp;1\\
+         1&amp;1
+     \end{pmatrix}\)</span>, the density is <span class="math inline">\(\rho_A^{M_v}=1/2\delta(\lambda-\hbar/2)+1/2\delta (\lambda+\hbar/2)\)</span>.</p></li>
+</ul>
+<p>The mean value of <span class="math inline">\(A\)</span> is <span class="math display">\begin{align}
+      \overline{A}=\int \rho_A^M\lambda d\lambda=\sum_{i=1}^k \lambda_i Tr(MP_i)
+  \tag{1.21}\end{align}</span> The variance is <span class="math display">\begin{align}
+      Var(A)&amp;=\int_{\mathbb{R}}\rho^M_A(\lambda)(\lambda-\bar{A})^2d\lambda=\sum_{i=1}^k(\lambda_i-\bar{A})^2p_k
+  \tag{1.22}\end{align}</span> We can define the functional calculus as <span class="math display">\begin{align}
+      f(A)&amp;\equiv\sum_{i=1}^kf(\lambda_i)P_i
+  \tag{1.23}\end{align}</span> here <span class="math inline">\(f(A)\)</span> is self-adjoint observables which means given one observables we can obtain infinite observables. The mean value of this function is obvious <span class="math display">\begin{align}
+      \bar{f}(A)&amp;=\int_{\mathbb{R}}\rho_A^M(\lambda)f(\lambda_i)d\lambda=\sum_{i=1}^kf(\lambda_i)P_i
+  \tag{1.24}\end{align}</span> <strong>Comments on projector:</strong> Given a state <span class="math inline">\(u\in \mathcal{H}\)</span> with <span class="math inline">\((u,u)=1\)</span>. We can define the projector that <span class="math inline">\(P_uv=(u,v)u\)</span>. The projector have the properties that</p>
+<ul>
+<li><p>self-adjoint: <span class="math inline">\(P_u^*=P_u\)</span>;</p></li>
+<li><p>positive: <span class="math inline">\(P_u\geq 0\)</span>;</p></li>
+<li><p><span class="math inline">\(tr(P_u)=1\)</span>.</p></li>
+</ul>
+<p>According to the aforementioned pure state that we know <span class="math inline">\(P_u\)</span> can be regarded as a state and the self-adjoint property shows that it also can be regarded as the observables. A natural question is that what’s the physical meaning of projector is an observables? The related density of measure is <span class="math display">\begin{align}
+      \rho _{P_u}^{P_v}(\lambda)&amp;=tr(P_uP_v)\delta(\lambda-1)+tr((1-P_u)P_v)\delta(\lambda)
+  \tag{1.25}\end{align}</span> since the eigenvalue of the projector is 1 or 0. The probability is <span class="math display">\begin{align}
+      tr(P_uP_v)&amp;=\sum_{i}(e_i,P_uP_ve_i)\notag\\
+      &amp;=\sum_{i}(e_i,u)(v,e_i)(u,v)\notag\\
+      &amp;=|(u,v)|^2\notag\\
+      tr((1-P_u)P_v)&amp;=|(v,v)|^2-|(u,v)|^2
+  \tag{1.26}\end{align}</span> This expression indicates that the observable <span class="math inline">\(P_u\)</span> measures whether the system is in the state <span class="math inline">\(P_u\)</span>.</p>
+</section>
+<section id="quantum-dynamics" class="level3 unnumbered">
+<h3 class="unnumbered">Quantum dynamics</h3>
+<p>In observables, there exists a special operators which is called the Hamiltonian of the system <span class="math inline">\(H\in \mathcal{A}\)</span>. The quantum dynamics can be described in different pictures.</p>
+<ol>
+<li><p>Schr<span class="math inline">\(\ddot{o}\)</span>dinger picture: the differential equations on <span class="math inline">\(\mathcal{S}\)</span> is <span class="math display">\begin{align}
+          \frac{dM(t)}{dt}&amp;=-\frac{i}{\hbar}[H,M] \label{eomm}
+      \tag{1.27}\end{align}</span> If our state is pure state <span class="math inline">\(P_u\)</span>, <span class="math inline">\(u\)</span> is unit vector, we go back to our familiar differential equation <span class="math display">\begin{align}
+          \frac{du(t)}{dt}&amp;=-\frac{i}{\hbar}Hu(t)\label{eomu}
+      \tag{1.28}\end{align}</span> In general, from <span class="math inline">\(\ref{eomu}\)</span> we can obtain <span class="math inline">\(\ref{eomm}\)</span>, but the inverse is not true. If we shift our Hamiltonian by a constant, <span class="math inline">\(\ref{eomm}\)</span> don’t change while,<span class="math inline">\(\ref{eomu}\)</span> changes.</p>
+<p>To define the unitary operators, we need to introduce some property of <span class="math inline">\(exp(A),A\in End(\mathcal{H})\)</span>.</p>
+<ul>
+<li><p><span class="math inline">\(exp(A)=\sum_{n=0}^\infty\frac{1}{n!}A^n ,\forall A\)</span> is absolutely convergent;</p></li>
+<li><p><span class="math display">\begin{align}
+              exp(0)&amp;=\mathbb{I}\notag\\
+              exp(A^*)&amp;=exp(A)^*\notag\\
+              exp(gAg^{-1})&amp;=gexp(A)g^{-1}\notag\\
+              exp(-A)&amp;=exp(A)^{-1}\notag\\
+              exp(sA)exp(tA)&amp;=exp((s+t)A)
+          \tag{1.29}\end{align}</span> For anti-self adjoint operators, we have <span class="math inline">\(exp(B)^*=exp(B)^{-1}\)</span>.</p></li>
+<li><p><strong>Lie-Trotter formula:</strong> <span class="math display">\begin{align}
+              \lim _{N\to \infty}(exp(A/N)exp(B/N))^N=exp(A+B)
+          \tag{1.30}\end{align}</span></p></li>
+</ul>
+<p>Then we can define unitary operators <span class="math inline">\(U(\mathcal{H})=\{g\in End(\mathcal{H})|g^*g=\mathbb{I}\}\)</span>. We can define the evolution operator <span class="math display">\begin{align}
+              U(t)&amp;=exp(-\frac{i}{\hbar}Ht), t\in \mathbb{R}
+          \tag{1.31}\end{align}</span> <strong>Claim:</strong> <span class="math inline">\(u(t)=U(t)u(0)\)</span> is the unique solution of Schr<span class="math inline">\(\ddot{o}\)</span>dinger equation up to constant.</p>
+<div class="proof">
+<p><em>Proof.</em> <span class="math display">\begin{align}
+                  \frac{du}{dt}&amp;=\frac{dU(t)}{dt}u(0)\notag\\
+                  &amp;=-\frac{i}{\hbar}Hu(t)
+              \tag{1.32}\end{align}</span> ◻</p>
+</div>
+<p>For state <span class="math inline">\(M\)</span> is <span class="math inline">\(M(t)=U(t)M(0)U(t)^{-1}\)</span>.</p></li>
+<li><p>Heisenberg picture:</p>
+<p>The evolution of the observables is <span class="math display">\begin{align}
+              \frac{dA(t)}{dt}&amp;=\frac{i}{\hbar}[H,A(t)]
+          \tag{1.33}\end{align}</span></p></li>
+</ol>
+<p>But in this two picture <span class="math inline">\(\bar{A}\)</span> is the same. <span class="math display">\begin{align}
+  \bar{A}&amp;=tr(AM)\overset{sch}{=}tr(A_0U(t)M_0U(t)^{-1})\overset{Hei}{=}tr(A(t)M_0)
+  \tag{1.34}\end{align}</span></p>
+<div class="definition">
+<p><strong>Definition 1.4</strong>. <em><span class="math inline">\(A\in i\mathcal{A}\)</span> is conserved quantity or quantum integral (related to commute observables) if <span class="math inline">\([H,A]=0\)</span>.</em></p>
+</div>
+<p>And if <span class="math inline">\(A_0\)</span> is conserved quantity, <span class="math inline">\(\bar{A}\)</span> is invariant under time evolution <span class="math display">\begin{align}
+      \frac{d\bar{A}}{dt}&amp;=tr(A_0\frac{dM}{dt})\notag\\
+      &amp;=-\frac{i}{\hbar}tr([H,A_0]M)=0
+  \tag{1.35}\end{align}</span></p>
+</section>
+</section>
+</article>
+<p id="math-status" role="status">Loading formula rendering…</p></main>
+<footer>Converted from the author’s LaTeX source. Web layout and numbering can differ from the typeset PDF.</footer></body></html>

@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Timelike entanglement · Lecture notes</title><meta name="description" content="Lecture slides on temporal Kirkwood–Dirac states, operator ordering, and real-time replicas for timelike entanglement entropy.">
+<style>
+:root{color-scheme:light;font-family:Georgia,'Times New Roman',serif;color:#21353b;background:#fbfdfc}*{box-sizing:border-box}body{margin:0;font-size:18px;line-height:1.75}header,main,footer{max-width:54rem;margin:auto;padding:1.5rem 1.4rem}header{font-family:system-ui,sans-serif;border-bottom:1px solid #dbe4e1;font-size:.9rem}header a{margin-right:1.5rem}a{color:#246961;text-underline-offset:3px}h1,h2,h3{line-height:1.25;margin-top:2rem}h1{font-size:2.2rem}h2{font-size:1.6rem}p{overflow-wrap:anywhere}img{max-width:100%;height:auto}figure{margin:2rem 0;text-align:center}figcaption{font-size:.9rem;color:#536461}table{border-collapse:collapse;display:block;overflow:auto;max-width:100%}td,th{padding:.45rem .7rem;border-bottom:1px solid #dbe4e1}.math.display{display:block;overflow-x:auto;overflow-y:hidden;margin:1.4rem 0;padding:1rem .4rem}mjx-container{max-width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#edf2f0;border-radius:.4rem;font-size:.85rem}code{font-size:.88em}.theorem,.lemma,.proposition,.definition,.corollary{border-left:3px solid #5b8a80;padding:.2rem 1rem;margin:1.5rem 0}.proof{padding:.2rem 1rem}.conversion-notice{background:#f1f5f3;border:1px solid #d4e1db;padding:1rem;margin:1.5rem 0;font: .88rem/1.6 system-ui,sans-serif}.conversion-notice summary{cursor:pointer;font-weight:600}#math-status{font:.85rem/1.5 system-ui,sans-serif;color:#647770}footer{font: .85rem/1.6 system-ui,sans-serif;border-top:1px solid #dbe4e1;margin-top:3rem}#TOC{font: .95rem/1.6 system-ui,sans-serif;padding:1rem;background:#f1f5f3}.unconverted-latex{color:#6d3f24}@media(max-width:600px){body{font-size:17px}h1{font-size:1.8rem}header,main,footer{padding:1.2rem}}
+#TOC summary{cursor:pointer;font-weight:600}#TOC ul{padding-left:1.3rem;margin:.45rem 0}
+@media(max-width:700px){.math.inline{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}}
+</style>
+<script src="../../../assets/mathjax-config.js"></script>
+<script defer src="../../../assets/owner-ui.js"></script>
+<script defer src="../../../assets/vendor/mathjax/tex-svg.js" onerror="document.getElementById('math-status').textContent='Formula rendering could not load. Reload this page to try again.'"></script>
+</head><body><header><a href="../../../">Research homepage</a><a href="../../../?note=timelike-entanglement">Topic overview</a><a data-owner-only hidden href="../../../import.html?topic=timelike-entanglement">Replace LaTeX ZIP</a></header>
+<main><h1>The microscopic explanation of timelike entanglement entropy</h1>
+<p class="byline">Mei-Hui Xiao · October 2026</p>
+<nav id="TOC" aria-label="Table of contents">
+<details open><summary>Contents</summary>
+<ul>
+<li><a href="#background-and-motivation" id="toc-background-and-motivation">1. Background and motivation</a>
+<ul>
+<li><a href="#spatial-entanglement-entropy" id="toc-spatial-entanglement-entropy">Spatial entanglement entropy</a></li>
+<li><a href="#analytic-continuation-to-timelike-separation" id="toc-analytic-continuation-to-timelike-separation">Analytic continuation to timelike separation</a></li>
+<li><a href="#pseudo-entropy-and-the-microscopic-question" id="toc-pseudo-entropy-and-the-microscopic-question">Pseudo entropy and the microscopic question</a></li>
+<li><a href="#ordered-temporal-correlations" id="toc-ordered-temporal-correlations">Ordered temporal correlations</a></li>
+</ul></li>
+<li><a href="#kirkwooddirac-quasiprobabilities" id="toc-kirkwooddirac-quasiprobabilities">2. Kirkwood–Dirac quasiprobabilities</a>
+<ul>
+<li><a href="#povms-and-informational-completeness" id="toc-povms-and-informational-completeness">POVMs and informational completeness</a></li>
+<li><a href="#the-kd-distribution" id="toc-the-kd-distribution">The KD distribution</a></li>
+<li><a href="#quantum-channels" id="toc-quantum-channels">Quantum channels</a></li>
+<li><a href="#temporal-kd-distributions" id="toc-temporal-kd-distributions">Temporal KD distributions</a></li>
+<li><a href="#reconstructing-ordered-correlations" id="toc-reconstructing-ordered-correlations">Reconstructing ordered correlations</a></li>
+</ul></li>
+<li><a href="#temporal-kd-states" id="toc-temporal-kd-states">3. Temporal KD states</a>
+<ul>
+<li><a href="#choi-and-jamiołkowski-operators" id="toc-choi-and-jamiołkowski-operators">Choi and Jamiołkowski operators</a></li>
+<li><a href="#the-trace-pairing-identity" id="toc-the-trace-pairing-identity">The trace-pairing identity</a></li>
+<li><a href="#the-right-two-time-kd-state" id="toc-the-right-two-time-kd-state">The right two-time KD state</a></li>
+<li><a href="#normalization-and-one-time-marginals" id="toc-normalization-and-one-time-marginals">Normalization and one-time marginals</a></li>
+<li><a href="#unitary-evolution-and-the-tensor-network" id="toc-unitary-evolution-and-the-tensor-network">Unitary evolution and the tensor network</a></li>
+<li><a href="#the-multitime-construction" id="toc-the-multitime-construction">The multitime construction</a></li>
+<li><a href="#three-time-correlations-and-consistency" id="toc-three-time-correlations-and-consistency">Three-time correlations and consistency</a></li>
+<li><a href="#hermiticity-and-positivity" id="toc-hermiticity-and-positivity">Hermiticity and positivity</a></li>
+</ul></li>
+<li><a href="#real-time-replicas-and-timelike-entropy" id="toc-real-time-replicas-and-timelike-entropy">4. Real-time replicas and timelike entropy</a>
+<ul>
+<li><a href="#the-schwingerkeldysh-contour" id="toc-the-schwingerkeldysh-contour">The Schwinger–Keldysh contour</a></li>
+<li><a href="#path-integral-kernels-and-spatial-cuts" id="toc-path-integral-kernels-and-spatial-cuts">Path-integral kernels and spatial cuts</a></li>
+<li><a href="#the-temporal-kd-kernel" id="toc-the-temporal-kd-kernel">The temporal KD kernel</a></li>
+<li><a href="#two-temporal-cuts-and-state-preparation" id="toc-two-temporal-cuts-and-state-preparation">Two temporal cuts and state preparation</a></li>
+<li><a href="#reduced-temporal-regions" id="toc-reduced-temporal-regions">Reduced temporal regions</a></li>
+<li><a href="#opposite-half-lines-in-a-two-dimensional-qft" id="toc-opposite-half-lines-in-a-two-dimensional-qft">Opposite half-lines in a two-dimensional QFT</a></li>
+<li><a href="#cyclic-gluing-of-replica-kernels" id="toc-cyclic-gluing-of-replica-kernels">Cyclic gluing of replica kernels</a></li>
+<li><a href="#replica-partition-functions-and-twist-fields" id="toc-replica-partition-functions-and-twist-fields">Replica partition functions and twist fields</a></li>
+<li><a href="#conclusion" id="toc-conclusion">Conclusion</a></li>
+</ul></li>
+<li><a href="#references" id="toc-references">References</a></li>
+<li><a href="#supplementary-material" id="toc-supplementary-material">Supplementary material</a>
+<ul>
+<li><a href="#supplement-an-explicit-ic-povm" id="toc-supplement-an-explicit-ic-povm">Supplement: an explicit IC-POVM</a></li>
+<li><a href="#supplement-positivity-versus-complete-positivity" id="toc-supplement-positivity-versus-complete-positivity">Supplement: positivity versus complete positivity</a></li>
+<li><a href="#supplement-dilation-and-kraus-operators" id="toc-supplement-dilation-and-kraus-operators">Supplement: dilation and Kraus operators</a></li>
+<li><a href="#supplement-quantum-instruments" id="toc-supplement-quantum-instruments">Supplement: quantum instruments</a></li>
+<li><a href="#supplement-kd-weights-and-sequential-probabilities" id="toc-supplement-kd-weights-and-sequential-probabilities">Supplement: KD weights and sequential probabilities</a></li>
+<li><a href="#supplement-the-three-time-contraction" id="toc-supplement-the-three-time-contraction">Supplement: the three-time contraction</a></li>
+<li><a href="#supplement-removing-intermediate-times" id="toc-supplement-removing-intermediate-times">Supplement: removing intermediate times</a></li>
+<li><a href="#supplement-wightman-ordering-and-the-phase" id="toc-supplement-wightman-ordering-and-the-phase">Supplement: Wightman ordering and the phase</a></li>
+<li><a href="#supplement-general-regions-and-replica-limits" id="toc-supplement-general-regions-and-replica-limits">Supplement: general regions and replica limits</a></li>
+</ul></li>
+</ul>
+</details>
+</nav>
+<article>
+<p><strong>Main question</strong></p>
+<p>Which temporal operator reproduces ordered correlations, and how do its replica moments describe timelike entanglement?</p>
+<section id="background-and-motivation" class="level2">
+<h2>1. Background and motivation</h2>
+<section id="spatial-entanglement-entropy" class="level3">
+<h3>Spatial entanglement entropy</h3>
+<p>A regulated theory on a Cauchy surface <span class="math inline">\(\Sigma\)</span>: <span class="math display">\[\mathcal H_\Sigma\simeq\mathcal H_A\otimes\mathcal H_{A^c},\qquad
+    \rho_A=\operatorname{Tr}_{A^c}\rho.\]</span></p>
+<p><strong>Von Neumann entropy</strong></p>
+<p><span class="math display">\[S_A=-\operatorname{Tr}(\rho_A\log\rho_A).\]</span> For a pure global state, <span class="math inline">\(S_A\)</span> measures spatial entanglement.</p>
+<p>Vacuum CFT<span class="math inline">\(_2\)</span> on the infinite line, interval length <span class="math inline">\(2\ell\)</span>: <span class="math display">\[S_A=\frac c3\log\frac{2\ell}{\epsilon}
+    \quad\text{(up to a nonuniversal constant)}.\]</span></p>
+<ul>
+<li><p><span class="math inline">\(c\)</span>: central charge; <span class="math inline">\(\epsilon\)</span>: UV cutoff.</p></li>
+<li><p>In holography: <span class="math inline">\(S_A=\operatorname{Length}(\gamma_A)/(4G_N)\)</span>.</p></li>
+</ul>
+</section>
+<section id="analytic-continuation-to-timelike-separation" class="level3">
+<h3>Analytic continuation to timelike separation</h3>
+<p>Let <span class="math inline">\(s^2=(\Delta x)^2-(\Delta t)^2\)</span>. For spacelike endpoints, <span class="math display">\[S=\frac c6\log\frac{s^2}{\epsilon^2}.\]</span> For timelike endpoints, <span class="math inline">\(s^2=-\tau^2\)</span>, where <span class="math inline">\(\tau&gt;0\)</span>. <span class="math display">\[\operatorname{Log}(-\tau^2+i\eta0^+)=\log\tau^2+i\eta\pi,
+    \qquad\eta=\pm1.\]</span></p>
+<p><strong>Timelike entanglement entropy</strong></p>
+<p><span class="math display">\[S^{(T)}=\frac c3\log\frac\tau\epsilon
+      +i\eta\frac{\pi c}{6}.\]</span></p>
+<p>The <span class="math inline">\(+i0^+\)</span> continuation used in the manuscript has <span class="math inline">\(\eta=+1\)</span>. The opposite continuation gives the complex conjugate.</p>
+</section>
+<section id="pseudo-entropy-and-the-microscopic-question" class="level3">
+<h3>Pseudo entropy and the microscopic question</h3>
+<p>Pre- and post-selected states with <span class="math inline">\(\langle\phi|\psi\rangle\neq0\)</span> define <span class="math display">\[\mathcal T^{\psi|\phi}
+      =\frac{|\psi\rangle\langle\phi|}{\langle\phi|\psi\rangle},
+    \qquad\operatorname{Tr}\mathcal T^{\psi|\phi}=1.\]</span> Its reduction and spectral entropy are <span class="math display">\[\mathcal T_A=\operatorname{Tr}_{A^c}\mathcal T^{\psi|\phi},\qquad
+    S(\mathcal T_A)=-\operatorname{Tr}(\mathcal T_A\operatorname{Log}\mathcal T_A).\]</span></p>
+<ul>
+<li><p><span class="math inline">\(\mathcal T_A\)</span> can be non-Hermitian and nonpositive.</p></li>
+<li><p><span class="math inline">\(|\phi\rangle=|\psi\rangle\)</span> recovers ordinary entanglement entropy.</p></li>
+</ul>
+<p><strong>Temporal construction</strong></p>
+<p>Seek an operator on time-labelled Hilbert spaces that encodes ordered correlations and admits a replica interpretation.</p>
+</section>
+<section id="ordered-temporal-correlations" class="level3">
+<h3>Ordered temporal correlations</h3>
+<p>Take <span class="math inline">\(t_0=0\)</span>, <span class="math inline">\(t_1=t&gt;0\)</span>, <span class="math inline">\(\rho=\rho_{t_0}\)</span> and <span class="math inline">\(U=e^{-iHt}\)</span>. <span class="math display">\[\mathcal O_t(t)=U^\dagger\mathcal O_tU,\qquad
+    \langle\mathcal O_t(t)\mathcal O_0\rangle_\rho
+      =\operatorname{Tr}[\rho U^\dagger\mathcal O_tU\mathcal O_0].\]</span> For Hermitian insertions, <span class="math display">\[\langle\mathcal O_t(t)\mathcal O_0\rangle_\rho^*=\langle\mathcal O_0\mathcal O_t(t)\rangle_\rho.\]</span></p>
+<p><strong>Target trace pairing</strong></p>
+<p><span class="math display">\[\operatorname{Tr}[(\mathcal O_t\otimes\mathcal O_0)\Upsilon_{t_1t_0}]
+       =\operatorname{Tr}[\rho U^\dagger\mathcal O_tU\mathcal O_0].\]</span></p>
+<p>The tensor order is <span class="math inline">\(\mathcal H_{t_1}\otimes\mathcal H_{t_0}\)</span>; the operator order on the right is fixed independently.</p>
+</section>
+</section>
+<section id="kirkwooddirac-quasiprobabilities" class="level2">
+<h2>2. Kirkwood–Dirac quasiprobabilities</h2>
+<section id="povms-and-informational-completeness" class="level3">
+<h3>POVMs and informational completeness</h3>
+<p>A POVM consists of effects <span class="math display">\[\mathcal F_m\geq0,\qquad\sum_m\mathcal F_m=\mathbf{1},\qquad
+    p_m=\operatorname{Tr}(\rho\mathcal F_m).\]</span></p>
+<p><strong>Informationally complete POVM</strong></p>
+<p>Its effects span the operator space, so every <span class="math inline">\(\mathcal O\)</span> can be written as <span class="math display">\[\mathcal O=\sum_m f_m(\mathcal O)\mathcal F_m.\]</span></p>
+<p>Therefore <span class="math display">\[\langle\mathcal O\rangle_\rho=\sum_m f_m(\mathcal O)p_m.\]</span></p>
+<ul>
+<li><p><span class="math inline">\(p_m\)</span> is a probability; <span class="math inline">\(f_m(\mathcal O)\)</span> is a reconstruction weight.</p></li>
+<li><p>Informational completeness is needed for arbitrary operator reconstruction, not for defining a KD distribution.</p></li>
+</ul>
+</section>
+<section id="the-kd-distribution" class="level3">
+<h3>The KD distribution</h3>
+<p>For POVMs <span class="math inline">\(\{\mathcal F^{A_k}_{m_k}\}\)</span> and a specified order, define <span class="math display">\[Q_{\mathrm{KD}}(m_0,\ldots,m_n)
+      =\operatorname{Tr}[\mathcal F^{A_0}_{m_0}\cdots\mathcal F^{A_n}_{m_n}\rho].\]</span> Completeness implies <span class="math display">\begin{align*}
+    \sum_{m_0,\ldots,m_n}Q_{\mathrm{KD}}&amp;=1,\\
+    \sum_{\{m_i\}_{i\neq k}}Q_{\mathrm{KD}}
+      &amp;=\operatorname{Tr}(\mathcal F^{A_k}_{m_k}\rho).\end{align*}</span></p>
+<p><strong>Why a quasiprobability?</strong></p>
+<p>Positive effects can have a non-Hermitian ordered product. Hence KD entries can be negative or complex.</p>
+<p>Reversing all effects gives <span class="math inline">\(Q_{\mathrm{KD}}^*\)</span>. If the effects commute across insertions, their product is positive.</p>
+</section>
+<section id="quantum-channels" class="level3">
+<h3>Quantum channels</h3>
+<p>A quantum channel is a linear, completely positive, trace-preserving map. <span class="math display">\[\mathcal E(X)=\sum_\alpha K_\alpha X K_\alpha^\dagger,
+    \qquad\sum_\alpha K_\alpha^\dagger K_\alpha=\mathbf{1}.\]</span></p>
+<ul>
+<li><p>Unitary evolution: <span class="math inline">\(\mathcal E(X)=UXU^\dagger\)</span>.</p></li>
+<li><p>Open dynamics with an initially fixed environment state <span class="math inline">\(\xi\)</span>: <span class="math display">\[\mathcal E(X)=\operatorname{Tr}_E[V(X\otimes\xi)V^\dagger].\]</span></p></li>
+<li><p>No measurement is required to define either evolution.</p></li>
+</ul>
+<p><strong>Multitime assumption</strong></p>
+<p>A sequence of channels specifies the construction below when no environmental memory is retained between steps.</p>
+</section>
+<section id="temporal-kd-distributions" class="level3">
+<h3>Temporal KD distributions</h3>
+<p>Write <span class="math inline">\(\mathcal E_k=\mathcal E_{t_{k-1},t_k}\)</span>. For two times, <span class="math display">\[\boxed{Q_{\mathrm{KD}}(m_0,m_1)
+      =\operatorname{Tr}[\mathcal F^{A_1}_{m_1}\mathcal E_1(\rho\mathcal F^{A_0}_{m_0})].}\]</span> A compact recursion for <span class="math inline">\(n+1\)</span> times is <span class="math display">\begin{align*}
+    X_0&amp;=\rho\mathcal F^{A_0}_{m_0},\\
+    X_k&amp;=\mathcal E_k(X_{k-1})\mathcal F^{A_k}_{m_k},
+      \qquad k=1,\ldots,n,\\
+    Q_{\mathrm{KD}}(m_0,\ldots,m_n)&amp;=\operatorname{Tr}X_n.\end{align*}</span> For unitary evolution this becomes <span class="math display">\[Q_{\mathrm{KD}}=\operatorname{Tr}[\mathcal F^{A_0}_{m_0}(t_0)\cdots
+                  \mathcal F^{A_n}_{m_n}(t_n)\rho].\]</span> Right multiplication by each effect fixes the chosen ordering.</p>
+</section>
+<section id="reconstructing-ordered-correlations" class="level3">
+<h3>Reconstructing ordered correlations</h3>
+<p>Expand every insertion in an IC-POVM: <span class="math display">\[\mathcal O_{A_k}=\sum_{m_k}f^{A_k}_{m_k}(\mathcal O_{A_k})\mathcal F^{A_k}_{m_k}.\]</span> Then, for unitary evolution, <span class="math display">\begin{align*}
+    &amp;\langle\mathcal O_{A_0}(t_0)\cdots\mathcal O_{A_n}(t_n)\rangle_\rho\\
+    &amp;\quad=\sum_{m_0,\ldots,m_n}
+      \left[\prod_{k=0}^{n}f^{A_k}_{m_k}(\mathcal O_{A_k})\right]
+      Q_{\mathrm{KD}}(m_0,\ldots,m_n).\end{align*}</span></p>
+<p><strong>Operator representation</strong></p>
+<p>Package these coefficients into an operator on <span class="math display">\[\mathcal H_{t_n}\otimes\cdots\otimes\mathcal H_{t_0},\]</span> so that tensor-product insertions reproduce the same correlations.</p>
+</section>
+</section>
+<section id="temporal-kd-states" class="level2">
+<h2>3. Temporal KD states</h2>
+<section id="choi-and-jamiołkowski-operators" class="level3">
+<h3>Choi and Jamiołkowski operators</h3>
+<p>Fix an input basis and use an unnormalized maximally entangled vector: <span class="math display">\[|\Omega\rangle=\sum_i|i\rangle\otimes|i\rangle,
+    \qquad C[\mathcal E]=(\mathcal E\otimes\mathrm{id})(|\Omega\rangle\langle\Omega|).\]</span> For a CP map, <span class="math inline">\(C[\mathcal E]\geq0\)</span>. Its input partial transpose is <span class="math display">\begin{align*}
+    J[\mathcal E]&amp;=C[\mathcal E]^{T_{\mathrm{in}}}
+       =(\mathcal E\otimes\mathrm{id})\mathbb S,\\
+    \mathbb S&amp;=\sum_{i,j}|i\rangle\langle j|\otimes|j\rangle\langle i|.\end{align*}</span></p>
+<p><strong>Convention for temporal KD states</strong></p>
+<p><span class="math inline">\(J[\mathcal E]\)</span> is Hermitian, but need not be positive. The input-index swap removes a transpose from the correlation pairing.</p>
+<p>For a trace-preserving map, <span class="math inline">\(\operatorname{Tr}_{\mathrm{out}}J[\mathcal E]=\mathbf{1}\)</span>.</p>
+</section>
+<section id="the-trace-pairing-identity" class="level3">
+<h3>The trace-pairing identity</h3>
+<p>The SWAP operator contracts two matrix indices: <span class="math display">\[\operatorname{Tr}[(A\otimes B)\mathbb S]=\operatorname{Tr}(AB).\]</span> Using the matrix-basis expansion of <span class="math inline">\(J[\mathcal E]\)</span>, <span class="math display">\begin{align*}
+    \operatorname{Tr}[(A\otimes B)J[\mathcal E]]
+      &amp;=\sum_{i,j}B_{ij}\operatorname{Tr}[A\mathcal E(|i\rangle\langle j|)]\\
+      &amp;=\boxed{\operatorname{Tr}[A\mathcal E(B)]}.\end{align*}</span> A useful partial-trace version is <span class="math display">\[\operatorname{Tr}_{\mathrm{in}}[J[\mathcal E](\mathbf{1}\otimes B)]=\mathcal E(B).\]</span></p>
+<p><strong>Role of SWAP</strong></p>
+<p>SWAP supplies an index contraction; the channel supplies the dynamics.</p>
+</section>
+<section id="the-right-two-time-kd-state" class="level3">
+<h3>The right two-time KD state</h3>
+<p>On <span class="math inline">\(\mathcal H_{t_1}\otimes\mathcal H_{t_0}\)</span>, define <span class="math display">\[\boxed{\Upsilon_{t_1t_0}=J[\mathcal E](\mathbf{1}\otimes\rho).}\]</span> For arbitrary insertions, cyclicity and trace pairing give <span class="math display">\begin{align*}
+    \operatorname{Tr}[(\mathcal O_t\otimes\mathcal O_0)\Upsilon_{t_1t_0}]
+      &amp;=\operatorname{Tr}[(\mathcal O_t\otimes\rho\mathcal O_0)J[\mathcal E]]\\
+      &amp;=\operatorname{Tr}[\mathcal O_t\mathcal E(\rho\mathcal O_0)].\end{align*}</span> For <span class="math inline">\(\mathcal E(X)=UXU^\dagger\)</span>, <span class="math display">\[\operatorname{Tr}[\mathcal O_tU\rho\mathcal O_0U^\dagger]
+      =\operatorname{Tr}[\rho\mathcal O_0U^\dagger\mathcal O_tU].\]</span></p>
+<p><strong>Result</strong></p>
+<p>The temporal state reproduces the desired ordered Wightman function for every pair of operators.</p>
+</section>
+<section id="normalization-and-one-time-marginals" class="level3">
+<h3>Normalization and one-time marginals</h3>
+<p>Trace preservation gives the initial-time marginal: <span class="math display">\begin{align*}
+    \operatorname{Tr}_{t_1}\Upsilon_{t_1t_0}
+      &amp;=(\operatorname{Tr}_{t_1}J[\mathcal E])\rho=\rho.\end{align*}</span> Channel reconstruction gives the final-time marginal: <span class="math display">\[\operatorname{Tr}_{t_0}\Upsilon_{t_1t_0}=\mathcal E(\rho)=\rho_{t_1}.\]</span> Consequently, <span class="math display">\[\boxed{\operatorname{Tr}\Upsilon_{t_1t_0}=1.}\]</span></p>
+<p><strong>Temporal versus spatial states</strong></p>
+<p>Each single-time reduction is an ordinary density operator. The joint temporal operator can nevertheless fail to be Hermitian or positive.</p>
+</section>
+<section id="unitary-evolution-and-the-tensor-network" class="level3">
+<h3>Unitary evolution and the tensor network</h3>
+<p>For <span class="math inline">\(\mathcal E(X)=UXU^\dagger\)</span>, <span class="math display">\begin{align*}
+    J[\mathcal E]&amp;=(U\otimes\mathbf{1})\mathbb S(U^\dagger\otimes\mathbf{1}),\\
+    \Upsilon_{t_1t_0}&amp;=(U\otimes\mathbf{1})\mathbb S(U^\dagger\otimes\rho).\end{align*}</span></p>
+<div class="center">
+<p><img src="media/diagram-001.png" class="latex-diagram" alt="Diagram from the LaTeX source" /></p>
+</div>
+<p>This network represents the temporal operator, not a unitary circuit preparing a density matrix.</p>
+</section>
+<section id="the-multitime-construction" class="level3">
+<h3>The multitime construction</h3>
+<p>For overlapping factors, define ordered multiplication <span class="math display">\[N_{AB}\star N_{BC}
+      =(N_{AB}\otimes\mathbf{1}_C)(\mathbf{1}_A\otimes N_{BC}).\]</span> The shared factor <span class="math inline">\(B\)</span> is retained; no partial trace is taken.</p>
+<p><strong>Recursive definition</strong></p>
+<p><span class="math display">\begin{align*}
+    \Upsilon_{t_0}&amp;=\rho_{t_0},\\
+    \Upsilon_{t_k\cdots t_0}
+      &amp;=(J[\mathcal E_k]\otimes\mathbf{1}_{t_{k-2}\cdots t_0})
+        (\mathbf{1}_{t_k}\otimes\Upsilon_{t_{k-1}\cdots t_0}).\end{align*}</span></p>
+<ul>
+<li><p><span class="math inline">\(n\)</span> evolution steps give <span class="math inline">\(n+1\)</span> time factors.</p></li>
+<li><p>Each <span class="math inline">\(J[\mathcal E_k]\)</span> acts on <span class="math inline">\(t_k\otimes t_{k-1}\)</span>.</p></li>
+<li><p>Overlapping adjacent factors need not commute.</p></li>
+</ul>
+</section>
+<section id="three-time-correlations-and-consistency" class="level3">
+<h3>Three-time correlations and consistency</h3>
+<p>With tensor order <span class="math inline">\(t_2\otimes t_1\otimes t_0\)</span>, <span class="math display">\[\Upsilon_{t_2t_1t_0}
+      =(J[\mathcal E_2]\otimes\mathbf{1})
+       (\mathbf{1}\otimes J[\mathcal E_1])
+       (\mathbf{1}\otimes\mathbf{1}\otimes\rho).\]</span> Repeated trace pairing yields <span class="math display">\begin{align*}
+    &amp;\operatorname{Tr}[(\mathcal O_2\otimes\mathcal O_1\otimes\mathcal O_0)\Upsilon_{t_2t_1t_0}]\\
+    &amp;\qquad=\operatorname{Tr}\!\left[\mathcal O_2\mathcal E_2\!\left(
+          \mathcal E_1(\rho\mathcal O_0)\mathcal O_1\right)\right].\end{align*}</span></p>
+<p><strong>Partial traces</strong></p>
+<p><span class="math display">\begin{align*}
+    \operatorname{Tr}_{t_n}\Upsilon_{t_n\cdots t_0}&amp;=\Upsilon_{t_{n-1}\cdots t_0},\\
+    \operatorname{Tr}_{\{t_i:i\neq k\}}\Upsilon_{t_n\cdots t_0}
+      &amp;=\mathcal E_k\circ\cdots\circ\mathcal E_1(\rho)=\rho_{t_k}.\end{align*}</span></p>
+<p><span> For <span class="math inline">\(k=0\)</span>, the channel composition is the identity map.</span></p>
+</section>
+<section id="hermiticity-and-positivity" class="level3">
+<h3>Hermiticity and positivity</h3>
+<p>Since <span class="math inline">\(J[\mathcal E]^\dagger=J[\mathcal E]\)</span>, <span class="math display">\[\Upsilon_{t_1t_0}-\Upsilon_{t_1t_0}^\dagger
+      =[J[\mathcal E],\mathbf{1}\otimes\rho].\]</span> Thus the state is Hermitian exactly when this commutator vanishes.</p>
+<p><strong>Hermitian does not imply positive</strong></p>
+<p>For a qubit, <span class="math inline">\(\mathcal E=\mathrm{id}\)</span> and <span class="math inline">\(\rho=\mathbf{1}/2\)</span>, <span class="math display">\[\Upsilon=\frac{\mathbb S}{2},\qquad
+      \operatorname{spec}\Upsilon=
+       \left\{\frac12,\frac12,\frac12,-\frac12\right\}.\]</span></p>
+<p>The spectral expression <span class="math inline">\(-\operatorname{Tr}(\Upsilon\operatorname{Log}\Upsilon)\)</span> can therefore be complex even for a Hermitian temporal operator.</p>
+</section>
+</section>
+<section id="real-time-replicas-and-timelike-entropy" class="level2">
+<h2>4. Real-time replicas and timelike entropy</h2>
+<section id="the-schwingerkeldysh-contour" class="level3">
+<h3>The Schwinger–Keldysh contour</h3>
+<p>Evolving a density matrix involves both time directions: <span class="math display">\[\rho(t_1)=U\rho_{t_0}U^\dagger,\qquad
+    \operatorname{Tr}(U\rho_{t_0}U^\dagger)=1.\]</span></p>
+<div class="center">
+<p><img src="media/diagram-002.png" class="latex-diagram" alt="Diagram from the LaTeX source" /></p>
+</div>
+<p>The final trace imposes <span class="math inline">\(\psi_+(t_1)=\psi_-(t_1)\)</span> and integrates over the common field.</p>
+</section>
+<section id="path-integral-kernels-and-spatial-cuts" class="level3">
+<h3>Path-integral kernels and spatial cuts</h3>
+<p>The two evolution kernels are <span class="math display">\begin{align*}
+    \langle\phi_f|U|\phi_+\rangle
+      &amp;=\int_{\phi_+}^{\phi_f}[D\psi_+]\,e^{iS[\psi_+]},\\
+    \langle\phi_-|U^\dagger|\phi_f\rangle
+      &amp;=\int_{\phi_-}^{\phi_f}[D\psi_-]\,e^{-iS[\psi_-]}.\end{align*}</span> Hence <span class="math display">\[\operatorname{Tr}\rho(t_1)=\int_{\psi_+(t_1)=\psi_-(t_1)}
+       [D\psi_+][D\psi_-]\,
+       \rho_{t_0}[\psi_+(t_0),\psi_-(t_0)]\,
+       e^{iS[\psi_+]-iS[\psi_-]}.\]</span></p>
+<p><strong>A reduced density matrix leaves a cut open</strong></p>
+<p>To obtain <span class="math inline">\(\rho_B(t_1)\)</span>, glue the final fields on <span class="math inline">\(B^c\)</span> and leave independent bra and ket configurations on <span class="math inline">\(B\)</span>.</p>
+<p>Gluing the remaining cut computes <span class="math inline">\(\operatorname{Tr}\rho_B\)</span>, not the operator itself.</p>
+</section>
+<section id="the-temporal-kd-kernel" class="level3">
+<h3>The temporal KD kernel</h3>
+<p>From <span class="math inline">\(\Upsilon=(U\otimes\mathbf{1})\mathbb S(U^\dagger\otimes\rho)\)</span>, <span class="math display">\begin{align*}
+    &amp;\langle\phi_1\otimes\phi_0|\Upsilon|\phi_1&#x27;\otimes\phi_0&#x27;\rangle\\
+    &amp;\qquad=\langle\phi_1|U\rho|\phi_0&#x27;\rangle
+              \langle\phi_0|U^\dagger|\phi_1&#x27;\rangle\\
+    &amp;\qquad=\int[D\chi]\,
+       \langle\phi_1|U|\chi\rangle
+       \rho[\chi,\phi_0&#x27;]
+       \langle\phi_0|U^\dagger|\phi_1&#x27;\rangle.\end{align*}</span></p>
+<p><strong>Index routing</strong></p>
+<p>The forward kernel connects <span class="math inline">\(\chi\)</span> to <span class="math inline">\(\phi_1\)</span>; the backward kernel connects <span class="math inline">\(\phi_1&#39;\)</span> to <span class="math inline">\(\phi_0\)</span>. The initial density matrix connects <span class="math inline">\(\chi\)</span> and <span class="math inline">\(\phi_0&#39;\)</span>.</p>
+<p>Closing both time slots gives <span class="math display">\[\operatorname{Tr}\Upsilon=\operatorname{Tr}(U\rho U^\dagger)=1.\]</span></p>
+</section>
+<section id="two-temporal-cuts-and-state-preparation" class="level3">
+<h3>Two temporal cuts and state preparation</h3>
+<p>If the initial state is prepared at an earlier time, <span class="math display">\[\rho_{t_0}=U(t_0,t_i)\rho_iU^\dagger(t_0,t_i),\qquad t_i&lt;t_0&lt;t_1.\]</span></p>
+<div class="center">
+<p><img src="media/diagram-003.png" class="latex-diagram" alt="Diagram from the LaTeX source" /></p>
+</div>
+<ul>
+<li><p>Retain <span class="math inline">\(A\)</span> at <span class="math inline">\(t_0\)</span> and <span class="math inline">\(B\)</span> at <span class="math inline">\(t_1\)</span>; glue their complements.</p></li>
+<li><p>In the right-KD routing, <span class="math inline">\(A\)</span> opens the backward branch.</p></li>
+<li><p><span class="math inline">\(t_i\)</span> is a preparation boundary, not a third retained subsystem.</p></li>
+</ul>
+</section>
+<section id="reduced-temporal-regions" class="level3">
+<h3>Reduced temporal regions</h3>
+<p>Let <span class="math inline">\(A\subset\Sigma_{t_0}\)</span> and <span class="math inline">\(B\subset\Sigma_{t_1}\)</span>. Define <span class="math display">\[\Upsilon_{AB}:=\operatorname{Tr}_{A^c,B^c}\Upsilon_{t_1t_0}
+       \quad\text{on }\mathcal H_B\otimes\mathcal H_A.\]</span> We can express it in path integral form <span class="math display">\begin{align*}\label{eq:sk-reduced-kd-functional}
+    &amp;\Upsilon_{AB}[\beta_+,\alpha_+;\beta_-,\alpha_-]\notag\\
+    &amp;\quad=\int_{\mathcal C_{AB}}[D\psi_+][D\psi_-]\,
+    \rho_i[\psi_+(t_i),\psi_-(t_i)]
+    e^{iS_{t_i;t_1}[\psi_+]-iS_{t_i;t_1}[\psi_-]}\notag\\
+    &amp;\qquad\quad\times
+      \delta[\psi_{+,B}(t_{1+})-\beta_+]
+      \delta[\psi_{-,B}(t_{1-})-\beta_-]\notag\\
+    &amp;\qquad\quad\times
+      \delta[\psi_{-,A}(t_{0+})-\alpha_+]
+      \delta[\psi_{-,A}(t_{0-})-\alpha_-].\end{align*}</span></p>
+<p><strong>Replica moments</strong></p>
+<p><span class="math display">\[M_n^{AB}:=\operatorname{Tr}[(\Upsilon_{AB})^n],\qquad n=2,3,\ldots\]</span> These are the quantities to represent by real-time path integrals.</p>
+</section>
+<section id="opposite-half-lines-in-a-two-dimensional-qft" class="level3">
+<h3>Opposite half-lines in a two-dimensional QFT</h3>
+<p>On the infinite spatial line, choose <span class="math display">\[A=[0,\infty)\ \text{at }t_0=0,\qquad
+    B=(-\infty,0]\ \text{at }t_1=t&gt;0.\]</span></p>
+<div class="center">
+<p><img src="media/diagram-004.png" class="latex-diagram" alt="Diagram from the LaTeX source" /></p>
+</div>
+<p>Each retained region is spatial. Their finite endpoints define the timelike interval; the behavior at infinity must be fixed by the replica prescription.</p>
+</section>
+<section id="cyclic-gluing-of-replica-kernels" class="level3">
+<h3>Cyclic gluing of replica kernels</h3>
+<p>Write the reduced kernel on <span class="math inline">\(\mathcal H_B\otimes\mathcal H_A\)</span> as <span class="math display">\[K[\beta_+,\alpha_+;\beta_-,\alpha_-]
+      :=\langle\beta_+,\alpha_+|\Upsilon_{AB}|\beta_-,\alpha_-\rangle.\]</span> Matrix multiplication and the trace impose <span class="math display">\[\boxed{\alpha_-^{(I)}=\alpha_+^{(I+1)},\qquad
+           \beta_-^{(I)}=\beta_+^{(I+1)},\qquad I+n\equiv I.}\]</span> Equivalently, with <span class="math inline">\(q_I=(\beta_I,\alpha_I)\)</span>, <span class="math display">\[\operatorname{Tr}[(\Upsilon_{AB})^n]
+      =\int\prod_{I=1}^n[Dq_I]\,
+           K[q_1;q_2]K[q_2;q_3]\cdots K[q_n;q_1].\]</span></p>
+<ul>
+<li><p>Retained cuts are glued between adjacent replicas.</p></li>
+<li><p>Complementary fields are traced within each replica.</p></li>
+</ul>
+</section>
+<section id="replica-partition-functions-and-twist-fields" class="level3">
+<h3>Replica partition functions and twist fields</h3>
+<p>Denote the cyclically glued path integral by <span class="math inline">\(Z_n^{AB}\)</span>. Then <span class="math display">\[\boxed{M_n^{AB}=\operatorname{Tr}[(\Upsilon_{AB})^n]=\frac{Z_n^{AB}}{Z_1^n}.}\]</span> In the opposite-half-line configuration, with compatible gluing at infinity, the finite branch points are the two endpoints. <span class="math display">\[M_n^{AB}
+      =\bigl\langle\sigma_n(t_0,0)
+              \widetilde\sigma_n(t_1,0)\bigr\rangle_{\mathrm{SK}}.\]</span></p>
+<p><strong>The identification requires matching conventions</strong></p>
+<p>Initial state, cut orientations, normalization, regulator and operator ordering must be the same on both sides.</p>
+</section>
+<section id="conclusion" class="level3">
+<h3>Conclusion</h3>
+<ol>
+<li><p><strong>KD quasiprobabilities</strong> encode specified ordered correlations, with unit normalization and ordinary one-time marginals.</p></li>
+<li><p><strong>Temporal KD states</strong> package these correlations on time-labelled tensor factors: <span class="math display">\[\Upsilon_{t_1t_0}=J[\mathcal E](\mathbf{1}\otimes\rho).\]</span></p></li>
+<li><p><strong>Real-time replicas</strong> follow from multiplying the open kernels and gluing the retained cuts cyclically: <span class="math display">\[\operatorname{Tr}[(\Upsilon_{AB})^n]=Z_n^{AB}/Z_1^n.\]</span></p></li>
+<li><p><strong>Timelike entropy</strong> follows in the specified CFT geometry with a consistent contour and logarithm prescription.</p></li>
+</ol>
+</section>
+</section>
+<section id="references" class="level2 unnumbered">
+<h2 class="unnumbered">References</h2>
+<ol>
+<li><p>N. L. Diaz, M. Cerezo, Paolo Braccia (2026). <em>Unifying spacetime approaches to quantum mechanics</em>. <a href="https://arxiv.org/abs/2606.12539">arXiv:2606.12539</a>.</p></li>
+<li><p>XiangKun Gong, Wu-zhong Guo, Jin Xu (2026). <em>Entanglement measures for causally connected subregions and holography</em>. <a href="https://doi.org/10.1103/771p-4rkf">Phys. Rev. D 113, 106009</a>. <a href="https://arxiv.org/abs/2508.05158">arXiv:2508.05158</a>.</p></li>
+<li><p>Wu-zhong Guo (2026). <em>Spacetime density matrix: formalism and properties</em>. <a href="https://doi.org/10.1007/JHEP01(2026)128">JHEP 01, 128</a>. <a href="https://arxiv.org/abs/2508.20397">arXiv:2508.20397</a>.</p></li>
+<li><p>Zhian Jia, Mei-Hui Xiao (2026). <em>Unified spatiotemporal quantum states and spatiotemporal entanglement from Kirkwood-Dirac phase space</em>. <a href="https://arxiv.org/abs/2609.24680">arXiv:2609.24680</a>.</p></li>
+<li><p>Alexey Milekhin, Zofia Adamska, John Preskill (2025). <em>Observable and computable entanglement in time</em>. <a href="https://arxiv.org/abs/2502.12240">arXiv:2502.12240</a>.</p></li>
+<li><p>Hao-yu Wang, Wu-zhong Guo (2026). <em>Timelike Entanglement from Spacetime Density Matrices: A Lattice Realization</em>. <a href="https://arxiv.org/abs/2609.10967">arXiv:2609.10967</a>.</p></li>
+</ol>
+</section>
+<section id="supplementary-material" class="level2 unnumbered">
+<h2 class="unnumbered">Supplementary material</h2>
+<section id="supplement-an-explicit-ic-povm" class="level3">
+<h3>Supplement: an explicit IC-POVM</h3>
+<p>Let four unit vectors <span class="math inline">\(\boldsymbol{n}_m\)</span> point to the vertices of a regular tetrahedron: <span class="math display">\[\sum_m\boldsymbol{n}_m=0,\qquad
+    \sum_m\boldsymbol{n}_m\boldsymbol{n}_m^{\mathsf T}=\frac43 I_3.\]</span> The four qubit effects and their probabilities are <span class="math display">\[\mathcal F_m=\frac14(\mathbf{1}+\boldsymbol{n}_m\cdot\boldsymbol{\sigma}),\qquad
+    p_m=\frac14(1+\boldsymbol{n}_m\cdot\boldsymbol{r}).\]</span> A dual basis is <span class="math display">\[G_m=\frac12\mathbf{1}+\frac32\boldsymbol{n}_m\cdot\boldsymbol{\sigma},
+    \qquad\operatorname{Tr}(G_m\mathcal F_n)=\delta_{mn}.\]</span> Therefore <span class="math display">\[\rho=\sum_m p_mG_m,\qquad
+    \boldsymbol{r}=3\sum_m p_m\boldsymbol{n}_m.\]</span> <span class="math inline">\(G_m\)</span> has eigenvalues <span class="math inline">\(2,-1\)</span>; reconstruction weights need not be positive.</p>
+</section>
+<section id="supplement-positivity-versus-complete-positivity" class="level3">
+<h3>Supplement: positivity versus complete positivity</h3>
+<p>A map <span class="math inline">\(\mathcal E\)</span> is CP if <span class="math inline">\(\mathcal E\otimes\mathrm{id}_R\)</span> is positive for every ancilla <span class="math inline">\(R\)</span>. The transpose map <span class="math inline">\(T\)</span> is positive, but <span class="math display">\[(T\otimes\mathrm{id})(|\Omega_d\rangle\langle\Omega_d|)
+      =\frac{\mathbb S}{d},\qquad
+    |\Omega_d\rangle=\frac1{\sqrt d}\sum_{j=1}^d|j,j\rangle.\]</span> For <span class="math inline">\(d\geq2\)</span>, an antisymmetric vector satisfies <span class="math display">\[\frac{\mathbb S}{d}(|i,j\rangle-|j,i\rangle)
+       =-\frac1d(|i,j\rangle-|j,i\rangle).\]</span></p>
+<p><strong>Conclusion</strong></p>
+<p>Transposition fails complete positivity. With the normalized entangled input, the negative eigenvalue is <span class="math inline">\(-1/d\)</span>.</p>
+</section>
+<section id="supplement-dilation-and-kraus-operators" class="level3">
+<h3>Supplement: dilation and Kraus operators</h3>
+<p>For a pure environment state <span class="math inline">\(|e_0\rangle\)</span> and unitary <span class="math inline">\(V\)</span>, <span class="math display">\[\mathcal E(X)=\operatorname{Tr}_E[V(X\otimes|e_0\rangle\langle e_0|)V^\dagger].\]</span> Resolve the environmental trace in an orthonormal basis: <span class="math display">\[K_\alpha=\langle e_\alpha|V|e_0\rangle,\qquad
+    \mathcal E(X)=\sum_\alpha K_\alpha X K_\alpha^\dagger.\]</span> Unitarity implies <span class="math inline">\(\sum_\alpha K_\alpha^\dagger K_\alpha=\mathbf{1}\)</span>.</p>
+<p><strong>Complete positivity, including entangled inputs</strong></p>
+<p>For every <span class="math inline">\(Y_{SR}\geq0\)</span>, <span class="math display">\[(\mathcal E\otimes\mathrm{id}_R)(Y_{SR})
+       =\sum_\alpha(K_\alpha\otimes\mathbf{1}_R)Y_{SR}
+                      (K_\alpha^\dagger\otimes\mathbf{1}_R)\geq0.\]</span></p>
+<p>Testing only product inputs would not prove complete positivity.</p>
+</section>
+<section id="supplement-quantum-instruments" class="level3">
+<h3>Supplement: quantum instruments</h3>
+<p>An instrument is a family of CP, trace-nonincreasing maps <span class="math display">\[\mathcal I_m(X)=\sum_\alpha K_{m\alpha}XK_{m\alpha}^\dagger,
+    \qquad\sum_m\mathcal I_m\ \text{is trace preserving}.\]</span> Its classical and quantum output is <span class="math display">\[\rho\longmapsto\sum_m |m\rangle\langle m|_C\otimes\mathcal I_m(\rho).\]</span> <span class="math display">\begin{align*}
+    p_m&amp;=\operatorname{Tr}\mathcal I_m(\rho),&amp;
+    \rho_m&amp;=\mathcal I_m(\rho)/p_m\quad(p_m&gt;0),\\
+    \mathcal F_m&amp;=\sum_\alpha K_{m\alpha}^\dagger K_{m\alpha},&amp;
+    p_m&amp;=\operatorname{Tr}(\rho\mathcal F_m).\end{align*}</span></p>
+<p><strong>Effects and updates carry different information</strong></p>
+<p>A POVM specifies outcome probabilities. An instrument also specifies the conditional post-measurement state.</p>
+</section>
+<section id="supplement-kd-weights-and-sequential-probabilities" class="level3">
+<h3>Supplement: KD weights and sequential probabilities</h3>
+<p>For projective effects <span class="math inline">\(P_a,Q_b\)</span> and a channel <span class="math inline">\(\mathcal E\)</span>, <span class="math display">\begin{align*}
+    Q_{\mathrm{KD}}(a,b)&amp;=\operatorname{Tr}[Q_b\mathcal E(\rho P_a)],\\
+    p_{\mathrm{seq}}(a,b)&amp;=\operatorname{Tr}[Q_b\mathcal E(P_a\rho P_a)].\end{align*}</span></p>
+<ul>
+<li><p><span class="math inline">\(p_{\mathrm{seq}}\)</span> includes the first measurement’s state update.</p></li>
+<li><p><span class="math inline">\(Q_{\mathrm{KD}}\)</span> reconstructs an ordered correlator and may be complex.</p></li>
+<li><p>If <span class="math inline">\([\rho,P_a]=0\)</span>, then <span class="math inline">\(\rho P_a=P_a\rho P_a\)</span> and these expressions agree for that insertion.</p></li>
+</ul>
+<p><strong>Interpretation</strong></p>
+<p>The right-KD construction is not the joint Born probability of two invasive projective measurements in general.</p>
+</section>
+<section id="supplement-the-three-time-contraction" class="level3">
+<h3>Supplement: the three-time contraction</h3>
+<p>Write <span class="math inline">\(E_{ij}=|i\rangle\langle j|\)</span>. Expansion gives <span class="math display">\[\Upsilon_{210}=\sum_{a,b,i,j}
+      \mathcal E_2(E_{ab})\otimes
+      E_{ba}\mathcal E_1(E_{ij})\otimes E_{ji}\rho.\]</span> Contracting the earliest insertion, <span class="math display">\[\operatorname{Tr}(\mathcal O_0E_{ji}\rho)=(\rho\mathcal O_0)_{ij},\qquad
+    X:=\mathcal E_1(\rho\mathcal O_0).\]</span> Contracting the middle insertion, <span class="math display">\[\operatorname{Tr}(\mathcal O_1E_{ba}X)=(X\mathcal O_1)_{ab}.\]</span> Thus <span class="math display">\begin{align*}
+    \operatorname{Tr}[(\mathcal O_2\otimes\mathcal O_1\otimes\mathcal O_0)\Upsilon_{210}]
+      &amp;=\sum_{a,b}(X\mathcal O_1)_{ab}\operatorname{Tr}[\mathcal O_2\mathcal E_2(E_{ab})]\\
+      &amp;=\operatorname{Tr}[\mathcal O_2\mathcal E_2(X\mathcal O_1)].\end{align*}</span></p>
+</section>
+<section id="supplement-removing-intermediate-times" class="level3">
+<h3>Supplement: removing intermediate times</h3>
+<p>Trace out <span class="math inline">\(t_1\)</span> from a three-time state by inserting <span class="math inline">\(\mathcal O_1=\mathbf{1}\)</span>: <span class="math display">\begin{align*}
+    &amp;\operatorname{Tr}[(\mathcal O_2\otimes\mathcal O_0)\operatorname{Tr}_{t_1}\Upsilon_{210}]\\
+    &amp;\quad=\operatorname{Tr}[\mathcal O_2(\mathcal E_2\circ\mathcal E_1)(\rho\mathcal O_0)].\end{align*}</span> Since this holds for all <span class="math inline">\(\mathcal O_0,\mathcal O_2\)</span>, <span class="math display">\[\operatorname{Tr}_{t_1}\Upsilon_{210}
+      =J[\mathcal E_2\circ\mathcal E_1](\mathbf{1}\otimes\rho).\]</span> For a unitary sequence, the effective propagator is <span class="math inline">\(U_2U_1\)</span>.</p>
+<p><strong>Time labels</strong></p>
+<p>A preparation boundary <span class="math inline">\(t_i\)</span> and intermediate evolution times do not become retained temporal subsystems unless their corresponding factors are kept.</p>
+</section>
+<section id="supplement-wightman-ordering-and-the-phase" class="level3">
+<h3>Supplement: Wightman ordering and the phase</h3>
+<p>For a positive-energy vacuum and a Hermitian operator <span class="math inline">\(O\)</span>, <span class="math display">\[\langle0|O(0)O(t)|0\rangle
+      =\sum_a|\langle0|O|a\rangle|^2e^{+i(E_a-E_0)t}.\]</span> Convergence requires <span class="math inline">\(t\to t+i\delta\)</span> with <span class="math inline">\(\delta&gt;0\)</span>. Thus, for <span class="math inline">\(t&gt;0\)</span>, <span class="math display">\[x^2-(t+i\delta)^2\big|_{x=0}=-t^2-i0^+.\]</span></p>
+<p><strong>Conjugate prescriptions</strong></p>
+<p>Under this standard vacuum continuation, early-then-late ordering uses <span class="math inline">\(\eta=-1\)</span>. Reversing the Wightman order uses <span class="math inline">\(\eta=+1\)</span>.</p>
+<p>Match the twist-field contour to the same ordering before comparing a KD replica entropy with a chosen timelike continuation.</p>
+</section>
+<section id="supplement-general-regions-and-replica-limits" class="level3">
+<h3>Supplement: general regions and replica limits</h3>
+<ul>
+<li><p>Two finite intervals have four finite endpoints. Their replica geometry generally involves four twist insertions.</p></li>
+<li><p>Boundaries, finite volume and excited states change the correlator; the vacuum two-point formula is not universal.</p></li>
+<li><p>A finite-dimensional operator has well-defined integer powers even when its logarithm requires a branch prescription.</p></li>
+<li><p>A spectral entropy limit needs control of eigenvalue zeros, branch cuts and any continuation in the replica number.</p></li>
+</ul>
+<p><strong>What the algebra establishes directly</strong></p>
+<p>Correlation pairing, normalization, marginal identities and the cyclic kernel formula for each integer <span class="math inline">\(n\)</span>.</p>
+<p>The continuum replica continuation requires additional geometric and analytic input.</p>
+</section>
+</section>
+</article>
+<p id="math-status" role="status">Loading formula rendering…</p></main>
+<footer>Converted from the author’s LaTeX source. Web layout and numbering can differ from the typeset PDF.</footer></body></html>

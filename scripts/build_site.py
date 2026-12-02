@@ -369,6 +369,9 @@ def apply_document_numbering(document: dict, source: str) -> None:
                     if attrs[0]: state["references"][attrs[0]] = number
                     if blocks and blocks[0].get("t") in ("Para", "Plain"):
                         first = blocks[0]["c"]
+                        while first and first[0]["t"] in ("Emph", "Span"):
+                            wrapper = first[0]
+                            first = wrapper["c"][1] if wrapper["t"] == "Span" else wrapper["c"]
                         if first and first[0].get("t") == "Strong":
                             first[0]["c"] = [{"t": "Str", "c": definition["title"]}, {"t": "Space"}, {"t": "Str", "c": number}]
             for child in value.values(): walk(child)
@@ -544,6 +547,8 @@ def transform_ast(value, environments, equation_labels, project, main, article, 
 
 ARTICLE_CSS = """
 :root{color-scheme:light;font-family:Georgia,'Times New Roman',serif;color:#21353b;background:#fbfdfc}*{box-sizing:border-box}body{margin:0;font-size:18px;line-height:1.75}header,main,footer{max-width:54rem;margin:auto;padding:1.5rem 1.4rem}header{font-family:system-ui,sans-serif;border-bottom:1px solid #dbe4e1;font-size:.9rem}header a{margin-right:1.5rem}a{color:#246961;text-underline-offset:3px}h1,h2,h3{line-height:1.25;margin-top:2rem}h1{font-size:2.2rem}h2{font-size:1.6rem}p{overflow-wrap:anywhere}img{max-width:100%;height:auto}figure{margin:2rem 0;text-align:center}figcaption{font-size:.9rem;color:#536461}table{border-collapse:collapse;display:block;overflow:auto;max-width:100%}td,th{padding:.45rem .7rem;border-bottom:1px solid #dbe4e1}.math.display{display:block;overflow-x:auto;overflow-y:hidden;margin:1.4rem 0;padding:1rem .4rem}mjx-container{max-width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#edf2f0;border-radius:.4rem;font-size:.85rem}code{font-size:.88em}.theorem,.lemma,.proposition,.definition,.corollary{border-left:3px solid #5b8a80;padding:.2rem 1rem;margin:1.5rem 0}.proof{padding:.2rem 1rem}.conversion-notice{background:#f1f5f3;border:1px solid #d4e1db;padding:1rem;margin:1.5rem 0;font: .88rem/1.6 system-ui,sans-serif}.conversion-notice summary{cursor:pointer;font-weight:600}#math-status{font:.85rem/1.5 system-ui,sans-serif;color:#647770}footer{font: .85rem/1.6 system-ui,sans-serif;border-top:1px solid #dbe4e1;margin-top:3rem}#TOC{font: .95rem/1.6 system-ui,sans-serif;padding:1rem;background:#f1f5f3}.unconverted-latex{color:#6d3f24}@media(max-width:600px){body{font-size:17px}h1{font-size:1.8rem}header,main,footer{padding:1.2rem}}
+#TOC summary{cursor:pointer;font-weight:600}#TOC ul{padding-left:1.3rem;margin:.45rem 0}
+@media(max-width:700px){.math.inline{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}}
 """
 
 
@@ -604,21 +609,25 @@ def convert_project(archive: Path, note: dict, article: Path) -> dict:
         if log.is_file():
             for entry in json.loads(log.read_text(encoding="utf-8")):
                 if entry.get("type") == "SkippedContent":
-                    skipped = entry.get("contents", "")
+                    skipped = entry.get("contents", "").strip()
                     handled = bool(re.match(r"\\(?:usetikzlibrary|definecolor|tikzset)\b", skipped) and diagrams)
                     handled = handled or bool(re.fullmatch(r"\\(?:numberwithin|counterwithin)\s*\{equation\}\s*\{section\}|\\appendix|\\setlength\s*\{\\parindent\}\s*\{[^{}]*\}", skipped))
-                    if not handled and not re.fullmatch(r"\\(?:maketitle|centering|bibliographystyle\s*\{[^{}]*\}|thispagestyle\s*\{[^{}]*\}|pagestyle\s*\{[^{}]*\})", skipped):
+                    if not handled and not re.fullmatch(r"\\(?:maketitle|tableofcontents|centering|bibliographystyle\s*\{[^{}]*\}|thispagestyle\s*\{[^{}]*\}|pagestyle\s*\{[^{}]*\})", skipped):
                         warnings.append("LaTeX not rendered in the article: " + skipped)
         # Metadata can contain citeproc bookkeeping such as \\nocite{*}; the
         # fragment writer does not display it. Only transform the visible body.
         document["blocks"] = transform_ast(document["blocks"], environments, labels, project, main, article, warnings, graphic_dirs, diagrams)
         ast = project / "_web_import_ast.json"
         ast.write_text(json.dumps(document), encoding="utf-8")
-        body = run(["pandoc", str(ast), "--from=json", "--to=html5", "--mathjax", "--section-divs", "--shift-heading-level-by=1", "--wrap=none", "--sandbox"], project, warnings)
-        if not body.strip():
+        if not document["blocks"]:
             raise ImportFailure("Conversion produced no readable content.")
+        title = html.escape(note["title"])
+        template = ROOT / "scripts/article-fragment.html"
+        body = run(["pandoc", str(ast), "--from=json", "--to=html5", "--mathjax", "--section-divs",
+                    "--shift-heading-level-by=1", "--toc", "--toc-depth=6", "--template", str(template),
+                    "--variable", "pagetitle=" + title, "--variable", "catalog-title=" + title,
+                    "--wrap=none", "--sandbox"], project, warnings)
     warnings = list(dict.fromkeys(warnings))
-    title = html.escape(note["title"])
     notice = ""
     if warnings:
         items = "".join("<li>" + html.escape(w) + "</li>" for w in warnings)
@@ -633,7 +642,7 @@ def convert_project(archive: Path, note: dict, article: Path) -> dict:
 <script defer src="{prefix}assets/owner-ui.js"></script>
 <script defer src="{prefix}assets/vendor/mathjax/tex-svg.js" onerror="document.getElementById('math-status').textContent='Formula rendering could not load. Reload this page to try again.'"></script>
 </head><body><header><a href="{prefix}">Research homepage</a><a href="{overview}">Topic overview</a><a data-owner-only hidden href="{prefix}import.html?topic={quote(note['id'])}">Replace LaTeX ZIP</a></header>
-<main><h1>{title}</h1><p id="math-status" role="status">Loading formula rendering…</p>{notice}<article>{body}</article></main>
+<main>{body}<p id="math-status" role="status">Loading formula rendering…</p>{notice}</main>
 <footer>Converted from the author’s LaTeX source. Web layout and numbering can differ from the typeset PDF.</footer></body></html>'''
     (article / "index.html").write_text(page, encoding="utf-8")
     report = {"topic": note["id"], "archive": archive.name, "sourceSha256": hashlib.sha256(archive.read_bytes()).hexdigest(), "main": main.relative_to(project).as_posix(), "diagramCount": len(diagrams), "warnings": warnings}

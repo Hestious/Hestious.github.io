@@ -36,12 +36,13 @@
     "id": "von-neumann-algebra",
     "title": "von Neumann algebra",
     "category": "Mathematical structures",
-    "description": "Operator algebras, states, representations, and modular theory.",
+    "description": "The classification of von Neumann algebras, the role of factors, and the GNS construction.",
     "pdfUrl": "",
     "externalUrl": "",
-    "status": "coming-soon",
+    "status": "available",
     "updatedAt": "2026-12-02",
-    "bodyFile": "notes/von-neumann-algebra.md"
+    "bodyFile": "notes/von-neumann-algebra.md",
+    "webUrl": "notes/imported/von-neumann-algebra/index.html"
   },
   {
     "id": "algebraic-quantum-field-theory",
@@ -113,12 +114,13 @@
     "id": "quantum-field-theory",
     "title": "Quantum field theory",
     "category": "Field theory & gravity",
-    "description": "Quantum fields, correlation functions, renormalization, and effective descriptions.",
+    "description": "Canonical quantization of vector fields, propagators, Feynman rules, the path integral, and the LSZ reduction formula.",
     "pdfUrl": "",
     "externalUrl": "",
-    "status": "coming-soon",
-    "updatedAt": "",
-    "bodyFile": "notes/quantum-field-theory.md"
+    "status": "available",
+    "updatedAt": "2026-12-02",
+    "bodyFile": "notes/quantum-field-theory.md",
+    "webUrl": "notes/imported/quantum-field-theory/index.html"
   },
   {
     "id": "temporal-entanglement",
@@ -152,5 +154,38 @@
     "status": "available",
     "updatedAt": "2026-12-02",
     "webUrl": "notes/wald-formula/index.html"
+  },
+  {
+    "id": "timelike-entanglement",
+    "title": "Timelike entanglement",
+    "category": "Field theory & gravity",
+    "description": "Lecture slides on temporal Kirkwood–Dirac states, operator ordering, and real-time replicas for timelike entanglement entropy.",
+    "pdfUrl": "",
+    "externalUrl": "",
+    "status": "available",
+    "updatedAt": "2026-12-02",
+    "webUrl": "notes/imported/timelike-entanglement/index.html"
+  },
+  {
+    "id": "quantum-mechanics-for-mathematicians",
+    "title": "Quantum mechanics for mathematicians",
+    "category": "Mathematical structures",
+    "description": "The axioms of quantum mechanics, Hilbert spaces, observables, measurement, and dynamics.",
+    "pdfUrl": "",
+    "externalUrl": "",
+    "status": "available",
+    "updatedAt": "2026-12-02",
+    "webUrl": "notes/imported/quantum-mechanics-for-mathematicians/index.html"
+  },
+  {
+    "id": "entanglement-surfaces-and-topological-black-holes",
+    "title": "Entanglement surfaces and topological black hole horizons",
+    "category": "Field theory & gravity",
+    "description": "The conformal map for a spherical CFT region and the relation between its holographic entanglement surface and a hyperbolic black hole horizon.",
+    "pdfUrl": "",
+    "externalUrl": "",
+    "status": "available",
+    "updatedAt": "2026-12-02",
+    "webUrl": "notes/imported/entanglement-surfaces-and-topological-black-holes/index.html"
   }
 ]

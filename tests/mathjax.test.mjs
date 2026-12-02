@@ -12,6 +12,12 @@ config.startup.pageReady = () => Promise.resolve();
 const renderer = await require('mathjax').init(config);
 const render = (source) => renderer.startup.adaptor.outerHTML(renderer.tex2svg(source));
 
+test('a reference can navigate to a numbered equation with a colon in its label', () => {
+  const svg = render(String.raw`\begin{equation}a=b\label{eq:motion}\end{equation}`);
+  assert.match(svg, /id="mjx-eqn:eq:motion"/);
+  assert.match(render(String.raw`\eqref{eq:motion}`), /href="#mjx-eqn%3Aeq%3Amotion"/);
+});
+
 test('dsfont identity stays double-struck rather than becoming a plain digit', () => {
   const svg = render(String.raw`(\mathcal{E}\otimes\mathds{1}_B)(\rho)`);
   assert.match(svg, />𝟙<\/text>/u);

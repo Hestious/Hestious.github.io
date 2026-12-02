@@ -37,10 +37,10 @@
     "title": "von Neumann algebra",
     "category": "Mathematical structures",
     "description": "Operator algebras, states, representations, and modular theory.",
-    "pdfUrl": "assets/pdfs/von-neumann-algebra.pdf",
+    "pdfUrl": "",
     "externalUrl": "",
-    "status": "available",
-    "updatedAt": "2026-11-27",
+    "status": "coming-soon",
+    "updatedAt": "2026-12-02",
     "bodyFile": "notes/von-neumann-algebra.md"
   },
   {

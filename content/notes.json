@@ -141,5 +141,16 @@
     "status": "coming-soon",
     "updatedAt": "",
     "bodyFile": "notes/generalized-symmetry.md"
+  },
+  {
+    "id": "wald-formula",
+    "title": "Lecture notes on Wald formula",
+    "category": "Field theory & gravity",
+    "description": "Wald entropy for black holes in higher-curvature gravity.",
+    "pdfUrl": "",
+    "externalUrl": "",
+    "status": "available",
+    "updatedAt": "2026-12-02",
+    "webUrl": "notes/wald-formula/index.html"
   }
 ]
